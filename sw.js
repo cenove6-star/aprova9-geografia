@@ -1,4 +1,4 @@
-const VERSION='aprova9-4b3907c862f9-simples';
+const VERSION='aprova9-desempenho-20261209-a';
 const PATHS=['./','./index.html','./icon.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(PATHS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('aprova9-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
