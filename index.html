@@ -15,6 +15,28 @@
 nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}.metric{background:#fff;border:1px solid #d8e0ee;border-radius:14px;padding:12px;display:grid;gap:3px}.metric strong{color:#1849be;font-size:1.55rem;line-height:1.18}.metric small,.rank small{color:#52627b}.trends{display:flex;gap:8px;list-style:none;padding:0;margin:14px 0 0}.trends li{flex:1;min-width:0;text-align:center;display:grid;gap:3px;font-size:.76rem;color:#415270}.trends strong{font-size:1rem;color:#16223a}.trendbar{height:95px;background:#ecf1fa;display:flex;align-items:flex-end;border-radius:7px;overflow:hidden}.trendbar span{display:block;width:100%;background:#2457da;border-radius:6px 6px 0 0}.subjectbars>div{display:grid;grid-template-columns:minmax(105px,1fr) minmax(65px,2fr) 48px;gap:10px;align-items:center;margin:10px 0}.subjectbars progress{width:100%;accent-color:#2457da}.subjectbars strong{text-align:right}.rank{list-style:none;margin:8px 0 0;padding:0}.rank li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 0;border-bottom:1px solid #e1e8f3}.rank li>div{flex:1;min-width:120px}.rank li>div>*{display:block}.rank-score{color:#1849be}.rank .btn{font-size:.82rem;padding:5px 9px}.ai-feedback{background:#eef4ff;border-left:3px solid #2457da;padding:7px 10px}.nav-tight{overflow-wrap:normal}
 @media(max-width:450px){nav .tab{font-size:clamp(.66rem,3.35vw,.85rem);min-width:0}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trends{gap:4px}.trends li{font-size:.65rem}.rank li>div{min-width:105px}}
 
+
+:root{color-scheme:light;--page:#f5f5f7;--surface:#fff;--soft:#eef1f6;--text:#18181c;--muted:#525866;--line:#d8dce5;--blue:#005bc4;--on-blue:#fff;--tint:#e5efff;--glass:rgba(250,250,252,.90);--shadow:0 8px 28px rgba(18,30,57,.06)}
+html[data-theme=dark]{color-scheme:dark;--page:#101114;--surface:#1b1d23;--soft:#262a34;--text:#f4f5fa;--muted:#b1b7c7;--line:#393f4c;--blue:#8cbeff;--on-blue:#101a31;--tint:#222e46;--glass:rgba(18,19,24,.91);--shadow:0 9px 24px rgba(0,0,0,.17)}
+body{background:var(--page);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+.top{background:var(--glass);border-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.wrap{width:min(860px,100% - 32px)} .head small,.muted,.footer,.rank small,.metric small,.day small,.trends li{color:var(--muted)}
+.top nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:3px;margin:0 0 10px;border-radius:13px;background:var(--soft)}
+.top .tab{min-height:44px;padding:6px 1px;border:0;border-radius:10px;color:var(--muted);font-size:clamp(.62rem,2.62vw,.88rem);line-height:1.12;white-space:nowrap;letter-spacing:-.015em}
+.top .tab[aria-current=page]{background:var(--surface);color:var(--blue);border-radius:10px;box-shadow:0 1px 5px rgba(14,25,50,.12)}
+.head{flex-wrap:wrap}.head-right{display:flex;align-items:center;gap:10px} .theme-toggle{display:inline-flex;align-items:center;gap:.42em;min-height:44px;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid var(--line);font:inherit;font-size:.8rem;font-weight:650}.theme-toggle span:first-child{font-size:1.12rem}
+main{padding-top:clamp(22px,5vw,50px)}h1{letter-spacing:-.055em;font-size:clamp(2rem,6vw,3.4rem)}h2{letter-spacing:-.024em}.eyebrow{color:var(--blue)}
+.hero{padding:clamp(19px,5vw,38px);background:linear-gradient(135deg,var(--tint),var(--surface));color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:26px}.hero p{color:var(--muted)}.hero .eyebrow{color:var(--blue)}
+.card,.lesson,.metric,figure{background:var(--surface);border-color:var(--line)}.card{border-radius:22px;box-shadow:var(--shadow)}.lesson,.metric{border-radius:16px}.metric strong,.rank-score,.day time,a{color:var(--blue)}.rank li{border-color:var(--line)}
+.btn,.num,.radio,textarea,input[type=text]{color:var(--text);background:var(--surface);border-color:var(--line)}.btn{border-radius:12px}.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.btn.selected,.radio:has(input:checked),.num[aria-current=step],.callout,.ai-feedback,.tag{background:var(--tint);color:var(--text);border-color:var(--blue)}.trends strong{color:var(--text)}.trendbar{background:var(--soft)}.trendbar span{background:var(--blue)}
+html[data-theme=dark] .good,html[data-theme=dark] .num.done{color:#90e4ba}html[data-theme=dark] .num.done{background:#1c3e32}html[data-theme=dark] .bad,html[data-theme=dark] .error{color:#ffadae}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(2px,1vw,8px);margin-top:14px}.cal-week{text-align:center;font-size:.76rem;color:var(--muted);padding-bottom:5px}.cal-day{min-height:clamp(34px,8vw,65px);display:grid;place-content:center;text-align:center;line-height:1.1;background:var(--soft);border:1px solid transparent;border-radius:10px;font-variant-numeric:tabular-nums}.cal-day.is-exam{background:var(--tint);color:var(--blue);border-color:var(--blue);font-weight:780}.cal-day.tentative{border-style:dashed}.cal-day[aria-current=date]{outline:2px solid var(--blue);outline-offset:-2px}.cal-day small{display:block;font-size:clamp(.57rem,1.65vw,.75rem);color:inherit;margin-top:4px}.cal-list{list-style:none;padding:0;margin:14px 0 0}.cal-list li{display:flex;padding:10px 0;gap:12px;border-top:1px solid var(--line)}.cal-list time{font-weight:750;color:var(--blue);font-variant-numeric:tabular-nums}.cal-list p{margin-top:0}
+.tutor-form{display:grid;gap:10px}.tutor-input{min-height:100px;border-radius:13px}.tutor-actions{display:flex;flex-wrap:wrap;gap:8px}.tutor-message,.tutor-chart,.tutor-diagram{padding:12px 14px;border-radius:15px;background:var(--surface);border:1px solid var(--line);overflow-wrap:anywhere;margin-block:8px}.tutor-user{background:var(--tint);margin-top:0}.tutor-steps,.tutor-flow{display:grid;gap:7px;padding-inline-start:1.45rem}.tutor-flow li::marker{color:var(--blue);font-weight:750}.tutor-row{display:grid;grid-template-columns:minmax(75px,1fr) minmax(50px,1.6fr) 55px;align-items:center;gap:8px;margin:6px 0}.tutor-chart progress{width:100%;accent-color:var(--blue)}
+main>.hero,main>.card,.tutor-answer{animation:ap-enter .24s ease-out both}@keyframes ap-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:430px){.wrap{width:calc(100% - 24px)}.head-right small{display:none}.calendar-grid{gap:3px}.cal-day{border-radius:8px}}
+
+
 </style>
 <title>Aprova9 | Recuperação de Geografia</title>
 </head>
@@ -495,7 +517,7 @@ try{
 }catch{}
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{note='O navegador não conseguiu salvar o progresso. Evite fechar a página.';return false}}
-function step(name,group){tab=name;if(group!==undefined)subject=group;render(true);window.scrollTo(0,0)}
+function step(name,group){if(tab==='tutor'&&name!=='tutor')stopVoice(true);tab=name;if(group!==undefined)subject=group;render(true);window.scrollTo(0,0)}
 const answered=x=>typeof x==='number'||typeof x==='string'&&!!x.trim();
 const score=n=>fmt.format(n);
 const btn=(label,act,primary=false,data='')=>'<button type="button" class="btn '+(primary?'primary':'')+'" data-act="'+act+'" '+data+'>'+label+'</button>';
@@ -506,17 +528,28 @@ function chart(q){
 }
 const right=q=>q.options?q.options[q.answer]:q.model;
 function layout(html,move=false){
- root.innerHTML='<a href="#main" class="skip">Pular para o conteúdo</a><header class="top"><div class="wrap"><div class="head"><div class="logo"><img src="./icon.svg" alt="">Aprova9</div><small>Geografia · 9º ano</small></div><nav aria-label="Menu">'+[['progress','Desempenho'],['sim','Simulados'],['study','Estudar'],['plan','Calendário']].map(([k,t])=>'<button class="tab" data-tab="'+k+'"'+(tab===k?' aria-current="page"':'')+'>'+t+'</button>').join('')+'</nav></div></header><main class="wrap" id="main" tabindex="-1">'+html+(note?'<p class="error" role="status">'+esc(note)+'</p>':'')+'<footer class="footer">Material de preparação. Não é a prova oficial da escola.</footer></main>';
+ root.innerHTML='<a href="#main" class="skip">Pular para o conteúdo</a><header class="top"><div class="wrap"><div class="head"><div class="logo"><img src="./icon.svg" alt="">Aprova9</div><div class="head-right"><small>Geografia · 9º ano</small>'+themeButton()+'</div></div><nav aria-label="Menu">'+[['progress','Desempenho'],['sim','Simulados'],['study','Estudar'],['tutor','Ajudante'],['plan','Calendário']].map(([k,t])=>'<button class="tab" data-tab="'+k+'"'+(tab===k?' aria-current="page"':'')+'>'+t+'</button>').join('')+'</nav></div></header><main class="wrap" id="main" tabindex="-1">'+html+(note?'<p class="error" role="status">'+esc(note)+'</p>':'')+'<footer class="footer">Material de preparação. Não é a prova oficial da escola.</footer></main>';
  if(move)document.querySelector('#main').focus({preventScroll:true});
 }
 function study(){
  const q=exact.filter(x=>subject===0?x.topic<=6:x.topic>=7);
  layout('<section class="hero"><p class="eyebrow">Prova · segunda-feira, 14/12</p><h1>Dois assuntos. Meta: 10.</h1><p class="intro">Estude os conceitos e entenda as perguntas da prova de referência. Depois, pratique com questões parecidas.</p><div class="actions">'+btn('Fazer simulado','sim-tab')+btn('Ver calendário','plan-tab')+'</div></section><div class="two">'+[['Globalização','Questões 1 a 6'],['Oriente Médio','Questões 7 a 10']].map(([t,a],i)=>'<button class="btn '+(i===subject?'selected':'')+'" data-act="subject" data-i="'+i+'" aria-pressed="'+(i===subject)+'">'+t+' · '+a+'</button>').join('')+'</div><section class="lessons" aria-label="Tópicos de estudo">'+q.map(x=>'<details id="tema-'+x.topic+'" class="lesson"'+(x.topic===openTopic?' open':'')+'><summary>'+x.topic+'. '+short[x.topic-1]+'</summary><div class="body"><p>'+esc(lessons[x.topic].summary)+'</p><p><strong>Exemplo:</strong> '+esc(lessons[x.topic].example)+'</p><p><strong>Como a pergunta aparece:</strong> '+esc(x.prompt)+'</p>'+chart(x)+'<p><strong>Resposta para entender:</strong> '+esc(right(x))+'</p><p class="callout"><strong>Na hora da prova:</strong> '+traps[x.topic-1]+'</p></div></details>').join('')+'</section>');
 }
+
 function plan(){
- const completed=days.filter(d=>state.days[d[0]]).length,today=dateKey();
- layout('<p class="eyebrow">9 a 14 de dezembro de 2026</p><h1>Calendário até segunda</h1><p class="intro">Meta: 10 na recuperação. Faça um bloco por dia e marque o que já estudou.</p><p class="muted">'+completed+' de 6 dias marcados</p>'+days.map(([d,w,t,m,desc,action])=>'<article class="card day"><div><time datetime="2026-12-'+d+'">'+d+'/12</time><small>'+w+'</small></div><div><h2>'+t+'</h2><p class="muted">'+m+('2026-12-'+d===today?' · Hoje':'')+' · '+desc+'</p><label><input type="checkbox" data-day="'+d+'" '+(state.days[d]?'checked':'')+'> Dia concluído</label><div class="actions">'+btn(action==='original'?'Abrir prova de referência':action==='sim'?'Abrir simulados':'Estudar agora','day',false,'data-i="'+action+'"')+'</div></div></article>').join(''));
+ const today=dateKey(), y=2026,m=11;
+ const tests={14:{title:'Prova de Geografia',label:'Geo',day:'segunda-feira'},17:{title:'Outra prova',label:'Prova?',day:'quinta-feira',tentative:true}};
+ const start=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+ const weekday=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+ const heads=weekday.map(d=>'<span class="cal-week" aria-hidden="true">'+d+'</span>').join('');
+ const cells=' <span aria-hidden="true"></span>'.repeat(start)+Array.from({length:31},(_,i)=>{
+    const d=i+1,x=tests[d],k='2026-12-'+String(d).padStart(2,'0');
+    return '<time datetime="'+k+'" class="cal-day'+(x?' is-exam':'')+(x?.tentative?' tentative':'')+'"'+(k===today?' aria-current="date"':'')+(x?' aria-label="'+d+' de dezembro: '+esc(x.title)+(x.tentative?', a confirmar':'')+'"':'')+'><strong>'+d+'</strong>'+(x?'<small>'+esc(x.label)+'</small>':'')+'</time>';
+ }).join('');
+ layout('<p class="eyebrow">Datas das provas</p><h1>Calendário</h1><section class="card"><h2>Dezembro de 2026</h2><div class="calendar-grid" aria-label="Dias de dezembro de 2026">'+heads+cells+'</div></section><section class="card"><h2>Provas marcadas</h2><ul class="cal-list">'+Object.entries(tests).map(([d,x])=>'<li><time datetime="2026-12-'+d+'">'+d+'/12</time><div><strong>'+esc(x.title)+'</strong><p class="muted">'+esc(x.day)+(x.tentative?' · A confirmar':'')+'</p></div></li>').join('')+'</ul></section>');
 }
+
+
 function sim(){
  if(state.run&&result===null){exam();return}if(result){showResult();return}
  const best=[...old,...state.history.map(h=>h.score).filter(Number.isFinite)].reduce((a,b)=>Math.max(a,b),-1);
@@ -543,6 +576,98 @@ function exam(){
 }
 
 const AI_URL='https://aprova9-correcao.carjdgameplay.workers.dev/exam';
+
+const TUTOR_URL=AI_URL.replace(/\/exam$/,'/tutor');
+const themeKey='aprova9:theme';
+let theme='light';
+try{theme=localStorage.getItem(themeKey)||((typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');}catch{}
+theme=theme==='dark'?'dark':'light';
+if(document.documentElement)document.documentElement.dataset.theme=theme;
+const themeText=()=>theme==='dark'?'Tema claro':'Tema escuro';
+function themeButton(){
+ return '<button type="button" class="theme-toggle" data-act="theme" aria-label="'+themeText()+'"><span aria-hidden="true">'+(theme==='dark'?'☀':'☾')+'</span><span>'+themeText()+'</span></button>';
+}
+function switchTheme(){
+ theme=theme==='dark'?'light':'dark';
+ if(document.documentElement)document.documentElement.dataset.theme=theme;
+ try{localStorage.setItem(themeKey,theme);}catch{}
+ const el=document.querySelector('[data-act="theme"]');
+ if(el){el.outerHTML=themeButton();document.querySelector('[data-act="theme"]')?.focus({preventScroll:true});}
+}
+const tutorExamples=[
+ ['Impactos da globalização','Como a globalização pode prejudicar alguns países e beneficiar outros? Mostre uma cadeia de efeitos.'],
+ ['Exemplo com gráfico','Explique exportações usando um gráfico de barras com números fictícios.'],
+ ['Petróleo e transportes','Como uma interrupção nas exportações de petróleo pode afetar o transporte em outros países?']
+];
+let tutorDraft='', tutorBusy=false, tutorNote='', transcriptNote='', tutorHistory=[], mic=null, micEnding=false;
+const recognitionImpl=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+function voiceControls(){
+ const b=document.querySelector('[data-act="tutor-voice"]');
+ if(b){b.textContent=mic&&!micEnding?'Parar ditado':'Ditar pergunta';b.disabled=micEnding||tutorBusy;b.setAttribute('aria-pressed',String(Boolean(mic&&!micEnding)));}
+ const p=document.querySelector('#tutor-voice-status');if(p)p.textContent=transcriptNote;
+ const a=document.querySelector('#tutor-question');if(a&&typeof a.value==='string'){a.value=tutorDraft;a.readOnly=Boolean(mic)||tutorBusy;}
+ const send=document.querySelector('#tutor-send');if(send)send.disabled=Boolean(mic)||tutorBusy;
+}
+function stopVoice(cancel=false){
+ if(!mic)return;
+ const active=mic;
+ if(cancel){mic=null;micEnding=false;transcriptNote='Ditado interrompido.';try{active.abort();}catch{}return;}
+ micEnding=true;transcriptNote='Finalizando o ditado…';voiceControls();
+ try{active.stop();}catch{mic=null;micEnding=false;voiceControls();}
+}
+function toggleVoice(){
+ if(mic){stopVoice();return;}
+ const C=recognitionImpl();
+ if(!C){transcriptNote='Este navegador não oferece ditado ao vivo. Digite ou use o microfone do teclado do celular.';voiceControls();return;}
+ if(tutorBusy)return;
+ try{
+  const r=new C(),prefix=tutorDraft.trim();let finalText='',seen=false;
+  mic=r;micEnding=false;transcriptNote='Aguardando permissão do microfone…';voiceControls();
+  r.lang='pt-BR';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  r.onstart=()=>{if(mic!==r)return;transcriptNote='Ouvindo… a transcrição aparece no campo.';voiceControls();};
+  r.onresult=e=>{if(mic!==r)return;let words=[],done=[];for(let i=0;i<e.results.length;i++){const t=e.results[i][0]?.transcript?.trim();if(t){words.push(t);if(e.results[i].isFinal)done.push(t);}}seen=words.length>0;finalText=done.join(' ');tutorDraft=[prefix,words.join(' ')].filter(Boolean).join(' ').slice(0,1200);voiceControls();};
+  r.onerror=e=>{if(mic!==r)return;transcriptNote=e.error==='not-allowed'||e.error==='service-not-allowed'?'O microfone não foi autorizado. Você pode digitar a pergunta.':'O ditado não conseguiu ouvir agora. Digite ou tente de novo.';mic=null;micEnding=false;voiceControls();};
+  r.onend=()=>{if(mic!==r)return;if(finalText)tutorDraft=[prefix,finalText].filter(Boolean).join(' ').slice(0,1200);mic=null;micEnding=false;transcriptNote=seen?'Confira o texto e toque em Perguntar.':'Nenhuma fala foi capturada. Você pode tentar de novo.';voiceControls();};
+  r.start();
+ }catch{mic=null;micEnding=false;transcriptNote='Não deu para ativar o microfone neste navegador. Você pode digitar.';voiceControls();}
+}
+function tutorVisual(data){
+ if(!data||typeof data!=='object')return '';
+ const steps=Array.isArray(data.diagram?.steps)?data.diagram.steps.filter(s=>typeof s==='string').slice(0,5):[];
+ const list=Array.isArray(data.bullets)?data.bullets.filter(s=>typeof s==='string').slice(0,5):[];
+ const bars=data.bars;
+ const rows=bars?.example===true&&Array.isArray(bars.rows)?bars.rows.filter(r=>typeof r?.label==='string'&&Number.isFinite(r.value)&&r.value>=0).slice(0,5):[];
+ const max=Math.max(1,...rows.map(r=>r.value));
+ return (list.length?'<ul class="tutor-steps">'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
+ (steps.length>=2?'<figure class="tutor-diagram"><figcaption>'+esc(data.diagram.title||'Causa e efeito')+'</figcaption><ol class="tutor-flow">'+steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></figure>':'')+
+ (rows.length>=2?'<figure class="tutor-chart"><figcaption>'+esc(bars.title||'Exemplo numérico')+'</figcaption><p class="muted">Dados fictícios para ilustrar · '+esc(bars.unit||'unidades')+'</p>'+rows.map(r=>'<div class="tutor-row"><span>'+esc(r.label)+'</span><progress max="'+max+'" value="'+r.value+'" aria-label="'+esc(r.label)+'"></progress><strong>'+score(r.value)+'</strong></div>').join('')+'</figure>':'');
+}
+function tutor(){
+ layout('<section class="hero tutor-hero"><p class="eyebrow">Globalização · Oriente Médio</p><h1>Ajudante de Geografia</h1><p class="intro">Faça uma pergunta do seu jeito. O ajudante explica com exemplos, passo a passo e gráficos quando ajudam a entender.</p></section>'+
+ '<section class="card tutor-form"><h2>Qual é a sua dúvida?</h2><div class="tutor-actions">'+tutorExamples.map(([label],i)=>btn(esc(label),'tutor-example',false,'data-i="'+i+'"'+(mic||tutorBusy?' disabled':''))).join('')+'</div>'+
+ '<label for="tutor-question">Sua pergunta</label><textarea class="tutor-input" id="tutor-question" maxlength="1200" placeholder="Por exemplo: por que uma crise em outro país afeta o Brasil?">'+esc(tutorDraft)+'</textarea>'+
+ '<div class="tutor-actions">'+btn(mic?'Parar ditado':'Ditar pergunta','tutor-voice',false,'aria-pressed="'+Boolean(mic)+'"')+btn(tutorBusy?'Pensando…':'Perguntar','tutor-send',true,'id="tutor-send"')+'</div>'+
+ '<p class="muted" id="tutor-voice-status" role="status">'+esc(transcriptNote||(!recognitionImpl()?'O ditado ao vivo não está disponível aqui. Você pode usar o microfone do teclado.':''))+'</p>'+
+ '<p class="muted">O navegador faz o ditado. Só ao tocar em Perguntar o texto vai para a Cloudflare. Não inclua dados pessoais.</p></section>'+
+ (tutorNote?'<p class="error" role="status">'+esc(tutorNote)+'</p>':'')+
+ '<section id="tutor-answers" aria-label="Respostas do ajudante" aria-live="polite" aria-busy="'+tutorBusy+'">'+tutorHistory.map(pair=>'<article class="card tutor-answer"><p class="tutor-message tutor-user"><strong>Você:</strong> '+esc(pair.q)+'</p><h2>Explicação</h2><p>'+esc(pair.data.answer)+'</p>'+tutorVisual(pair.data)+'</article>').join('')+'</section>');
+ if(tutorBusy||mic)voiceControls();
+}
+async function askTutor(){
+ const question=tutorDraft.trim();if(tutorBusy||mic)return;
+ if(!question){tutorNote='Escreva ou dite uma pergunta primeiro.';tutor();document.querySelector('#tutor-question')?.focus();return;}
+ tutorBusy=true;tutorNote='';transcriptNote='';tutor();
+ const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),28000);
+ try{
+   const res=await fetch(TUTOR_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({question}),signal:ctrl.signal});
+   if(!res.ok)throw Error(String(res.status));
+   const data=await res.json();if(typeof data?.answer!=='string'||!data.answer.trim())throw Error('shape');
+   tutorHistory=[{q:question,data},...tutorHistory].slice(0,4);tutorDraft='';
+ }catch(e){tutorNote=e.message==='429'?'O ajudante atingiu o limite de perguntas por enquanto. Sua dúvida ficou no campo.':'O ajudante não respondeu agora. Sua pergunta ficou no campo para você tentar de novo.';}
+ finally{clearTimeout(timer);tutorBusy=false;if(tab==='tutor')tutor();}
+}
+
+
 let reviewing=null, aiMessage='';
 const historyEntries=()=>state.history.map((h,i)=>({h,i})).filter(({h})=>h&&Number.isFinite(h.score)&&h.score>=0&&h.score<=10&&Array.isArray(h.rows)&&h.rows.length===10&&h.rows.every(r=>map[r.id]&&Number.isFinite(r.points)&&r.points>=0&&r.points<=1));
 const testName=h=>h.kind==='original'?'Prova de referência':'Simulado';
@@ -626,7 +751,7 @@ function finishRun(){
 }
 
 
-function render(focus=false){({study,plan,sim,progress}[tab]??study)();if(focus)document.querySelector('#main').focus({preventScroll:true});}
+function render(focus=false){({study,plan,sim,progress,tutor}[tab]??study)();if(focus)document.querySelector('#main').focus({preventScroll:true});}
 function showTopic(t){openTopic=t;step('study',t>=7?1:0);requestAnimationFrame(()=>document.querySelector('#tema-'+t)?.scrollIntoView({block:'nearest'}))}
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -644,6 +769,10 @@ root.addEventListener('click',e=>{
   case 'restart':result=null;step('sim');break;
   case 'history':result=state.history[Number(i)];step('sim');if(result?.gradeMethod==='pending'&&!reviewing)gradeExam(result);break;
   case 'retry-ai':if(result?.gradeMethod==='pending')gradeExam(result);break;
+  case 'theme':switchTheme();break;
+  case 'tutor-example':if(!mic&&!tutorBusy&&tutorExamples[Number(i)]){tutorDraft=tutorExamples[Number(i)][1];tutorNote='';tutor();document.querySelector('#tutor-question')?.focus();}break;
+  case 'tutor-voice':toggleVoice();break;
+  case 'tutor-send':askTutor();break;
   case 'go-study':step('study');break;
   case 'lesson':showTopic(Number(i));break;
   case 'jump-miss':{const d=document.querySelector('#primeiro-erro');if(d){d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})}break}
@@ -651,6 +780,7 @@ root.addEventListener('click',e=>{
 });
 root.addEventListener('input',e=>{
  const t=e.target;
+ if(t.id==='tutor-question'){tutorDraft=t.value.slice(0,1200);return;}
  if(t.dataset.day){state.days[t.dataset.day]=t.checked;save();const focusId=t.dataset.day;render();document.querySelector('[data-day="'+focusId+'"]')?.focus();return;}
  if(t.name!=='ans'||!state.run||t.type==='radio'&&!t.checked)return;
  const z=state.run;z.answers[z.rows[z.at].id]=t.type==='radio'?Number(t.value):t.value;save();
