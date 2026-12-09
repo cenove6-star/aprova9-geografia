@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10358a">
+<meta name="description" content="Simulados, revisão personalizada e exercícios de Geografia para o 9º ano. Estude Globalização e Oriente Médio sem cadastro.">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+/* Aprova9 • the UI is entirely local, including the original SVG illustration. */
+:root {
+  color-scheme: light;
+  font-family: Inter, "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 100%;
+  --bg: #f4f7fd; --surface: #fff; --surface-2: #f7f9fe; --surface-3: #eef4ff;
+  --ink: #14223c; --muted: #4e5e77; --soft: #556781;
+  --primary: #2456df; --primary-ink: #1747c6; --primary-hover: #1744bd;
+  --blue-tint: #eaf1ff; --line: #dbe4f1; --line-heavy: #c5d3ea; --focus: #075fff;
+  --green: #116441; --green-bg: #e7f7ee; --green-line: #b2e1c8;
+  --red: #ac3440; --red-bg: #fff0f0; --red-line: #f0c6ca;
+  --amber: #774411; --amber-bg: #fff3d6; --amber-line: #edd49e;
+  --cyan: #61e6f6; --r: 16px; --r-lg: 24px; --rail-w: 236px;
+  --shadow: 0 2px 5px rgba(23,44,92,.035), 0 10px 40px rgba(23,44,92,.04);
+  --shadow-raised: 0 10px 30px rgba(23,44,92,.16);
+  -webkit-tap-highlight-color: transparent;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1424; --surface: #141e31; --surface-2: #19263b; --surface-3: #192b4a;
+  --ink: #edf3ff; --muted: #b6c5dc; --soft: #a6b9d4;
+  --primary: #416bf2; --primary-ink: #afc8ff; --primary-hover: #2855db;
+  --blue-tint: #202f54; --line: #30415f; --line-heavy: #435a7b; --focus: #92bdff;
+  --green: #a3e8c6; --green-bg: #153429; --green-line: #396954;
+  --red: #ffc2c5; --red-bg: #432431; --red-line: #80505b;
+  --amber: #ffd997; --amber-bg: #402e16; --amber-line: #755627;
+  --shadow: 0 12px 34px rgba(0,0,0,.13); --shadow-raised: 0 10px 30px rgba(0,0,0,.3);
+}
+*,*::before,*::after { box-sizing: border-box; }
+html { min-width: 0; }
+body { min-width: 0; margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6; overflow-wrap: anywhere; }
+svg, img, video, canvas { max-width: 100%; }
+button,input,select,textarea { font: inherit; color: inherit; }
+button,select,summary { cursor: pointer; }
+button:disabled,fieldset:disabled { cursor: not-allowed; }
+a { color: var(--primary-ink); text-underline-offset: .18em; }
+h1,h2,h3,h4,p,figure { margin: 0; }
+h1,h2,h3,h4 { line-height: 1.14; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.057em; font-weight: 820; }
+h2 { font-size: clamp(1.36rem, 3vw, 2rem); letter-spacing: -.035em; font-weight: 790; }
+h3 { font-size: clamp(1.1rem, 2.5vw, 1.3rem); letter-spacing: -.025em; font-weight: 750; }
+p + p { margin-top: .7em; }
+ul,ol { padding-inline-start: 1.35rem; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+[hidden] { display:none !important; }
+::selection { background: #8ab4ff; color: #132755; }
+
+.layout { min-height: 100vh; min-height: 100dvh; }
+.rail { display: none; }
+.shell { min-inline-size: 0; }
+.topbar {
+  min-height: 65px; padding: .65rem max(1rem, env(safe-area-inset-right)) .65rem max(1rem, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--line); background: var(--surface); display:flex; align-items:center; justify-content:space-between; gap: .7rem;
+}
+.breadcrumb { display:flex; align-items:center; gap:.65rem; min-width:0; font-size:.88rem; font-weight:670; color:var(--muted); }
+.breadcrumb svg, .theme-toggle svg { flex:none; width:20px; height:20px; }
+.theme-toggle {
+  flex:none; min-height: 43px; min-width: 43px; padding:.35rem .62rem; border:1px solid var(--line);
+  border-radius:13px; background:var(--surface-2); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+  font-size:.84rem; font-weight:680;
+}
+.theme-toggle:hover { border-color: var(--line-heavy); background:var(--surface-3); }
+.brand { color:var(--ink); display:inline-flex; gap:.68rem; align-items:center; text-decoration:none; font-size:1.25rem; font-weight:850; letter-spacing:-.05em; white-space:nowrap; line-height:1; }
+.brand-mark { background:#2456df; color:#fff; display:inline-grid; flex:none; place-items:center; width:40px; height:40px; border-radius:12px; box-shadow:0 3px 10px #1745c444; }
+.brand-mark svg,.brand-mark img { width:24px; height:24px; }
+.brand small { display:block; color:var(--muted); font-size:.72rem; font-weight:650; letter-spacing:0; margin-top:.25rem; }
+.content { max-width: 1250px; margin-inline:auto; padding:1.18rem 1rem calc(6.2rem + env(safe-area-inset-bottom)); }
+.content > h1 + p,.content > h2 + p { margin-top:.55rem; }
+.mobile-nav {
+  position:fixed; z-index:30; inset:auto 0 0; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr);
+  gap:.16rem; padding:.36rem max(.26rem,env(safe-area-inset-right)) calc(.4rem + env(safe-area-inset-bottom)) max(.26rem,env(safe-area-inset-left));
+  background:var(--surface); border-top:1px solid var(--line); box-shadow:0 -7px 24px rgba(23,44,92,.07);
+}
+.nav { display:grid; gap:.38rem; }
+.nav-item { display:flex; align-items:center; gap:.7rem; padding:.72rem .82rem; color:var(--muted); border:1px solid transparent; border-radius:12px; background:none; text-decoration:none; text-align:left; font-size:.91rem; font-weight:710; min-height:47px; min-width:0; }
+.nav-item:hover { color:var(--ink); background:var(--surface-2); }
+.nav-item.active,.nav-item[aria-current="page"] { background:var(--blue-tint); color:var(--primary-ink); border-color:transparent; }
+.nav-icon,.nav-icon svg,.nav-item > svg { width:20px; height:20px; flex:none; display:inline-block; vertical-align:middle; }
+.mobile-nav .nav-item,.mobile-nav > a,.mobile-nav > button { display:flex; min-height:50px; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:.22rem; padding:.34rem .12rem; border-radius:11px; color:var(--muted); text-decoration:none; font-size:.685rem; font-weight:730; line-height:1.1; }
+.mobile-nav > button { border:0; background:none; }
+.mobile-nav .active,.mobile-nav [aria-current="page"] { background:var(--blue-tint); color:var(--primary-ink); }
+.mobile-nav svg { width:20px; height:20px; flex:none; }
+.rail-note { margin-top:auto; border:1px solid var(--line); border-radius:14px; padding:1rem; background:var(--surface-2); color:var(--muted); font-size:.875rem; line-height:1.45; }
+.rail-note strong { display:block; color:var(--ink); font-size:.94rem; margin-bottom:.3rem; }
+
+.hero {
+  position:relative; isolation:isolate; background:radial-gradient(ellipse at 96% 6%,#2f72ef 0%,transparent 68%), linear-gradient(127deg,#142d83,#1844bb 76%);
+  color:#fff; border-radius:var(--r-lg); min-width:0; display:flex; align-items:center; overflow:hidden;
+  padding:clamp(1.35rem,4.5vw,2.8rem); min-height: 258px; box-shadow:0 14px 34px #1b46bb28;
+}
+.hero-copy { position:relative; z-index:1; flex:1 1 auto; max-width: 45rem; min-width:0; }
+.hero h1 { max-width:16ch; }
+.hero p { max-width: 53ch; margin-top: .8rem; color:#e3ecff; }
+.hero .muted { color:#e3ecff; }
+.hero .eyebrow { margin-bottom:.62rem; color:#aff6ff; }
+.hero-art { position:absolute; pointer-events:none; right:-4.5rem; top:-3.1rem; width:18rem; height:18rem; z-index:0; opacity:.20; background-repeat:no-repeat; background-position:center; background-size:contain; }
+.hero-art > svg,.hero-art > img { width:100%; height:100%; object-fit:contain; }
+.hero-art:has(> svg, > img) { background:none; }
+.eyebrow { color:var(--primary-ink); font-size:.77rem; font-weight:820; letter-spacing:.11em; text-transform:uppercase; display:flex; align-items:center; gap:.5rem; }
+.hero-actions,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; }
+.hero-actions { margin-top:1.25rem; }
+.hero .btn.primary,.hero .primary:not(.tag):not(.pill) { color:#1538a3; background:#fff; border-color:#fff; box-shadow:none; }
+.hero .btn.primary:hover,.hero .primary:not(.tag):not(.pill):hover { background:#e9f4ff; border-color:#e9f4ff; }
+.hero .secondary,.hero .ghost { color:#fff; background:#ffffff18; border-color:#dbe7ff85; }
+.hero .secondary:hover,.hero .ghost:hover { color:#fff; background:#ffffff2c; }
+.hero :focus-visible { outline-color:#b1f8ff; }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height: 46px; max-width:100%; padding:.55rem 1rem; border:1px solid var(--line-heavy); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none; line-height:1.22; text-align:center; font-size:.93rem; font-weight:740; transition:background-color .15s,border-color .15s,box-shadow .15s; }
+.btn:not(:disabled):hover { background:var(--surface-3); border-color:var(--line-heavy); }
+.btn svg,.actions > button svg,.hero-actions svg { width:18px; height:18px; flex:none; }
+.btn.primary,.btn-primary,button.primary,a.primary { background:var(--primary); border-color:var(--primary); color:#fff; box-shadow:0 3px 8px #1646d22a; }
+.btn.primary:not(:disabled):hover,.btn-primary:not(:disabled):hover,button.primary:not(:disabled):hover,a.primary:hover { background:var(--primary-hover); border-color:var(--primary-hover); }
+.btn.secondary,button.secondary,a.secondary { background:var(--blue-tint); border-color:var(--line); color:var(--primary-ink); }
+.btn.ghost,button.ghost,a.ghost { color:var(--muted); background:transparent; border-color:var(--line); }
+.btn.danger,button.danger,a.danger { color:var(--red); border-color:var(--red-line); background:var(--red-bg); }
+.btn.small,button.small,a.small { min-height:40px; padding:.4rem .7rem; font-size:.875rem; }
+.btn:disabled,.btn[aria-disabled="true"],button:disabled { opacity:.52; box-shadow:none; }
+
+.section-head { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:.5rem 1rem; margin:1.75rem 0 .8rem; }
+.section-head p { margin-top:.3rem; }
+.section-head a { font-size:.9rem; font-weight:720; }
+.muted,.help { color:var(--muted); }
+.help { font-size:.885rem; }
+.grid { display:grid; gap:.85rem; grid-template-columns:minmax(0,1fr); }
+.grid > * { min-width:0; }
+.grid.four { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.card,.panel { min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:clamp(.94rem,2.5vw,1.4rem); box-shadow:var(--shadow); }
+a.card { color:var(--ink); text-decoration:none; transition:border-color .15s, box-shadow .15s; }
+a.card:hover { border-color:var(--line-heavy); box-shadow:var(--shadow-raised); }
+.card h2 + p,.card h3 + p,.panel h2 + p,.panel h3 + p { margin-top:.5rem; }
+.card .actions,.panel .actions { margin-top:.85rem; }
+.stat { display:grid; align-content:start; gap:.25rem; min-width:0; }
+.stat p,.stat small { color:var(--muted); font-size:.88rem; font-weight:645; }
+.stat-value { display:block; font-size:clamp(1.45rem,4vw,2.23rem); font-weight:820; letter-spacing:-.045em; font-variant-numeric:tabular-nums; line-height:1.12; }
+.stat > svg,.topic-icon { padding:.5rem; width:39px; height:39px; flex:none; display:grid; place-items:center; color:var(--primary-ink); background:var(--blue-tint); border-radius:11px; }
+.tag,.pill { display:inline-flex; align-items:center; gap:.35rem; width:max-content; max-width:100%; min-height:26px; padding:.21rem .65rem; border:1px solid var(--line); border-radius:999px; font-size:.77rem; line-height:1.2; font-weight:730; background:var(--surface-2); color:var(--muted); }
+.tag.primary,.pill.learning { color:var(--primary-ink); background:var(--blue-tint); border-color:var(--line-heavy); }
+.pill.mastered { background:var(--green-bg); color:var(--green); border-color:var(--green-line); }
+.pill.pending { background:var(--amber-bg); color:var(--amber); border-color:var(--amber-line); }
+.pill.todo { color:var(--muted); background:var(--surface-2); }
+.topic-list { display:grid; gap:.58rem; min-width:0; }
+.topic-list > .topic-row { width:100%; }
+.topic-row { display:flex; align-items:center; flex-wrap:wrap; gap:.58rem .73rem; min-height:64px; min-width:0; padding:.7rem .8rem; background:var(--surface-2); color:var(--ink); border:1px solid var(--line); border-radius:13px; text-decoration:none; }
+a.topic-row:hover,button.topic-row:hover { border-color:var(--line-heavy); background:var(--surface-3); }
+.topic-icon svg { width:20px; height:20px; }
+.topic-main { flex:1 1 9rem; min-width:0; font-weight:730; text-align:left; }
+.topic-main small { display:block; color:var(--muted); font-size:.84rem; font-weight:550; }
+.progress,progress { display:block; width:100%; height:10px; border:0; border-radius:999px; overflow:hidden; background:var(--surface-3); }
+.progress-fill,progress::-webkit-progress-value { display:block; height:100%; background:linear-gradient(90deg,#2456df,#3f82f0); border-radius:inherit; transition:width .25s ease; }
+progress::-webkit-progress-bar { background:var(--surface-3); }
+progress::-moz-progress-bar { background:#3675ee; }
+.stack { display:grid; gap:.88rem; min-width:0; }
+.stack + .stack { margin-top:1rem; }
+
+.exam { display:grid; gap:1rem; min-width:0; }
+.exam-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem 1rem; }
+.exam-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:.85rem; align-items:start; }
+.exam-grid > * { min-width:0; }
+.question { min-width:0; padding:clamp(1rem,3vw,1.65rem); border:1px solid var(--line); border-radius:var(--r); background:var(--surface); box-shadow:var(--shadow); }
+.question > * + *, .answer > * + * { margin-top:.68rem; }
+.question-prompt { color:var(--ink); font-weight:740; font-size:clamp(1.08rem,2.4vw,1.36rem); line-height:1.44; letter-spacing:-.021em; }
+.option { display:flex; width:100%; min-height:55px; min-width:0; align-items:center; gap:.66rem; padding:.68rem .76rem; border:1px solid var(--line); border-radius:12px; color:var(--ink); background:var(--surface-2); text-align:left; line-height:1.39; }
+.option:hover { border-color:var(--line-heavy); background:var(--surface-3); }
+.option.chosen,.option[aria-pressed="true"],.option:has(:checked) { border-color:var(--primary); background:var(--blue-tint); box-shadow:0 0 0 1px var(--primary); }
+.option > b:first-child,.option > strong:first-child,.option-letter { display:grid; place-items:center; flex:none; min-inline-size:29px; min-block-size:29px; border:1px solid var(--line-heavy); background:var(--surface); border-radius:8px; color:var(--primary-ink); font-size:.84rem; }
+.option input { flex:none; accent-color:var(--primary); }
+.qnav { display:grid; grid-template-columns:repeat(5,minmax(37px,1fr)); gap:.4rem; }
+.qdot { display:inline-grid; place-items:center; min-height:42px; min-width:0; padding:.1rem; border-radius:10px; border:1px solid var(--line-heavy); background:var(--surface-2); color:var(--muted); font-size:.92rem; font-weight:760; font-variant-numeric:tabular-nums; position:relative; text-decoration:none; }
+.qdot:hover { background:var(--surface-3); }
+.qdot.answered { color:var(--green); background:var(--green-bg); border-color:var(--green-line); }
+.qdot.marked::after { position:absolute; right:.22rem; top:.21rem; width:.42rem; height:.42rem; background:#de851f; border-radius:50%; content:""; }
+.qdot.active,.qdot[aria-current] { color:var(--primary-ink); background:var(--blue-tint); border-color:var(--primary); box-shadow:inset 0 0 0 1px var(--primary); }
+.timer { display:inline-flex; gap:.4rem; align-items:center; flex:none; min-height:39px; padding:.34rem .68rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-size:.93rem; font-weight:780; font-variant-numeric:tabular-nums; }
+.timer.danger,.timer[data-urgent="true"] { background:var(--red-bg); color:var(--red); border-color:var(--red-line); }
+.timer svg { width:17px; height:17px; }
+.field { display:grid; gap:.35rem; color:var(--ink); font-weight:700; }
+.field > small { color:var(--muted); font-weight:500; }
+input[type="text"],input[type="number"],input[type="email"],select,textarea {
+  min-height:44px; min-width:0; max-width:100%; padding:.6rem .75rem; border:1px solid var(--line-heavy);
+  background:var(--surface-2); border-radius:11px; color:var(--ink);
+}
+select { appearance:none; padding-inline-end:2rem; background-image:linear-gradient(45deg, transparent 50%, currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%); background-size:5px 5px,5px 5px; background-position:calc(100% - 16px) center,calc(100% - 11px) center; background-repeat:no-repeat; }
+textarea { width:100%; min-height:120px; resize:vertical; display:block; }
+input[type="checkbox"],input[type="radio"]{ accent-color:var(--primary); }
+fieldset { border:1px solid var(--line); border-radius:var(--r); min-width:0; }
+legend { padding-inline:.4rem; font-weight:730; }
+.answer,.feedback { min-width:0; padding:.82rem 1rem; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; }
+.correct.answer,.correct.feedback,.option.correct { background:var(--green-bg); border-color: var(--green-line); color:var(--green); }
+.incorrect.answer,.incorrect.feedback,.option.incorrect { background:var(--red-bg); border-color:var(--red-line); color:var(--red); }
+.partial.answer,.partial.feedback,.option.partial { background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber); }
+.pill.correct,.tag.correct { background:var(--green-bg); border-color:var(--green-line); color:var(--green); }
+.pill.incorrect,.tag.incorrect { background:var(--red-bg); border-color:var(--red-line); color:var(--red); }
+.pill.partial,.tag.partial { background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber); }
+.result-score { color:var(--primary-ink); font-size:clamp(2.8rem,10vw,4.9rem); line-height:.97; font-weight:850; letter-spacing:-.075em; font-variant-numeric:tabular-nums; }
+.flashcard { min-height:180px; display:grid; align-content:center; justify-items:center; gap:.75rem; text-align:center; padding:1.4rem; border:1px solid var(--line-heavy); border-radius:var(--r); background:var(--blue-tint); color:var(--ink); }
+.flashcard h3 { max-width:34ch; }
+.flashcard > p { max-width:52ch; }
+.diagram,.chart { display:block; min-width:0; max-width:100%; border:1px solid var(--line); padding:.8rem; border-radius:13px; background:var(--surface-2); color:var(--ink); overflow-x:auto; }
+.diagram svg,.chart svg { display:block; height:auto; max-width:100%; margin-inline:auto; }
+.diagram figcaption,.chart figcaption { margin-top:.35rem; color:var(--muted); font-size:.86rem; }
+table { border-collapse:collapse; width:100%; min-width:0; }
+td,th { padding:.55rem .48rem; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--ink); font-weight:760; }
+tr:last-child td { border-bottom:0; }
+.empty { min-height:135px; border:1px dashed var(--line-heavy); border-radius:var(--r); padding:1.25rem; text-align:center; display:grid; place-content:center; color:var(--muted); background:var(--surface-2); gap:.4rem; }
+.empty > :is(h2,h3,strong) { color:var(--ink); }
+.toast { position:fixed; inset:auto 1rem calc(5.25rem + env(safe-area-inset-bottom)); margin-inline:auto; width:max-content; max-width:calc(100vw - 2rem); z-index:40; padding:.7rem 1rem; border-radius:12px; background:var(--ink); color:var(--surface); box-shadow:var(--shadow-raised); font-weight:670; }
+.footer { margin-top:2rem; border-top:1px solid var(--line); color:var(--muted); font-size:.86rem; padding:.85rem 0 .2rem; }
+.skip { position:fixed; z-index:100; top: .65rem; left:.65rem; transform:translateY(-200%); background:var(--surface); color:var(--ink); border:2px solid var(--primary); border-radius:8px; padding:.7rem 1rem; font-weight:780; }
+.skip:focus { transform:none; }
+.sr-only { position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+@media (min-width:560px) {
+  .content { padding-inline:1.4rem; }
+  .grid.two,.grid.three { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hero-copy { max-width:72%; }
+  .hero-art { top:-2rem; right:-3rem; width:22rem; height:22rem; opacity:.66; }
+}
+@media (min-width:768px) {
+  .content { padding-inline:1.65rem; padding-top:1.6rem; }
+  .topbar { padding-inline:1.65rem; }
+  .grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .grid.four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .exam-grid { grid-template-columns:minmax(0,1fr) minmax(218px,29%); }
+  .topic-row { flex-wrap:nowrap; }
+}
+@media (min-width:1000px) {
+  .layout { display:grid; grid-template-columns:var(--rail-w) minmax(0,1fr); }
+  .rail { display:flex; position:sticky; top:0; flex-direction:column; gap:1.35rem; min-width:0; height:100vh; height:100dvh; overflow-y:auto; border-right:1px solid var(--line); background:var(--surface); padding:1.25rem 1rem; }
+  .rail .brand { padding:.22rem .3rem .38rem; }
+  .mobile-nav { display:none; }
+  .content { padding:1.75rem clamp(1.25rem,3vw,2.7rem) 2.75rem; }
+  .topbar { padding-inline:clamp(1.25rem,3vw,2.7rem); }
+  .hero-art { width:24rem; height:24rem; top:-3rem; right:0; opacity:.84; }
+  .toast { bottom:1.5rem; }
+}
+@media (min-width:1280px) {
+  .hero-art { width:30rem; height:30rem; top:-5.2rem; right:1.3rem; }
+  .grid,.exam-grid { gap:1rem; }
+}
+@media (max-width:420px) {
+  .btn { padding-inline:.77rem; }
+  .question .actions > .btn { flex: 1 1 auto; }
+  .mobile-nav :is(a,button) { min-width:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+}
+@media print {
+  :root,:root[data-theme="dark"] { color-scheme:light; --ink:#111; --muted:#333; --bg:#fff; --surface:#fff; --surface-2:#fff; --surface-3:#f4f4f4; --line:#bbb; --shadow:none; --primary-ink:#123d91; }
+  .rail,.mobile-nav,.topbar,.skip,.toast,.actions,.hero-art { display:none!important; }
+  .layout { display:block; }
+  .content { padding:0; }
+  .card,.panel,.question,.answer { break-inside:avoid; }
+  .hero { color:#000; min-height:0; background:#fff; box-shadow:none; padding:0 0 .6rem; }
+  .hero p,.hero .eyebrow { color:#222; }
+}
+
+.hero-art { background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20460%20460%22%3E%0A%3Cdefs%3E%3CradialGradient%20id=%22g%22%3E%3Cstop%20stop-color=%22%2359d9fb%22%20stop-opacity=%22.34%22/%3E%3Cstop%20offset=%22.78%22%20stop-color=%22%2359d9fb%22%20stop-opacity=%22.085%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23c0eeff%22%20stop-opacity=%22.08%22/%3E%3C/radialGradient%3E%3C/defs%3E%0A%3Cg%20fill=%22none%22%20stroke=%22%2395d9ff%22%3E%0A%3Ccircle%20cx=%22242%22%20cy=%22229%22%20r=%22174%22%20stroke-opacity=%22.24%22%20stroke-dasharray=%222%206%22/%3E%3Ccircle%20cx=%22242%22%20cy=%22229%22%20r=%22203%22%20stroke-opacity=%22.18%22/%3E%3Ccircle%20cx=%22242%22%20cy=%22229%22%20r=%22148%22%20fill=%22url(%23g)%22%20stroke-opacity=%22.7%22%20stroke-width=%221.5%22/%3E%0A%3Cellipse%20cx=%22242%22%20cy=%22229%22%20rx=%22100%22%20ry=%22148%22%20stroke-opacity=%22.34%22/%3E%3Cellipse%20cx=%22242%22%20cy=%22229%22%20rx=%2252%22%20ry=%22148%22%20stroke-opacity=%22.42%22/%3E%3Cpath%20d=%22M242%2081v296M94%20229h296%22%20stroke-opacity=%22.43%22/%3E%0A%3Cpath%20d=%22M108%20168c77%2043%20192%2043%20268%200m-232-45c63%2028%20133%2028%20196%200M108%20290c77-43%20192-43%20268%200m-232%2045c63-28%20133-28%20196%200%22%20stroke-opacity=%22.31%22/%3E%0A%3Cellipse%20cx=%22242%22%20cy=%22229%22%20rx=%22199%22%20ry=%2248%22%20transform=%22rotate(-29%20242%20229)%22%20stroke=%22%23bcf4ff%22%20stroke-opacity=%22.78%22%20stroke-width=%221.65%22%20stroke-dasharray=%224%205%22/%3E%0A%3Cpath%20d=%22M136%20249q57-132%20186-92m-112%20159q130-22%20112-159m-186%2092q23%2069%2074%2067%22%20stroke=%22%23aef0ff%22%20stroke-opacity=%22.76%22%20stroke-width=%221.4%22/%3E%0A%3C/g%3E%0A%3Cg%20fill=%22%23b2faff%22%3E%3Ccircle%20cx=%22136%22%20cy=%22249%22%20r=%224.5%22/%3E%3Ccircle%20cx=%22210%22%20cy=%22316%22%20r=%224.5%22/%3E%3Ccircle%20cx=%22322%22%20cy=%22157%22%20r=%225%22/%3E%3Ccircle%20cx=%22391%22%20cy=%22152%22%20r=%223%22/%3E%3Ccircle%20cx=%22113%22%20cy=%2299%22%20r=%222%22/%3E%3Ccircle%20cx=%22406%22%20cy=%22290%22%20r=%222.8%22/%3E%3Ccircle%20cx=%2297%22%20cy=%22331%22%20r=%222%22/%3E%3C/g%3E%0A%3Cg%20fill=%22none%22%20stroke=%22%239af4ff%22%20stroke-opacity=%22.65%22%3E%3Ccircle%20cx=%22136%22%20cy=%22249%22%20r=%2210%22/%3E%3Ccircle%20cx=%22210%22%20cy=%22316%22%20r=%229%22/%3E%3Ccircle%20cx=%22322%22%20cy=%22157%22%20r=%2211%22/%3E%3Cpath%20d=%22M365%2090h16m-8-8v16M116%20369h12m-6-6v12%22/%3E%3C/g%3E%0A%3C/svg%3E"); }
+.hero-art:has(> svg, > img) { background-image:none; }
+
+/* Layout rhythm for the actual study views. */
+.section-head > div { min-width:0; }
+.section-head .eyebrow { margin-bottom:.48rem; }
+.content > .section-head:first-child,.exam > .section-head:first-child { margin-top:0; }
+.breadcrumb strong { color:var(--ink); }
+.breadcrumb .brand-mark { width:34px; height:34px; border-radius:10px; }
+.breadcrumb .brand-mark svg { width:21px; height:21px; }
+.topbar .actions { flex:none; gap:.36rem; }
+.btn.theme-toggle { font-size:.84rem; min-height:43px; width:43px; padding:0; }
+.btn.theme-toggle svg { width:20px; height:20px; }
+.rail-note .tag { margin-bottom:.6rem; }
+.hero { background:radial-gradient(ellipse at 96% 6%,#255bd7 0%,transparent 68%), linear-gradient(127deg,#142d83,#1844bb 76%); }
+.hero h1 { max-width:none; }
+.hero .eyebrow { display:inline-block; }
+.home-bottom,.content > .panel:not(:first-child),.content > .flashcard:not(:first-child),.content > .feedback:not(:first-child) { margin-top:1rem; }
+.home-bottom .progress,.panel .progress { margin:.85rem 0; }
+.home-bottom .section-head:first-child,.card > .section-head:first-child { margin-top:0; }
+.home-bottom .card > button,.panel > button { margin-top:.8rem; }
+.home-bottom .card > h3 { margin-top:1rem; margin-bottom:.35rem; }
+.home-bottom .card > ul { margin:.5rem 0 1rem; }
+.home-bottom .card > .chart { margin-top:.8rem; }
+.stat > span.muted { font-size:.875rem; line-height:1.35; }
+.stat > .topic-icon { margin-bottom:.35rem; }
+.stack.card > .btn { align-self:end; justify-self:start; }
+.exam-grid > aside > * + * { margin-top:.72rem; }
+.answer-options { display:grid; gap:.55rem; border:0; padding:0; margin-inline:0; }
+.option { cursor:pointer; }
+.option input { width:1px; height:1px; position:absolute; opacity:0; }
+.option:has(input:focus-visible) { outline:3px solid var(--focus); outline-offset:3px; }
+.option:has(input:disabled) { cursor:default; }
+.diagram > .chart { margin-block:.5rem; }
+.diagram > .chart td,.diagram > .chart th { font-size:.875rem; }
+.diagram > .chart svg { margin-top:.55rem; }
+.diagram > small { display:block; color:var(--muted); line-height:1.4; }
+.toast .btn { background:transparent; color:inherit; border-color:currentColor; }
+.toast .btn:hover { background:var(--surface-3); color:var(--ink); }
+.feedback .field { margin-top:.8rem; }
+.feedback .field select { width:max-content; min-width:110px; }
+#conteudo:focus:not(:focus-visible) { outline:none; }
+@media (min-width:560px) {
+  .diagram > .chart:has(> table + svg) { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(8rem,1fr); gap:.6rem; align-items:center; }
+  .diagram > .chart svg { margin-top:0; }
+}
+@media (max-width:420px) {
+  .breadcrumb { font-size:.77rem; gap:.35rem; }
+  .mobile-nav .nav-item,.mobile-nav > :is(a,button) { font-size:.75rem; }
+}
+
+</style>
+<title>Aprova9 | Recuperação de Geografia</title>
+</head>
+<body><div id="app"><p>Carregando o Aprova9…</p></div><noscript>Ative o JavaScript para usar os simulados e salvar seu progresso.</noscript><script type="module">
+const TOPICS = [
+'Globalização, transportes e telecomunicações','Fábrica global e transnacionais','Desemprego estrutural e conjuntural','Capital especulativo e produtivo','Globalização financeira e interdependência','Fluxos comerciais: importação e exportação','Clima e escassez de água','Petróleo e economia','Diversidade cultural, étnica e religiosa','Israel e Palestina: território e política'
+];
+const LEVELS={basico:'Básico',intermediario:'Intermediário',avancado:'Avançado'};
+const STORAGE='aprova9:v1';
+const fresh=()=>({version:1,history:[],skills:{},exam:null,practice:null,practiceMs:0,theme:'auto',target:8});
+const owed=s=>TOPICS.map((_,i)=>i+1).filter(t=>s.skills[t]?.due);
+function normalize(t){return String(t).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();}
+function near(a,b){
+  if(a===b)return true;if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;
+  let i=0,j=0,d=0;
+  while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>=b.length)i++;if(b.length>=a.length)j++;}
+  return d+(a.length-i)+(b.length-j)<=1;
+}
+function matches(response,term){
+  const a=normalize(response).split(' '), b=normalize(term).split(' ');
+  if(!b[0])return false;
+  return a.some((_,i)=>i+b.length<=a.length&&b.every((t,j)=>near(a[i+j],t)));
+}
+function grade(q,input){
+  if(q.options)return {points:input===q.answer?1:0};
+  const hits=q.rubric.map(terms=>terms.some(t=>matches(input??'',t)));
+  return {points:hits.filter(Boolean).length/4,hits};
+}
+function shuffle(list,random=Math.random){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+function makeExam(bank,state,mode,level,now=Date.now(),random=Math.random){
+  if(state.exam||owed(state).length)return null;
+  const recent=state.history.slice(0,3).flatMap(h=>h.questions.map(x=>x.id));
+  const used=new Set([...state.history.flatMap(h=>h.questions.map(x=>x.id)),...Object.values(state.skills).flatMap(x=>x.seen??[])]);
+  const pools=TOPICS.map((_,i)=>i+1).map(topic=>{
+    if(mode==='reference')return [bank.find(q=>q.id===`ref-${topic}`)];
+    const eligible=bank.filter(q=>q.topic===topic&&!q.id.startsWith('ref-')&&(mode==='final'?q.level!=='basico':q.level===level));
+    return shuffle(eligible,random).sort((a,b)=>(+used.has(a.id))-(+used.has(b.id))
+      || (+recent.includes(a.id))-(+recent.includes(b.id)) || recent.indexOf(b.id)-recent.indexOf(a.id));
+  });
+  const entries=pools.map(p=>p[0]);
+  if(mode!=='reference'){
+    const hasObjective=entries.some(q=>q.options),hasOpen=entries.some(q=>!q.options);
+    if(!hasObjective||!hasOpen){
+      const swaps=pools.map((pool,i)=>({i,q:pool.find(q=>Boolean(q.options)===!hasObjective)})).filter(x=>x.q);
+      swaps.sort((a,b)=>(+used.has(a.q.id))-(+used.has(b.q.id))||(+recent.includes(a.q.id))-(+recent.includes(b.q.id)));
+      if(swaps.length)entries[swaps[0].i]=swaps[0].q;
+    }
+  }
+  return {id:crypto.randomUUID(),mode,level,started:now,deadline:mode==='final'?now+1800000:null,at:0,
+    questions:entries.map(q=>({id:q.id,order:q.options?(mode==='reference'?[0,1,2,3]:shuffle([0,1,2,3],random)):null})),answers:{},marks:[]};
+}
+function report(exam,byId,now=Date.now()){
+  const a=exam.questions.map(({id,order})=>({...grade(byId[id],exam.answers[id]),id,order,input:exam.answers[id]??null}));
+  return {id:exam.id,mode:exam.mode,level:exam.level,date:now,ms:Math.max(0,Math.min(now,exam.deadline??now)-exam.started),
+    score:a.reduce((sum,x)=>sum+x.points,0),questions:a};
+}
+function recompute(s){
+  const timeline=[];
+  for(const t of s.history)for(const q of t.questions)timeline.push({id:q.id,topic:q.topic,points:q.points,date:t.date,exam:true});
+  for(const [topic,skill] of Object.entries(s.skills))for(const t of skill.trials??[])timeline.push({...t,topic:Number(topic),exam:false});
+  timeline.sort((a,b)=>a.date-b.date||(+b.exam)-(+a.exam));
+  for(const [key,skill] of Object.entries(s.skills)){
+    let streak=0,due=false,last=null,seen=[],uniquePasses=[];
+    for(const t of timeline.filter(x=>x.topic===Number(key))){
+      seen.push(t.id);
+      if(t.points<1){streak=0;uniquePasses=[];due=true;last=t.id;continue}
+      if(!uniquePasses.includes(t.id)){uniquePasses.push(t.id);streak=Math.min(2,streak+1)}
+      if(streak>=2)due=false;last=t.id;
+    }
+    Object.assign(skill,{streak,due,last,seen:[...new Set(seen)],status:streak>=2?'mastered':due?(streak?'learning':'pending'):seen.length?'learning':'todo'});
+  }
+}
+function finish(state,byId,now=Date.now()){
+  if(!state.exam)return null;
+  const h=report(state.exam,byId,now);
+  for(const a of h.questions){a.topic=byId[a.id].topic;state.skills[a.topic]??={trials:[]}}
+  state.history.unshift(h);state.exam=null;recompute(state);return h;
+}
+function practiceFor(bank,state,topic,random=Math.random){
+  const s=state.skills[topic]??{};const seen=new Set(s.seen??[]);
+  const pool=shuffle(bank.filter(q=>q.topic===topic&&q.id!==s.last&&!q.id.startsWith('ref-')),random);
+  const never=pool.find(q=>!seen.has(q.id));if(never)return never;
+  const latest=new Map((s.seen??[]).map((id,i)=>[id,i]));return pool.sort((a,b)=>(latest.get(a.id)??-1)-(latest.get(b.id)??-1))[0];
+}
+function recordPractice(s,q,input,ms,now=Date.now()){
+  const g=grade(q,input);s.practiceMs+=Math.min(1800000,Math.max(0,ms));
+  const sk=s.skills[q.topic]??={trials:[]};
+  sk.trials.push({id:q.id,points:g.points,date:now});recompute(s);return g;
+}
+function revise(s,byId,id,qid,points){
+  const h=s.history.find(x=>x.id===id);const row=h?.questions.find(x=>x.id===qid);
+  if(!row||byId[qid]?.options||![0,.25,.5,.75,1].includes(points))return false;
+  row.points=points;row.manual=true;h.score=h.questions.reduce((a,b)=>a+b.points,0);recompute(s);return true;
+}
+function classification(n){return n<5?'Abaixo da média':n<7?'Média atingida, mas precisa melhorar':n<8?'Bom desempenho':n<9?'Ótimo desempenho':'Excelente desempenho';}
+function metrics(s){
+  const {history:h}=s;const points=h.flatMap(x=>x.questions.map(q=>q.points));return {last:h[0]?.score??null,best:h.length?Math.max(...h.map(x=>x.score)):null,
+    avg:h.length?h.reduce((a,b)=>a+b.score,0)/h.length:null,count:h.length,rate:points.length?points.filter(p=>p===1).length/points.length:0,
+    mastered:Object.values(s.skills).filter(x=>x.status==='mastered').length,time:s.practiceMs+h.reduce((a,b)=>a+b.ms,0)};
+}
+function validState(s,byId){
+  const obj=v=>v&&typeof v==='object'&&!Array.isArray(v), ids=new Set(Object.keys(byId)), point=v=>[0,.25,.5,.75,1].includes(v), stamp=v=>Number.isFinite(v)&&v>=0, mode=v=>['reference','free','final'].includes(v), ans=x=>x===undefined||x===null||([0,1,2,3].includes(x))||(typeof x==='string'&&x.length<=3000);
+  if(!obj(s)||s.version!==1||!['auto','light','dark'].includes(s.theme)||!Number.isFinite(s.target)||s.target<5||s.target>10||!Array.isArray(s.history)||s.history.length>500||!obj(s.skills)||!stamp(s.practiceMs))return false;
+  const entries=xs=>Array.isArray(xs)&&xs.length===10&&xs.every(q=>obj(q)&&ids.has(q.id))&&new Set(xs.map(q=>byId[q.id].topic)).size===10;
+  const order=(q)=>byId[q.id].options?Array.isArray(q.order)&&q.order.length===4&&q.order.every(x=>[0,1,2,3].includes(x))&&new Set(q.order).size===4:q.order===null;
+  if(s.history.some(h=>!obj(h)||typeof h.id!=='string'||!mode(h.mode)||!LEVELS[h.level]||!stamp(h.date)||!stamp(h.ms)||!entries(h.questions)||h.questions.some(q=>!order(q)||!point(q.points)||!ans(q.input)||q.topic!==byId[q.id].topic)))return false;
+  if(Object.entries(s.skills).some(([k,v])=>!/^([1-9]|10)$/.test(k)||!obj(v)||!Array.isArray(v.trials)||v.trials.length>5000||v.trials.some(t=>!obj(t)||!ids.has(t.id)||byId[t.id].topic!==+k||!point(t.points)||!stamp(t.date))))return false;
+  if(s.exam!==null){const e=s.exam;if(!obj(e)||typeof e.id!=='string'||!mode(e.mode)||!LEVELS[e.level]||!stamp(e.started)||(e.mode==='final'?e.deadline!==e.started+1800000:e.deadline!==null)||!Number.isInteger(e.at)||e.at<0||e.at>9||!entries(e.questions)||!e.questions.every(order)||!obj(e.answers)||Object.entries(e.answers).some(([k,v])=>!e.questions.some(q=>q.id===k)||!ans(v))||!Array.isArray(e.marks)||e.marks.some(k=>!e.questions.some(q=>q.id===k)))return false;}
+  if(s.practice!==null){const p=s.practice;if(!obj(p)||!ids.has(p.id)||!ans(p.input)||!stamp(p.started)||!order(p)||!(p.feedback===null||(obj(p.feedback)&&point(p.feedback.points))))return false;}
+  return true;
+}
+function hydrate(s){for(const h of s.history)h.score=h.questions.reduce((a,b)=>a+b.points,0);recompute(s);return s;}
+
+const {questions:g,lessons:gl}=(()=>{
+const levels=['basico','intermediario','avancado'];
+const g=(topic, list)=>list.map(([prompt,possibilities,answer,explanation],i)=>{
+ const item={id:'g'+topic+'-'+(i+1),topic,level:levels[Math.floor(i/5)],prompt,explanation};
+ return Array.isArray(possibilities)?{...item,options:possibilities,answer}:{...item,model:possibilities,rubric:answer.map(s=>s.split('|'))};
+});
+const t1=g(1,[
+ ['Qual tecnologia permitiu trocar informações instantaneamente entre continentes?', ['Carro de tração animal','Internet','Carta manuscrita enviada de navio','Ferrovia sem conexão internacional'],1,'A internet permite comunicar, enviar dados e compartilhar informações em tempo real.'],
+ ['Qual mudança facilitou o transporte de grandes volumes pelo oceano?', ['Padronização dos contêineres','Fim dos portos','Redução da capacidade dos navios','Proibição de rotas marítimas'],0,'Contêineres padronizados são transferidos com facilidade entre navios, trens e caminhões.'],
+ ['Qual situação é um exemplo de integração global no cotidiano?', ['Feira de um bairro que só recebe produtos locais','Reunião por vídeo de uma turma com estudantes de outro continente','Cultivo para consumo exclusivo da própria família','Jogo de tabuleiro em casa'],1,'A videoconferência conecta pessoas separadas pela distância por meio das telecomunicações.'],
+ ['O que se move principalmente por cabos de fibra óptica entre continentes?', ['Minério','Contêineres','Dados digitais','Combustíveis'],2,'Cabos de fibra óptica transmitem dados; cargas físicas exigem meios de transporte.'],
+ ['Explique como transporte e internet ajudam uma loja brasileira a vender mercadorias para outro país.','A internet permite anunciar e receber pedidos no exterior. O transporte leva a mercadoria até o comprador, reduzindo o tempo de entrega.',['internet|conexao|rede','pedido|anunci|vend','transporte|navio|aereo|logistic','entreg|comprador|cliente'],'PEDIDOS circulam como informação; mercadorias precisam de logística física.'],
+ ['Um pedido online é confirmado em segundos, mas a entrega internacional demora dias. Qual distinção explica isso?', ['Dados e produtos usam o mesmo transporte','A troca digital é rápida, mas o deslocamento de mercadorias é físico','A distância deixou de existir para todos os fluxos','Produtos vão por satélite'],1,'Telecomunicações transmitem informação; produtos dependem de rotas, distâncias e prazos.'],
+ ['Qual par ilustra, respectivamente, fluxo de mercadorias e fluxo de informações?', ['Contêiner com café e mensagem de rastreamento','Aula online e ônibus lotado','E-mail e e-mail','Streaming e teleconferência'],0,'O café é bem material; uma mensagem de rastreamento é informação.'],
+ ['Uma comunidade tem internet lenta e cara, enquanto outra tem fibra acessível. Qual conclusão é válida?', ['A globalização distribui a infraestrutura igualmente','A rede digital elimina desigualdades por si só','A integração global pode ser desigual','Nenhuma comunidade usa comunicação'],2,'Preço, infraestrutura e qualidade do serviço variam entre pessoas e lugares.'],
+ ['Que efeito o transporte refrigerado pode ter no comércio de frutas?', ['Impede qualquer exportação','Prolonga a conservação durante trajetos maiores','Substitui o cultivo das frutas','Elimina a necessidade de armazenamento'],1,'O controle de temperatura reduz perdas de produtos perecíveis durante a viagem.'],
+ ['Compare a função de um cabo submarino e a de uma rota marítima na globalização.','O cabo submarino transmite dados digitais. A rota marítima permite o deslocamento de mercadorias em navios. Os dois conectam lugares de países diferentes.',['cabo|fibra','dados|informac|mensag','rota|marit|onavio|navio','mercad|produto|carga'],'Um fluxo informacional não deve ser confundido com o fluxo material.'],
+ ['Um porto foi fechado temporariamente, embora sua rede de dados continuasse ativa. Que efeito é mais provável?', ['Toda carga chega normalmente porque os dados circulam','A logística sofre atrasos, mesmo com pedidos e rastreamento ativos','Contêineres passam pelos cabos submarinos','Somem todas as comunicações do país'],1,'As redes digitais ajudam a coordenar a entrega, mas não substituem portos e transporte.'],
+ ['O frete entre dois países ficou mais barato. Por que pequenas empresas ainda podem não exportar?', ['A redução do frete elimina todos os obstáculos','Toda pequena empresa já domina mercado estrangeiro','Custos, infraestrutura, documentação e acesso digital ainda variam','Frete barato impede vendas'],2,'A redução de um custo não elimina barreiras produtivas, regulatórias e técnicas.'],
+ ['Uma empresa decide abrir um depósito perto de um terminal multimodal. Qual combinação explica a decisão?', ['Integração entre caminhões, trens e navios para facilitar transferências','Eliminação imediata do comércio externo','Interrupção de toda a circulação regional','Preferência por duplicar trajetos sem necessidade'],0,'Terminais multimodais permitem transferir cargas entre diferentes meios de transporte.'],
+ ['Uma turma assistiu ao mesmo evento ao vivo em países diferentes. Por que isso não significa que todos tiveram igual oportunidade de participar?','A transmissão depende da internet. Diferenças de acesso, custo e qualidade da conexão podem excluir pessoas e lugares, apesar da circulação global da informação.',['internet|rede','acesso|infraestrutura','cust|preco|qualidade','desigual|exclu|limita|diferenc'],'Circular globalmente não quer dizer alcançar toda a população da mesma maneira.'],
+ ['Um produtor usa rastreamento de cargas e vende a clientes de vários países. Explique como essas redes se complementam e cite um obstáculo.','A internet comunica pedidos e permite rastrear. A logística desloca produtos aos compradores de outros países. Uma interrupção portuária pode atrasar entregas.',['internet|dados|comunic|rastrea','transporte|logistica|navio','produto|mercadoria|carga','atras|bloque|cust|interrup|infraestrutura'],'A integração combina redes materiais e imateriais e depende de infraestrutura funcional.']
+]);
+const t2=g(2,[
+ ['Que situação caracteriza uma transnacional?', ['Tem operação empresarial em mais de um país','Tem apenas um balcão e nunca atua fora da cidade','Não realiza atividade econômica','Trabalha exclusivamente para consumo familiar'],0,'Uma transnacional organiza atividades como produção ou comercialização por unidades em diversos países.'],
+ ['A expressão fábrica global destaca:', ['Produção inteira em uma só casa','Divisão das etapas de produção entre diferentes países','Produção sem transporte','Troca apenas entre vizinhos'],1,'Cada etapa pode acontecer num território integrado por redes comerciais, produtivas e logísticas.'],
+ ['Qual etapa envolve juntar peças para formar o produto final?', ['Pesquisa','Publicidade','Montagem','Descarte'],2,'A montagem combina os componentes produzidos anteriormente.'],
+ ['Um notebook é projetado na Coreia do Sul, usa peças de Taiwan e é montado no Vietnã. O melhor conceito é:', ['Monocultura','Fábrica global','Economia de subsistência','Isolamento industrial'],1,'A fabricação está dividida entre diferentes países.'],
+ ['O que significa chamar uma empresa de transnacional? Dê uma operação que ela pode fazer fora do país de origem.','É uma empresa com atividades em mais de um país. Pode manter uma filial de produção ou de vendas no exterior.',['empres|grupo|companhia','mais de um pais|varios paises|outros paises|diferentes paises|internacional|exterior','atividad|operac|atuac|filial','produc|montag|vend|distribu|fabrica'],'Transnacional envolve uma presença organizada em diferentes países.'],
+ ['Por que uma empresa pode preferir produzir chips em um país e montar equipamentos em outro?', ['Para aproveitar fornecedores e condições diferentes','Porque as peças não podem circular nunca','Para eliminar toda etapa de transporte','Para produzir apenas para a própria família'],0,'Fornecedores especializados, mão de obra, infraestrutura e custos influenciam a localização das etapas.'],
+ ['Uma empresa escolhe montar produtos perto dos compradores. O objetivo provável é:', ['Aumentar sempre a distância das entregas','Facilitar distribuição e reduzir custos logísticos','Impedir a circulação dos bens','Abandonar os mercados consumidores'],1,'A proximidade dos compradores pode reduzir tempo e custo da distribuição.'],
+ ['Qual é uma diferença entre exportar e abrir uma unidade produtiva no exterior?', ['Toda exportação exige planta industrial no destino','Só empresas sem produtos abrem fábricas no exterior','Exportar é vender para fora; instalar unidade desloca parte das operações','As duas ações são idênticas'],2,'Vender ao exterior não é o mesmo que instalar uma operação lá.'],
+ ['Por que contar apenas o local da montagem pode esconder a origem industrial de um celular?', ['Porque os componentes e o projeto podem vir de vários países','Porque a montagem sempre cria todo componente usado','Porque nenhum celular é produzido fora do Brasil','Porque redes internacionais não transportam peças'],0,'A montagem é apenas uma etapa de uma cadeia distribuída.'],
+ ['Uma marca projeta um tênis em um país, fabrica o tecido em outro e monta o produto num terceiro. Nomeie o modelo e indique uma vantagem.','É a fábrica global: projeto, componentes e montagem são distribuídos entre países. A marca pode aproveitar fornecedores especializados e reduzir custos.',['fabrica global|cadeia global|rede produtiva','divid|distribu|separ','paises|territorios|nac','cust|fornec|especializ|lucro'],'A cadeia produtiva combina etapas e vantagens de diferentes territórios.'],
+ ['Uma enchente paralisou a única fábrica de um componente essencial. Por que o produto pode faltar longe de lá?', ['Cada montagem depende de fornecedores ligados em cadeia','Nenhum componente sai do seu país','A fábrica global impede qualquer falta','A queda de oferta sempre aumenta a produção'],0,'Dependência de um fornecedor pode espalhar o impacto a outras partes da cadeia.'],
+ ['Qual medida aumenta a resiliência quando um componente só vem de um fornecedor?', ['Reduzir alternativas de compra','Ter fornecedores aptos em diferentes regiões','Eliminar o estoque e depender da mesma rota sem plano','Ignorar todas as opções de transporte'],1,'Diversificar fontes pode reduzir a dependência de uma única interrupção.'],
+ ['Uma cidade atrai uma unidade de montagem. Qual avaliação é mais equilibrada?', ['Vai enriquecer todo morador automaticamente','Não pode gerar qualquer trabalho','Pode criar empregos, mas o impacto depende de condições de trabalho e vínculos com fornecedores locais','Sempre elimina toda indústria local'],2,'Efeitos de unidades industriais variam conforme emprego, encadeamentos locais e regulação.'],
+ ['Como a divisão da produção entre países pode reduzir custos e, ao mesmo tempo, criar vulnerabilidade?','A empresa escolhe locais especializados ou mais baratos para cada etapa, mas passa a depender de fornecedores e rotas internacionais. Uma interrupção pode atrasar a montagem.',['etapa|divis|distribu','cust|barat|especializ','fornec|rota|transporte','atras|interrup|depend|falt'],'Uma mesma organização pode trazer eficiência e expor a produção a interrupções.'],
+ ['Um país vende peças brutas e outro concentra design e marcas. Explique por que integrar a mesma cadeia não garante ganhos iguais.','Etapas diferentes geram valores diferentes. Design e marca podem obter maior parcela da receita, enquanto fornecedores de peças enfrentam dependência e concorrência.',['etapa|funcao','valor|receita|lucro|ganho','design|marca|tecnolo','depend|concorr|desigual|bargan'],'Integração em cadeia global não equivale a dividir lucros em iguais proporções.']
+]);
+
+const t3=g(3,[
+ ['Quando máquinas assumem tarefas antes feitas por trabalhadores e algumas vagas desaparecem, o desemprego tende a ser:', ['Conjuntural','Estrutural','Inexistente','Sazonal por causa das férias'],1,'Mudanças duradouras de tecnologia e produção podem eliminar ou alterar ocupações.'],
+ ['Uma loja demite porque vende menos durante uma recessão. O caso é principalmente:', ['Trabalho informal','Aumento da produção','Desemprego conjuntural','Automação'],2,'Uma queda temporária da atividade econômica caracteriza desemprego conjuntural no exemplo.'],
+ ['Qual frase descreve melhor o desemprego estrutural?', ['Resulta de mudanças persistentes na economia e nas ocupações','Sempre termina na próxima semana','Atinge somente funcionários públicos','Só existe por férias programadas'],0,'Mudanças na organização do trabalho podem tornar certas qualificações ou funções menos demandadas.'],
+ ['Qual medida pode ajudar trabalhadores quando sua ocupação desaparece após automação?', ['Suspender todos os serviços','Oferecer formação para novas funções','Ignorar a mudança de tecnologia','Reduzir o acesso à escola'],1,'A formação pode facilitar a transição para outras atividades, embora não garanta emprego.'],
+ ['Dê um exemplo de desemprego conjuntural e explique por que ele pode diminuir quando a demanda volta.','Em uma recessão, uma loja vende menos e demite. Com a recuperação das vendas, a necessidade de trabalhadores pode aumentar e a empresa pode contratar de novo.',['recess|cris|queda','vend|demand|consumo','recuper|volta|cresce','contrat|empreg|vaga'],'O desemprego conjuntural está ligado a variações da atividade, mas a retomada não garante recontratação de cada pessoa.'],
+ ['Uma padaria demite por queda das vendas e depois contrata quando os clientes retornam. O caso ilustra:', ['Uma mudança permanente de profissão','Uma resposta conjuntural à mudança da demanda','Automação da linha produtiva','Um fluxo de exportação'],1,'A redução das vagas acompanha o ciclo de vendas, sem mudança estrutural informada.'],
+ ['O setor cresce novamente, mas não reabre vagas de cobrança manual porque os pagamentos foram digitalizados. Que causa persiste?', ['Estrutural, pela nova organização do serviço','Conjuntural, porque a demanda segue baixa','Sazonal, porque é um verão','Nenhuma, porque o setor cresceu'],0,'A demanda do setor voltou, mas os postos antigos perderam espaço para processos digitais.'],
+ ['Um mesmo trabalhador pode sofrer efeitos estruturais e conjunturais?', ['Não, são fenômenos de épocas distintas','Não, porque desemprego depende apenas da vontade da pessoa','Sim, uma crise pode ocorrer ao mesmo tempo que mudanças tecnológicas','Sim, porque os termos significam a mesma coisa'],2,'As duas causas são diferentes, mas podem interagir na mesma região e no mesmo período.'],
+ ['Qual par corresponde primeiro a uma mudança estrutural e depois a uma conjuntural?', ['Recessão e robôs','Digitalização permanente de bilheterias e fechamento temporário de vagas por crise','Fim de férias e digitalização','Queda de vendas e queda de vendas'],1,'A digitalização é mudança duradoura; a crise reduz a atividade na conjuntura.'],
+ ['Compare uma demissão por digitalização de caixas e outra por redução de vendas em uma recessão.','A primeira é estrutural: a digitalização mudou a ocupação. A segunda é conjuntural: a recessão reduziu as vendas e a demanda pelo trabalho.',['estrutural','digital|auto|tecnolo','conjuntural','recess|vend|cris|demand'],'O diagnóstico depende da causa, não apenas de saber se houve demissão.'],
+ ['A produção subiu e o emprego não voltou ao mesmo nível. Qual investigação ajuda a distinguir as causas?', ['Ver se os postos foram automatizados ou se as vagas ainda não voltaram por falta de demanda','Observar apenas o nome das empresas','Ignorar a tendência anterior à crise','Olhar só a altura dos prédios'],0,'É preciso comparar condições econômicas e mudanças em tecnologia e organização.'],
+ ['A automação em um setor eliminou tarefas repetitivas e criou cargos técnicos. Qual conclusão é defensável?', ['Os trabalhadores eliminados sempre assumirão as novas vagas','O total de vagas obrigatoriamente ficará igual','Mudam tarefas e qualificações exigidas; a transição pode gerar desemprego estrutural','A tecnologia só pode reduzir empregos, nunca criar'],2,'As novas vagas podem exigir formação que trabalhadores dispensados ainda não possuem.'],
+ ['Por que políticas de estímulo à demanda podem não resolver todo desemprego?', ['Porque nenhuma empresa responde a vendas','Porque ocupações transformadas ainda podem exigir requalificação','Porque demanda e produção nunca se relacionam','Porque só existem empregos temporários'],1,'Se a causa é estrutural, a recuperação da atividade pode não recriar postos antigos.'],
+ ['Uma indústria fez demissões durante uma crise e parte das vagas não voltou após adotar robôs. Explique as duas causas.','Durante a crise, a queda de vendas gerou desemprego conjuntural. Depois, os robôs mudaram permanentemente algumas funções, causando desemprego estrutural nesses postos.',['cris|recess|vend','conjuntural','rob|auto|tecnolo','estrutural'],'A sequência mostra queda temporária de demanda e transformação duradoura das vagas.'],
+ ['Um município tem lojas demitindo por baixa nas vendas e uma fábrica trocando operadores por sistemas automatizados. Sugira uma resposta para cada caso.','Para a queda de vendas, medidas de retomada econômica podem sustentar a demanda. Para a automação, a formação para novas funções pode ajudar trabalhadores a mudar de ocupação.',['vend|cris|conjuntural','demand|retomada|consum|recuper','auto|estrutural|tecnolo','formac|curso|qualifica|treina'],'A resposta faz mais sentido quando identifica se o problema é conjuntural ou estrutural.']
+]);
+const t4=g(4,[
+ ['Qual ação representa capital produtivo?', ['Comprar máquinas para ampliar uma fábrica','Comprar divisas para revender amanhã por mais','Comprar ações apenas para revender após um boato','Apostar na variação de preço de um título no mesmo dia'],0,'A aquisição de máquinas aumenta ou moderniza a capacidade produtiva.'],
+ ['Uma aplicação busca lucro revendendo rapidamente um ativo que subiu de preço. O exemplo é típico de:', ['Capital produtivo','Capital especulativo','Importação de máquinas','Investimento em infraestrutura'],1,'A operação busca ganho financeiro com variação rápida de preço.'],
+ ['Uma cooperativa usa seu excedente para montar uma unidade que beneficia grãos. Trata-se de:', ['Fuga de capitais','Especulação cambial','Capital produtivo','Aposta em preço de ação'],2,'O recurso financia infraestrutura para transformar e produzir bens.'],
+ ['Qual informação mais ajuda a distinguir investimentos produtivos dos especulativos?', ['A cor da embalagem dos produtos','O objetivo e o uso do recurso','O nome do banco onde a conta está','O bairro em que mora o investidor'],1,'O critério é se o recurso amplia produção ou busca ganhos por oscilações de preço.'],
+ ['Dê um exemplo simples de capital produtivo e diga o que ele muda na produção.','Uma fábrica compra uma máquina para produzir mais unidades por dia; o investimento amplia sua capacidade produtiva.',['compr|invest','maq|equip|ferrament|fabrica','produz|produc|unidade','aument|amplia|capacidade|melhor'],'O exemplo precisa ligar o gasto a uma mudança concreta na capacidade produtiva.'],
+ ['Uma empresa vende novas ações e gasta os recursos numa nova linha de produção. Que conclusão é melhor?', ['A operação não pode apoiar a produção porque envolve bolsa','A emissão pode financiar investimento produtivo conforme o uso do dinheiro','Se envolve ações, é sempre especulação','A empresa abriu mão de produzir'],1,'O mercado financeiro pode também financiar projetos produtivos.'],
+ ['Qual par apresenta capital especulativo e capital produtivo, nessa ordem?', ['Reforma de fábrica e compra de máquinas','Treinamento da equipe e reforma de depósito','Revenda rápida apostando na oscilação de preço e construção de uma fábrica','Compra de máquina e revenda de moeda'],2,'O primeiro busca ganho de preço; o segundo monta infraestrutura produtiva.'],
+ ['Um estrangeiro usa dinheiro para construir uma unidade industrial local e contratar pessoal. Por que isso pode ser produtivo?', ['Porque não há investimento nessa situação','Porque o valor é aplicado em capacidade de produção','Porque toda origem estrangeira o torna especulativo','Porque produzir é sempre revender títulos'],1,'A classificação depende da finalidade, não da nacionalidade de quem investe.'],
+ ['Qual situação NÃO permite concluir, por si só, que o dinheiro seja especulativo?', ['Compra com o objetivo declarado de revenda imediata após alta','Aposta na oscilação cambial diária','Aplicação negociada por meio de um banco','Compra rápida motivada apenas por alta de preço esperada'],2,'O uso de instituição financeira não basta para definir objetivo ou prazo do investimento.'],
+ ['Compare comprar moeda para revender após uma alta e comprar equipamentos para ampliar uma marcenaria.','Comprar moeda buscando lucro com a alta é especulativo. Comprar equipamentos é produtivo, pois aumenta ou melhora a produção da marcenaria.',['especulativ','preco|alta|valoriza|oscila','produtiv','equip|maquina|produc|capacidade'],'O objetivo e o uso do dinheiro distinguem os dois casos.'],
+ ['Divulga-se um boato e grande volume de recursos sai rapidamente de um mercado. Qual consequência é plausível?', ['A volatilidade dos preços pode aumentar','A moeda deixa de ter cotação para sempre','O mercado torna-se imune a informações','Toda fábrica dobra a produção'],0,'Entradas e saídas rápidas podem intensificar oscilações, mas não determinam sempre o mesmo resultado.'],
+ ['Duas pessoas compram ações: uma aposta na reação a uma notícia e a outra investe em uma emissão que financiará um projeto industrial. Qual análise é a mais cuidadosa?', ['A primeira tem objetivo especulativo; a segunda pode financiar expansão produtiva','As duas são obrigatoriamente do mesmo tipo','A primeira financia sempre nova fábrica','A segunda não tem relação possível com produção'],0,'O mesmo tipo geral de ativo pode aparecer em contextos com finalidades diferentes.'],
+ ['Uma pousada compra equipamentos para economizar energia e não aumenta o número de quartos. Isso pode ser investimento produtivo?', ['Não, porque não abriu outra unidade','Sim, porque moderniza a prestação do serviço','Não, porque serviços não fazem parte da economia','Só se revender no dia seguinte'],1,'Investimento produtivo pode melhorar eficiência e qualidade de um serviço, sem ampliar imediatamente volume.'],
+ ['Explique por que nem todo investimento feito na bolsa é necessariamente especulação. Cite dois usos possíveis.','A compra de ativos para revenda rápida pode buscar lucro com oscilações. Já uma emissão de ações pode financiar equipamentos e ampliar a produção de uma empresa.',['reved|revend|vend|curto','oscil|preco|especul|lucro','emiss|financi','maquin|equip|produc|fabrica'],'O investimento financeiro é um meio; a finalidade e o uso dos recursos esclarecem o caso.'],
+ ['Uma empresa descarta uma opção de ganho cambial rápido e decide instalar painéis solares para operar a fábrica. Compare os objetivos.','O ganho cambial rápido buscaria lucro com variações da moeda. Os painéis são investimento produtivo, pois reduzem custos de energia da fábrica e alteram sua operação.',['camb|moeda','lucro|ganho|especul|oscila','produtiv|operac|produc','energi|cust|eficien'],'O exemplo ilustra ganho de preço versus modernização das condições de produção.']
+]);
+
+const t5=g(5,[
+ ['Uma família brasileira compra um produto cujo preço acompanha a cotação de moeda estrangeira. Isso mostra:', ['Que o Brasil não se relaciona com a economia mundial','Que o câmbio pode influenciar preços domésticos','Que todo comércio é local','Que cotação e preços nunca se relacionam'],1,'Quando custos ou referências de mercado são internacionais, mudanças cambiais podem chegar ao preço local.'],
+ ['O que a globalização financeira facilita?', ['Transferência e aplicação de recursos entre países','Transporte de recursos exclusivamente em cédulas pelo correio','Eliminação de bancos e bolsas','Fechamento obrigatório de toda economia'],0,'Tecnologia, instituições e regras de mercado tornam possíveis fluxos financeiros entre países.'],
+ ['Interdependência econômica significa que:', ['As economias nunca trocam bens','Nenhuma decisão externa afeta empresas locais','Economias conectadas podem influenciar umas às outras','Todos os países têm a mesma moeda'],2,'Comércio, finanças e investimentos ligam países e podem transmitir efeitos.'],
+ ['Uma empresa estrangeira deixou de investir após sofrer perdas no país de origem. Qual fluxo foi afetado?', ['Circulação de recursos de investimento','Troca de estação climática','Migração de animais','Movimento das marés'],0,'Condições financeiras em um país podem mudar decisões de investimento em outros.'],
+ ['Explique, com um exemplo, como um acontecimento econômico em um país pode afetar outro.','Uma recessão no exterior pode reduzir compras de exportações brasileiras. A queda de vendas pode reduzir a receita das empresas no Brasil, mostrando interdependência.',['recess|cris|demand|queda','outro|exterior|internacion|pais|brasil','compr|exp|venda','empresa|receita|depend|empreg'],'O exemplo deve mostrar um canal concreto que conecta as economias.'],
+ ['Um parceiro comercial entra em recessão e passa a comprar menos calçados brasileiros. O mecanismo inicial é:', ['Queda da demanda externa pelas exportações','Aumento obrigatório de todas as importações brasileiras','Desaparecimento da moeda do parceiro','Aumento instantâneo na produção das fábricas brasileiras'],0,'As exportações dependem da demanda de consumidores e empresas de outros lugares.'],
+ ['Se o real perde valor frente ao dólar e o preço externo da peça não muda, o custo dessa peça em reais tende a:', ['Desaparecer','Aumentar','Nunca poder mudar','Diminuir necessariamente'],1,'São necessários mais reais para pagar o mesmo preço em dólares, considerando as demais condições constantes.'],
+ ['Um fundo vende ativos em vários países depois de sofrer perdas em outro. Que fenômeno está ilustrado?', ['Fim do comércio','Isolamento nacional','Contágio financeiro entre mercados','Expansão de um deserto'],2,'Carteiras e mercados conectados transmitem pressões de vendas entre economias.'],
+ ['Dois países importam trigo. Um depende de um fornecedor só e o outro tem vários. Em caso de quebra da safra do fornecedor único, quem tende a ter mais flexibilidade?', ['O país com fontes diversas','O país com fonte única por definição','Nenhum, porque trigo não pode circular','Apenas quem não importa trigo'],0,'Ter várias origens pode permitir substituições, embora não elimine todos os riscos.'],
+ ['Como uma crise externa pode chegar a uma economia tanto pelo comércio quanto pelas finanças?','A crise pode reduzir a demanda por exportações, diminuindo vendas. Pelo canal financeiro, investidores podem retirar recursos ou bancos reduzir crédito, dificultando investimento.',['export|vend|demand','financ|investidor|banco','retir|credit|capital','cris|recess|queda'],'Mercadorias e capital circulam por canais diferentes e ambos transmitem mudanças.'],
+ ['O dólar sobe. Qual situação pode ocorrer ao mesmo tempo, mantendo constantes as demais condições?', ['Insumos importados ficam mais caros em reais e uma venda em dólares rende mais reais ao exportador','Todo importado fica mais barato em reais e todos perdem receita','Exportações e importações ficam sempre iguais','Ninguém é afetado porque o real é uma moeda diferente'],0,'A taxa de câmbio afeta custos e receitas de forma diferente para quem compra ou recebe em moeda estrangeira.'],
+ ['Uma crise externa encarece crédito, mesmo em empresas que só vendem no mercado interno. Qual explicação é plausível?', ['Não há qualquer mecanismo que conecte empresas internas ao exterior','Bancos e investidores conectados podem reduzir oferta de financiamento','Vendas internas são automaticamente exportações','Crédito não depende de instituições financeiras'],1,'Mercados financeiros e instituições podem transmitir choques mesmo sem transações comerciais diretas.'],
+ ['Qual afirmação evita exagerar o efeito da interdependência?', ['Todo país reage exatamente igual à mesma crise','Uma crise externa nunca afeta outro país','O impacto muda conforme exposição, políticas e alternativas disponíveis','O comércio é a única conexão que pode transmitir crises'],2,'Exposições e respostas nacionais variam, então os efeitos de um choque também variam.'],
+ ['Uma importadora paga em dólar e uma exportadora recebe em dólar. Explique por que uma alta do dólar pode afetá-las de maneiras diferentes.','A importadora passa a gastar mais reais para pagar o mesmo preço externo, enquanto a exportadora recebe mais reais pelo mesmo valor em dólares, se as demais condições não mudarem.',['import','export','mais reais|caro|custo|encarec','receb|receita|ganho|converte'],'O efeito simples de conversão é diferente para compras e vendas, mas margens e volumes também podem mudar.'],
+ ['Uma crise atinge um importante comprador de uma região exportadora. Sugira uma estratégia para reduzir a dependência e explique seu limite.','Procurar compradores em vários mercados reduz a dependência de um só país e pode compensar parte da queda. Encontrar clientes leva tempo e uma crise ampla também pode atingir outros mercados.',['divers|varios|novos','mercad|comprad|cliente','depend|reduz|compens','temp|limite|risco|ampla|global'],'Diversificar reduz certos riscos, mas não elimina todo choque, nem acontece instantaneamente.']
+]);
+const scenarios=[
+ {names:['Brasil','Austrália','Índia','China'],values:[92,260,42],unit:'milhões de toneladas de minério',q:'Qual país envia a maior quantidade ao destino?',kind:'max'},
+ {names:['Brasil','Vietnã','Colômbia','Alemanha'],values:[80,36,24],unit:'milhares de toneladas de café',q:'Qual país envia a menor quantidade ao destino?',kind:'min'},
+ {names:['México','Canadá','Japão','Estados Unidos'],values:[75,45,30],unit:'milhares de componentes',q:'No diagrama, os Estados Unidos estão exportando ou importando componentes?',kind:'import'},
+ {names:['Brasil','Argentina','Paraguai','Portugal'],values:[10,30,15],unit:'milhares de toneladas de soja',q:'Qual país é o destino de todos os fluxos?',kind:'dest'},
+ {names:['Argentina','Canadá','França','Egito'],values:[27,56,13],unit:'milhares de toneladas de trigo',q:'Indique a seta mais grossa e explique sua origem, destino e significado.',kind:'explain'},
+ {names:['Brasil','Bolívia','Peru','Chile'],values:[52,36,14],unit:'milhares de toneladas de produtos agrícolas',q:'Qual é a diferença entre o maior e o menor fluxo?',kind:'diff'},
+ {names:['México','Coreia do Sul','Brasil','Canadá'],values:[45,60,15],unit:'milhares de autopeças',q:'Somando os três fluxos, quanto chegou ao destino?',kind:'total'},
+ {names:['Marrocos','Itália','Grécia','Espanha'],values:[12,18,6],unit:'milhares de toneladas de azeitonas',q:'Qual país envia ao destino o dobro do volume enviado pela Grécia?',kind:'twice',key:0},
+ {names:['Colômbia','Brasil','Etiópia','Itália'],values:[30,90,40],unit:'milhares de toneladas de café',q:'Se a seta do Brasil vale 90, qual seta corresponde a um terço dessa quantidade?',kind:'third',key:0},
+ {names:['Tailândia','Índia','Paquistão','Indonésia'],values:[55,90,35],unit:'milhares de toneladas de arroz',q:'Compare os dois maiores fluxos: informe a origem de cada um e a diferença entre eles.',kind:'compare'},
+ {names:['Brasil','Canadá','Ucrânia','Egito'],values:[40,80,40],unit:'milhares de toneladas de grãos',q:'Que porcentagem do total representado vem do Canadá?',kind:'percent',key:50},
+ {names:['Chile','Peru','México','China'],values:[68,50,22],unit:'milhares de toneladas de cobre',q:'Se o Peru aumentar seu volume em 20, qual passa a ser a maior origem e com qual quantidade?',kind:'change',key:'Peru, 70'},
+ {names:['Vietnã','Brasil','Colômbia','Japão'],values:[34,81,25],unit:'milhares de toneladas de café',q:'Qual conclusão NÃO pode ser feita com base apenas nestes dados?',kind:'limit'},
+ {names:['Canadá','Estados Unidos','Argentina','Nigéria'],values:[27,55,18],unit:'milhares de toneladas de trigo',q:'Qual proporção do total importado mostrado corresponde aos dois menores fluxos juntos?',kind:'percent',key:45},
+ {names:['Brasil','Austrália','África do Sul','China'],values:[70,105,25],unit:'milhares de toneladas de minério',q:'Explique o que a seta mais grossa permite concluir e por que não se pode deduzir a balança comercial a partir deste diagrama.',kind:'balance'}
+];
+const normalize=(s)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const t6=scenarios.map((s,i)=>{
+ const [a,b,c,d]=s.names,v=s.values,m=Math.max(...v),n=Math.min(...v),sum=v.reduce((x,y)=>x+y,0),lo=s.names[v.indexOf(n)],hi=s.names[v.indexOf(m)];
+ const diagram={title:'Exportações ao destino — cenário fictício',unit:s.unit,rows:v.map((value,j)=>({from:s.names[j],to:d,value})),note:'Dados hipotéticos para fins educacionais. As setas apontam do exportador ao importador.'};
+ const q={id:'g6-'+(i+1),topic:6,level:levels[Math.floor(i/5)],diagram,prompt:s.q};
+ const qObj=(options,good, explanation)=>({...q,options,answer:options.indexOf(good),explanation});
+ const disc=(model,rubric,explanation)=>({...q,model,rubric,explanation});
+ switch(s.kind){
+ case 'max': return qObj(s.names,hi,hi+' tem o maior volume e a seta mais grossa.');
+ case 'min': return qObj(s.names,lo,lo+' tem o menor volume e a seta mais fina.');
+ case 'import': return qObj(['Importando','Exportando para os três países','Exportando para o Japão apenas','O diagrama não tem origem nem destino'],'Importando','As setas chegam aos Estados Unidos: esse país compra os produtos dos exportadores.');
+ case 'dest': return qObj(s.names,d,'Todas as pontas das setas terminam em '+d+'.');
+ case 'explain': return disc(hi+' envia '+m+' '+s.unit+' a '+d+'. A seta mais grossa representa o maior volume exportado.',[[normalize(hi)],[normalize(d)],[String(m)],['maior volume','maior quant','mais export','maior fluxo']],'A origem é '+hi+', o destino é '+d+' e a espessura representa o volume de carga.');
+ case 'diff': return qObj([m-n,m+n,m,n].map(String),String(m-n),'Subtraímos o menor fluxo do maior: '+m+' − '+n+' = '+(m-n)+'.');
+ case 'total': return qObj([m,sum-n,sum,sum+n].map(String),String(sum),'O total é '+v.join(' + ')+' = '+sum+'.');
+ case 'twice': case 'third': return qObj(s.names,s.names[s.key],'O volume correspondente é '+v[s.key]+' '+s.unit+', originado em '+s.names[s.key]+'.');
+ case 'compare': {let second=[...v].sort((x,y)=>y-x)[1], sn=s.names[v.indexOf(second)];return disc(hi+' envia '+m+', e '+sn+' envia '+second+' '+s.unit+'. A diferença é '+(m-second)+'.',[[normalize(hi)],[normalize(sn)],[String(m-second)],[String(m),String(second),s.unit.split(' ').slice(0,2).join(' ')]],'Ordene os fluxos pelo volume e depois subtraia a quantidade do segundo maior do primeiro.');}
+ case 'percent': return qObj(['25%','45%','50%','80%'],s.key+'%','O total é '+sum+'. A quantidade pedida dividida por '+sum+', vezes 100, dá '+s.key+'%.');
+ case 'change': return qObj(['Chile, 68','Peru, 70','México, 42','China, 20'],s.key,'O Peru passa de 50 para 70, superando os 68 do Chile.');
+ case 'limit': return qObj([d+' é importador no esquema',hi+' tem o maior fluxo mostrado',lo+' tem a menor seta do diagrama',hi+' é o maior exportador mundial de café'],hi+' é o maior exportador mundial de café','O desenho mostra só fluxos fictícios de três origens para um destino, não todo o comércio mundial.');
+ default: return disc(hi+' envia '+m+' '+s.unit+' à '+d+', maior fluxo mostrado. Não dá para calcular a balança comercial sem comparar todas as exportações e importações em valor monetário.',[[normalize(hi)],[String(m),'maior fluxo','maior volume'],['export','venda'],['import','compra']],'As espessuras mostram volumes desse recorte; balança comercial exige valores das exportações e importações do território em um período.');
+ }
+});
+
+const reference=[
+ {id:'ref-1',topic:1,level:'intermediario',prompt:'O processo de globalização se intensificou nas últimas décadas. Qual fator contribuiu diretamente para esse processo?',options:['O fechamento das fronteiras comerciais.','A modernização dos transportes e das telecomunicações.','A redução da circulação internacional de capitais.','O isolamento econômico dos países.'],answer:1,explanation:'Transporte mais rápido e telecomunicações modernas facilitaram a circulação de mercadorias, pessoas e informações entre territórios.'},
+ {id:'ref-2',topic:2,level:'intermediario',prompt:'Uma empresa possui sede nos Estados Unidos, produz componentes no Japão e realiza a montagem de seus produtos na China. Qual conceito geográfico explica essa organização? Explique também uma vantagem econômica para a empresa.',model:'Fábrica global, divisão das etapas produtivas entre diferentes países, buscando reduzir custos e aumentar os lucros.',rubric:[['fabrica global','cadeia global','cadeia internacional'],['divis','separ','espalh','distribu'],['paises','territorios','nacoes','locais'],['cust','lucr','fornec','especializ','vantagem','economiz']],explanation:'O local da sede, o dos componentes e o da montagem são diferentes, e suas atividades fazem parte de uma mesma cadeia produtiva.'},
+ {id:'ref-3',topic:3,level:'intermediario',prompt:'Uma indústria substituiu funcionários por robôs. Outra empresa demitiu trabalhadores devido à queda das vendas durante uma crise econômica. Esses casos representam, respectivamente:',options:['Desemprego conjuntural e estrutural.','Desemprego estrutural e tecnológico.','Desemprego conjuntural e conjuntural.','Desemprego estrutural e conjuntural.'],answer:3,explanation:'Robôs alteram de modo duradouro as funções. A queda nas vendas durante crise é um efeito conjuntural.'},
+ {id:'ref-4',topic:4,level:'intermediario',prompt:'Explique a diferença entre capital especulativo e capital produtivo. Apresente um exemplo de cada um.',model:'Capital especulativo busca ganhos financeiros, frequentemente de curto prazo, como comprar ações para revendê-las rapidamente. Capital produtivo busca ampliar a produção, como investir em máquinas e fábricas.',rubric:[['ganho financeiro','ganhos financeiros','lucro','oscila','valoriza','diferenca de preco'],['acoes','revend','moeda','cambio','bolsa','titulo'],['produc','capacidade','moderniz','produtiv'],['maquin','fabrica','equip','obra','instalac']],explanation:'A distinção está na finalidade: lucro pela variação de valor ou aplicação de recursos para manter, ampliar ou modernizar produção.'},
+ {id:'ref-5',topic:5,level:'intermediario',prompt:'Uma crise financeira iniciada nos Estados Unidos provocou prejuízos em empresas brasileiras e em outros países. Esse fenômeno demonstra:',options:['A independência financeira dos países.','O desaparecimento das empresas transnacionais.','A interdependência das economias no mundo globalizado.','A redução das relações comerciais internacionais.'],answer:2,explanation:'Mercados vinculados por crédito, comércio e investimentos podem transmitir os efeitos de uma crise entre países.'},
+ {id:'ref-6',topic:6,level:'intermediario',prompt:'Qual país mais exporta minério de ferro para a China e qual é o significado da diferença de espessura das setas?',model:'Austrália. Quanto mais grossa a seta, maior a quantidade exportada: a Austrália envia 300 milhões de toneladas para a China.',rubric:[['australia'],['gross','espess','larga'],['maior','mais','aument'],['quant','volume','export','tonel']],explanation:'A Austrália tem o maior fluxo (300). A seta expressa volume e o sentido aponta para o país importador.',diagram:{title:'Exportações de minério de ferro para a China',unit:'milhões de toneladas de minério de ferro',rows:[{from:'Brasil',to:'China',value:150},{from:'Austrália',to:'China',value:300},{from:'Índia',to:'China',value:50}],note:'Dados fictícios para fins educacionais.'}}
+];
+// Expand concept prefixes into complete Portuguese words so the scorer can
+// tolerate a typo without requiring the original phrase or matching any substring.
+const canonicalTerms = 'venda vendas vendem mercadoria mercadorias capacidade investimento produção produtividade transporte transportes logística clientes cliente comprador compradores entrega entregas entregam tecnologia tecnologias tecnológica recessão recessões crise crises recuperação contratações contratou contratação exporta exportação exportações importação importações importador importadores comprou compra compras preços preço quantidade quantidades valor valorizar valorização oscila oscilação oscilações rápida rapidamente revenda revendeu produto produtos internet informação informações dados digitais computador produção produtivo expandir expansão ampliação ampliar modernização modernizar maquinário máquinas equipamentos ganhos ganho lucro lucros estoque rede redes consumidores consumo atendimento fornecedores fornecedor especializado especializados especialização distribuição distribui divisão dividir separação separou instalações instalação empresa empresas países país nações territórios exterior internacional custos custo economia economizar barato barateamento conexão conexões dependência depender dependem alternativas substituições atrasos atraso atrasou interrupção interrompeu desabastecimento bloqueio inflações encarecimento caro mais longo salários investimento financiamento financiou financia crédito capital banco bancos investidor investidores aplicação aplicações regiões formação educação curso cursos qualificação qualificar treinamento treinamentos limita limitação desigual desigualdade exclui exclusão digitalização digital automatização automação automatizado emprego empregos vagas vagas produtivas ocupação ocupações cobrou cobranças robôs robô consumidores estrada estradas porto portos ferroviário estrada navios avião fibra volume volumes'.split(' ').map(normalize);
+const questions=[...reference,...t1,...t2,...t3,...t4,...t5,...t6].map(q=>{
+ if(!q.rubric)return q;
+ const words=normalize(q.model).match(/[a-z0-9]+/g)??[];
+ return {...q,rubric:q.rubric.map(concept=>[...new Set(concept.flatMap(term=>{
+  const key=normalize(term);
+  const starts=[...words,...canonicalTerms].filter(word=>key.length>=3&&!key.includes(' ')&&word.startsWith(key));
+  return [key,...starts];
+ }))])};
+});
+const lessons={
+ 1:{summary:'Transportes movem pessoas e bens. Telecomunicações movem dados e informações. Redes mais rápidas intensificam a globalização.',detail:'Portos, ferrovias, rodovias e aeroportos conectam territórios. Cabos de fibra óptica e redes móveis ajudam a coordenar pedidos e rastreamento. A integração é desigual: rapidez, preço e qualidade dependem da infraestrutura.',example:'Comprar um tênis pela internet leva minutos, mas o produto ainda depende de caminhões, navios e prazos de entrega.',model:'A modernização dos transportes diminui tempo e custo de deslocamento. As telecomunicações aceleram a transmissão de informações e coordenam o comércio.',mistakes:['Dizer que a internet transporta a mercadoria.','Afirmar que toda população tem o mesmo acesso às redes.'],keywords:['Transporte','Telecomunicações','Fluxos','Infraestrutura'],flashcards:[{q:'Qual é a diferença entre um fluxo de informação e um fluxo material?',a:'Um transporta dados; o outro desloca bens físicos.'},{q:'Como contêineres facilitam importações e exportações?',a:'A padronização permite transferir cargas entre meios de transporte.'},{q:'Na globalização, todos os territórios se conectam do mesmo modo?',a:'Não. Infraestrutura, custos e acesso variam.'}]},
+ 2:{summary:'Na fábrica global, etapas de produção são divididas entre países. Uma transnacional mantém operações em diferentes países.',detail:'Projeto, fabricação de peças, montagem e comercialização podem acontecer longe uns dos outros. Empresas escolhem localizações considerando fornecedores, custos, mão de obra, infraestrutura e mercados. Se um fornecedor indispensável parar, outras etapas podem atrasar.',example:'Uma bicicleta pode ser projetada em um país, ter o quadro fabricado em outro e ser montada num terceiro.',model:'O caso é de fábrica global: várias etapas ocorrem em países distintos. Isso permite recorrer a fornecedores especializados e reduzir custos.',mistakes:['Confundir exportar mercadorias com abrir uma filial no exterior.','Achar que a montagem revela de onde vieram todos os componentes.'],keywords:['Fábrica global','Transnacional','Montagem','Fornecedores'],flashcards:[{q:'O que diferencia fábrica global de uma fábrica isolada?',a:'A cadeia distribui etapas produtivas entre vários territórios conectados.'},{q:'Uma vantagem possível da divisão produtiva?',a:'Acesso a fornecedores especializados ou redução de custos.'},{q:'Um risco de depender de fornecedor único?',a:'Uma interrupção pode atrasar toda a cadeia.'}]},
+ 3:{summary:'Desemprego estrutural envolve mudanças duradouras nas ocupações. Desemprego conjuntural acompanha as oscilações da economia.',detail:'Automação e reorganização industrial podem tornar certas funções menos comuns e exigir novas qualificações. Numa recessão, queda nas vendas pode provocar demissões sem que a ocupação desapareça. Os dois efeitos podem coexistir.',example:'Um supermercado reduz o trabalho de caixa após automatizar pagamentos. Outra loja demite porque uma crise derrubou as vendas.',model:'A automação mudou os postos de trabalho, causando desemprego estrutural. A crise reduziu temporariamente a demanda, causando desemprego conjuntural.',mistakes:['Trocar os exemplos de crise e automação.','Usar o tempo que alguém está sem emprego como único critério.'],keywords:['Estrutural','Conjuntural','Automação','Recessão'],flashcards:[{q:'Robôs substituem uma função. Qual tipo?',a:'Estrutural, quando a mudança dos postos é persistente.'},{q:'Vendas caem durante recessão. Qual tipo?',a:'Conjuntural, ligado à queda da atividade.'},{q:'Por que algumas vagas não voltam após a recuperação?',a:'As funções podem ter mudado ou sido eliminadas por mudanças estruturais.'}]},
+ 4:{summary:'Capital produtivo investe na atividade produtiva. Capital especulativo procura ganhar com variações no preço de ativos.',detail:'Máquinas, instalações e melhorias operacionais são exemplos de aplicações produtivas. A compra de moeda para revendê-la rapidamente após alta ilustra especulação. Nem todo investimento na bolsa é especulativo: uma emissão de ações pode financiar uma fábrica.',example:'Uma marcenaria compra uma serra para produzir melhor. Em outro caso, um investidor compra moedas esperando revender após alta.',model:'Capital especulativo busca ganho com variações de preços, como a revenda rápida de ações. Capital produtivo amplia ou moderniza a produção, como comprar máquinas.',mistakes:['Dizer que todo investimento em bolsa é especulação.','Classificar só pela origem estrangeira do dinheiro.'],keywords:['Capital produtivo','Capital especulativo','Máquinas','Ativos'],flashcards:[{q:'Uma máquina nova na fábrica é que tipo de investimento?',a:'Produtivo.'},{q:'Qual o objetivo de uma aplicação especulativa?',a:'Ganhar com oscilações de preço, muitas vezes no curto prazo.'},{q:'Uma emissão de ações pode financiar produção?',a:'Sim, se a empresa usa os recursos em equipamentos, instalações ou expansão.'}]},
+ 5:{summary:'Economias ligadas por comércio e finanças são interdependentes: mudanças em uma podem afetar outras.',detail:'Uma crise pode reduzir compras de produtos estrangeiros e levar investidores a retirar recursos ou bancos a reduzir crédito. O impacto depende de quanto cada economia está exposta e das alternativas que possui.',example:'Se os clientes de um país reduzem compras, a indústria que exporta para esse país pode perder receita.',model:'Uma crise em um grande mercado reduz a demanda pelas exportações de outros países e pode afetar crédito e investimentos. São canais que demonstram interdependência.',mistakes:['Confundir interdependência com dependência em medida igual.','Achar que só o comércio conecta economias.'],keywords:['Interdependência','Crédito','Câmbio','Exportações'],flashcards:[{q:'Quais canais transmitem os efeitos de uma crise?',a:'Comércio, crédito e investimentos, entre outros.'},{q:'Real mais fraco encarece o importado em dólares?',a:'Em reais, tende a encarecer se as outras condições não mudarem.'},{q:'Uma crise afeta os países necessariamente do mesmo modo?',a:'Não. Exposição, políticas e alternativas variam.'}]},
+ 6:{summary:'Exportação é venda para fora; importação é compra de fora. Em diagramas, observe origem, destino e legenda.',detail:'Siga cada seta da origem para o destino e confira a unidade da legenda. Quando a espessura é proporcional à quantidade, a seta mais grossa indica maior fluxo. Um mapa de três fluxos não basta para concluir o total mundial ou calcular a balança comercial.',example:'Se uma seta Brasil → China representa 150 e outra Austrália → China representa 300 na mesma unidade, o fluxo australiano é o dobro.',model:'A seta mais grossa corresponde à maior quantidade. Ela sai do exportador e termina no importador. O gráfico descreve apenas os fluxos mostrados.',mistakes:['Trocar importador e exportador.','Comparar números com unidades diferentes.','Tratar dados hipotéticos como estatísticas oficiais.'],keywords:['Origem','Destino','Importação','Exportação','Legenda'],flashcards:[{q:'De onde sai uma seta de comércio?',a:'Da origem que exporta.'},{q:'Para onde a seta aponta?',a:'Para o destino que importa.'},{q:'Mais grossa significa o quê se a largura é proporcional?',a:'Maior quantidade na unidade indicada.'}]}
+};
+
+
+return {questions,lessons};})();
+const {questions:o,lessons:ol}=(()=>{
+const q = (topic, n, prompt, right, wrong, explanation) => {
+  const answer = (n + topic) % 4;
+  const options = [...wrong];
+  options.splice(answer, 0, right);
+  return {id: 'om-' + topic + '-' + n, topic, level: level(n), prompt, options, answer, explanation};
+};
+const level = n => n < 6 ? 'basico' : n < 11 ? 'intermediario' : 'avancado';
+const d = (topic, n, prompt, model, rubric, explanation = model) =>
+  ({id:'om-' + topic + '-' + n, topic, level:level(n), prompt, model,
+    rubric:rubric.map(g=>g.split('|')), explanation});
+const reference = [
+  {...q(7,1,'As características climáticas predominantes do Oriente Médio influenciam diretamente a ocupação humana. Qual alternativa apresenta essa relação corretamente?','Clima árido e semiárido, com escassez de recursos hídricos.',['Clima equatorial e abundância de água.','Clima polar e concentração populacional nas montanhas.','Clima tropical úmido e abundância de florestas.'],'Em amplas áreas predominam condições áridas e semiáridas. A disponibilidade de água ajuda a explicar a concentração de ocupação perto de rios e outras fontes.'),id:'ref-7',options:['Clima equatorial e abundância de água.','Clima árido e semiárido, com escassez de recursos hídricos.','Clima polar e concentração populacional nas montanhas.','Clima tropical úmido e abundância de florestas.'],answer:1},
+  {...d(8,6,'Explique por que o petróleo torna o Oriente Médio uma região estratégica para a economia mundial.','A região possui importantes reservas e produção de petróleo. Parte é exportada, e países importadores dependem desse recurso para combustíveis, energia, transportes e atividades industriais.',['reservas|jazidas|estoques subterrâneos','produção|extração|produz|extrai','exportação|exporta|exportada|vende a outros países','transporte|combustível|energia|indústria']),id:'ref-8'},
+  {...q(9,1,'Sobre as características culturais e religiosas do Oriente Médio, assinale a alternativa correta.','A região apresenta diversidade étnica e religiosa, incluindo islamismo, judaísmo e cristianismo.',['Todos os habitantes são árabes e muçulmanos.','O cristianismo é a única religião presente na região.','Todos os países possuem a mesma cultura e o mesmo idioma.'],'Há comunidades judaicas, cristãs e muçulmanas, além de outras tradições, e diferentes povos e idiomas.'),id:'ref-9',options:['Todos os habitantes são árabes e muçulmanos.','O cristianismo é a única religião presente na região.','Todos os países possuem a mesma cultura e o mesmo idioma.','A região apresenta diversidade étnica e religiosa, incluindo islamismo, judaísmo e cristianismo.'],answer:3},
+  {...d(10,11,'O conflito entre israelenses e palestinos possui diferentes causas históricas. Explique um dos principais motivos desse conflito e por que ele não pode ser explicado exclusivamente pela religião.','Uma razão é a disputa pelo controle do território. Ela envolve fronteiras, soberania e direitos nacionais, além de questões de segurança e deslocamento. A religião tem importância, mas não explica sozinha essas questões.',['território|fronteira|controle da terra|deslocamento|segurança','soberania|autodeterminação|direitos nacionais|estado|política','religião|religiosa|crenças','não explica sozinha|não é apenas|não se resume|não é só|múltiplas causas|vai além']),id:'ref-10'}
+];
+const questions = [
+...reference,
+q(7,1,'Em uma área desértica da Península Arábica, qual fato ajuda a entender a escassez de água disponível perto da superfície?','A chuva costuma ser escassa.',['A neve cobre o solo o ano inteiro.','A região recebe chuvas diárias e intensas.','O terreno é coberto por geleiras extensas.'],'A chuva escassa limita a renovação de muitos rios, lagos e aquíferos.'),
+q(7,2,'Qual lugar tende a favorecer mais o cultivo sem depender tanto de transporte de água em uma área seca?','Um vale com rio permanente e possibilidade de irrigação.',['Uma duna distante de qualquer fonte hídrica.','Um planalto sem chuva nem água subterrânea acessível.','Uma praia sem fonte de água doce.'],'Um rio permanente pode fornecer água para irrigar, se o uso for gerenciado.'),
+q(7,3,'O que ocorre em uma usina de dessalinização?','Retira-se sal da água para obter água com menos sais dissolvidos.',['Aumenta-se a quantidade de sal da água potável.','Transforma-se areia diretamente em água doce.','Bombeia-se petróleo para dentro de rios.'],'Retirar sais da água do mar pode ampliar a oferta de água doce.'),
+d(7,4,'Explique o que são clima árido e evaporação. Relacione os dois conceitos com a quantidade de água disponível para uso.','No clima árido chove pouco. Evaporação é a passagem da água líquida para o estado gasoso. Quando a reposição é pequena e há perda por evaporação, sobra menos água na superfície.',['chove pouco|pouca chuva|baixa precipitação','evaporação|evaporar','gás|vapor|estado gasoso','menos água|reduz a água|escassez|baixa reposição']),
+q(7,5,'Em um mapa climático do Oriente Médio, aparece uma faixa úmida em meio a grandes áreas secas. O que isso mostra?','Que o predomínio da aridez não elimina diferenças dentro da região.',['Que a faixa úmida impede a existência de desertos.','Que todos os locais recebem exatamente a mesma chuva.','Que um mapa do clima só representa as cidades.'],'Predominante significa frequente ou extenso, não universal.'),
+q(7,6,'Um povoado recebe chuva em poucas semanas do ano e quer usá-la nos meses secos. Qual medida atende diretamente a esse objetivo?','Captar e guardar a água de chuva em cisternas adequadas.',['Pavimentar a área para não captar a chuva.','Substituir reservatórios por iluminação pública.','Descartar a água de chuva assim que ela cair.'],'Cisternas permitem aproveitar parte da chuva em períodos secos, com manejo e tratamento conforme o uso.'),
+q(7,7,'Dois vales recebem a mesma chuva, mas um tem poços duradouros e o outro não. Qual diferença ajuda a explicar o caso?','A capacidade do solo e das rochas de armazenar e transmitir água subterrânea.',['A quantidade de idiomas falados perto de cada vale.','O nome escolhido para cada estrada do vale.','A posição das duas áreas no calendário escolar.'],'As condições geológicas influenciam o armazenamento e o acesso à água subterrânea.'),
+d(7,8,'Uma cidade perdeu parte da água em vazamentos e enfrenta meses secos. Explique como consertar a rede ajuda, o que isso não muda e que hábito doméstico pode complementar a medida.','Consertar vazamentos reduz perdas de água na distribuição. Assim, fica mais água disponível sem captar mais, mas a medida não aumenta a chuva. Banhos mais curtos podem reduzir a demanda.',['vazamento|perdas|desperdício na rede','disponibilidade|água disponível|água chega','não aumenta a chuva|não faz chover|não altera o clima|não muda a chuva','banho curto|banhos mais curtos|fechar a torneira|reutilizar água|economizar em casa']),
+q(7,9,'Um agricultor aplica água por tubos junto às raízes, sem molhar todo o terreno. Que método é esse?','Irrigação por gotejamento.',['Irrigação por inundação.','Irrigação por aspersão sobre todo o terreno.','Dessalinização direta do solo.'],'No gotejamento, a aplicação localizada pode reduzir perdas e uso de água.'),
+d(7,10,'Em um rio que cruza uma fronteira, um país fica rio acima e outro rio abaixo. Explique por que uma grande retirada de água de um lado pode afetar o outro e proponha uma forma de cooperação.','O país rio acima pode retirar parte da água antes de ela seguir. Isso pode diminuir a vazão no país rio abaixo. Os dois podem combinar vazões mínimas e monitorar os volumes juntos.',['rio acima|montante','vazão|fluxo|volume de água','rio abaixo|jusante','acordo|cooperação|monitoramento conjunto|combinar']),
+q(7,11,'Uma prefeitura diz: “Toda a cidade deve usar poços, pois no início a água é barata”. Que informação é mais importante para avaliar se os poços podem abastecer a cidade por décadas?','A relação entre o volume bombeado e a recarga do aquífero.',['O custo inicial das bombas, sem medir a quantidade de água reposta.','A vazão máxima no primeiro dia de teste, sem acompanhar a recarga.','A distância de cada poço à cidade, sem considerar as retiradas ao longo do tempo.'],'Se a retirada supera a recarga por muito tempo, o nível da água subterrânea tende a cair.'),
+d(7,12,'Uma cidade costeira considera ampliar a dessalinização. Indique um benefício e dois custos ou impactos possíveis, explicando o que a técnica faz.','A técnica retira sais da água do mar e amplia a oferta de água doce. Ela consome energia e produz salmoura, cujo descarte exige cuidado ambiental.',['retira sais|retira o sal|remove o sal|separa sais','aumenta a oferta|amplia a oferta|mais água doce|produz água potável','energia|eletricidade','salmoura|resíduo salino|descarte']),
+q(7,13,'Qual conjunto de ações reduz riscos se uma região pode enfrentar ao mesmo tempo seca e falhas de abastecimento?','Reservas seguras, redução de perdas e uso de mais de uma fonte.',['Ampliar o bombeamento do único aquífero, sem estudar a recarga.','Limpar reservatórios existentes, mas abandonar o controle de perdas e manter uma única fonte.','Ampliar uma só usina e operar sem reserva para o caso de falha.'],'A diversificação e o controle de perdas tornam o abastecimento menos vulnerável.'),
+d(7,14,'Um município de clima seco tem uma área pobre longe da rede. Explique como o clima e a infraestrutura podem produzir escassez para moradores. Dê uma medida apropriada para cada causa.','A chuva escassa reduz a reposição de água; captar e armazenar parte da chuva ajuda a lidar com isso. A falta de rede dificulta a distribuição; ampliar a rede pode melhorar o acesso.',['pouca chuva|chuva escassa|baixa precipitação','falta de rede|sem rede|infraestrutura|sem tubulação','reserva|armazenar|cisterna|captação','ampliar a rede|expandir a rede|instalar tubulação|ligar a rede']),
+q(7,15,'Qual avaliação distingue melhor quantidade de água física e acesso a água segura?','Uma cidade pode ter água perto e ainda assim não ter abastecimento seguro se a qualidade ou a distribuição forem inadequadas.',['Um volume alto por habitante é suficiente para medir a qualidade da água.','A existência de uma rede é suficiente para demonstrar que toda a água entregue é potável.','Medir a chuva anual substitui a avaliação da água distribuída nas casas.'],'Ter uma fonte próxima não garante tratamento, distribuição ou acesso à população.'),
+q(8,1,'Que produto costuma ser obtido do refino do petróleo e usado no transporte rodoviário?','Diesel.',['Sal de cozinha.','Madeira.','Minério de ferro.'],'O refino separa e transforma frações do petróleo em produtos como diesel e gasolina.'),
+q(8,2,'O que significa dizer que um país é exportador de petróleo?','Que ele vende petróleo para compradores de outros países.',['Que é proibido vender petróleo naquele país.','Que ele só compra petróleo de outros países.','Que o país substituiu todos os combustíveis por eletricidade.'],'Exportar é vender para o exterior, e importar é comprar de fora.'),
+d(8,3,'Diferencie reserva de petróleo e produção de petróleo. Depois, cite um derivado e um uso dele.','Reserva é a quantidade recuperável de petróleo no subsolo; produção é o que se extrai em certo período. Um derivado é a gasolina, usada como combustível em veículos.',['reserva|jazida|recuperável|subsolo','extrai|extração|retirada|produz por ano','gasolina|diesel|querosene|asfalto','veículo|carro|caminhão|avião|combustível|pavimentação']),
+q(8,4,'Qual setor pode sentir diretamente o aumento do preço do querosene de aviação?','O transporte aéreo, que compra esse combustível.',['O calendário de um país, que ganha dias novos.','A separação oficial de idiomas numa prova.','A orientação dos mapas impressos.'],'O combustível é um custo de operação das companhias aéreas.'),
+q(8,5,'Por que ter reservas de petróleo não é o mesmo que produzir a mesma quantidade todos os anos?','Reserva é uma quantidade recuperável; produção é o fluxo extraído em um período, que varia.',['Reservas e produção não têm qualquer relação com petróleo.','Toda reserva é extraída no exato dia em que é identificada.','Produção e reserva são ambas medidas diárias de chuva.'],'Uma grande reserva é um estoque; a produção depende, entre outros fatores, da capacidade de extração.'),
+q(8,6,'Uma interrupção reduz a oferta de petróleo. Se a demanda não cair e os estoques não compensarem, qual efeito inicial é esperado?','Pressão de alta sobre o preço.',['Queda garantida para zero no preço.','Aumento automático da quantidade física disponível.','Consumo anual igual a zero em todos os países.'],'Com menor oferta relativa à demanda, compradores disputam um recurso mais escasso.'),
+d(8,7,'Suponha que um país importa quase todo o petróleo que usa. Explique como uma alta no preço externo pode afetar transporte e preço de mercadorias.','O país importa seu petróleo e paga mais pela compra externa. O diesel pode ficar mais caro, aumentando o custo do frete. O repasse de parte do custo aumenta o preço final das mercadorias.',['importa|compra no exterior|dependência externa','paga mais|alta no preço|encarece a compra','diesel|frete|custo do transporte','repasse|mercadorias mais caras|preço final|produto encarece']),
+q(8,8,'Se parte do petróleo passa por uma via marítima estreita, o que faz essa via ser estratégica?','Sua interrupção pode afetar muitas cargas e levar ao uso de rotas mais longas ou de alternativas limitadas.',['O petróleo torna a água da rota potável.','A via estreita impede qualquer comércio em outros oceanos.','Navios só conseguem carregar petróleo em águas estreitas.'],'Rotas concentradas ampliam o efeito de interrupções sobre o abastecimento.'),
+q(8,9,'Por que preços altos de petróleo não beneficiam igualmente todos os países da região?','A importância das exportações e dos custos de importação varia de país para país.',['Os países produzem e exportam todos a mesma quantidade.','O preço do petróleo determina a mesma renda para toda população.','Nenhum país pode importar petróleo se tiver alguma produção.'],'Receitas e custos dependem da posição de cada país no comércio e na produção.'),
+d(8,10,'Um governo depende das vendas de petróleo ao exterior. Explique como a queda do preço pode afetar receitas públicas e indique um caminho para reduzir essa dependência.','Se o preço do petróleo cai, as exportações podem gerar menos receita para o governo e pressionar o orçamento. Desenvolver outros setores, como serviços ou indústria, diversifica a economia.',['exportações|vendas externas|vendas ao exterior','queda do preço|preço cai|preço do petróleo cai|petróleo mais barato','orçamento|receita pública|arrecadação|menos receita','diversificação|diversificar|outros setores|serviços|indústria']),
+q(8,11,'Um relatório mostra alta na produção de petróleo, mas queda nas exportações do mesmo país. Que hipótese permite as duas tendências ao mesmo tempo?','O consumo interno aumentou mais que a produção.',['O consumo interno caiu, e todos os volumes que não foram usados na economia do país foram exportados.','O país não consumiu nem armazenou petróleo e exportou toda a sua produção.','O consumo interno e o armazenamento não mudaram, e o país exportou todo o excedente.'],'Parte da produção pode atender à demanda interna, deixando menos volume para exportação.'),
+d(8,12,'Um país importador quer diminuir o impacto de interrupções no abastecimento. Sugira duas medidas e explique o que cada uma resolve.','Diversificar fornecedores evita depender de uma só origem. Estoques estratégicos ajudam a manter o abastecimento durante interrupções temporárias.',['diversificar fornecedores|múltiplos fornecedores|comprar de vários países','uma só origem|um só fornecedor|reduz a dependência|não depende de um','estoque|estoques estratégicos|reservas estratégicas|armazenamento','interrupção temporária|enquanto durar|durante a crise|manter o abastecimento']),
+q(8,13,'Qual exemplo distingue os impactos da redução do uso de petróleo no transporte e na fabricação de materiais?','Veículos podem usar outras fontes de energia, mas alguns plásticos ainda usam insumos derivados do petróleo.',['Trocar o combustível dos veículos substitui na mesma proporção as matérias-primas petroquímicas das fábricas.','A redução do consumo no transporte elimina a demanda de outros setores por derivados.','Se as fábricas ainda usam derivados, é impossível reduzir o consumo de petróleo no transporte.'],'A perda de demanda em um setor não elimina necessariamente o uso do recurso em outros.'),
+q(8,14,'Um jornal compara uma região exportadora de petróleo e outra importadora durante uma queda de preços. Mantidos os volumes, qual efeito é mais plausível?','A exportadora recebe menos por barril e a importadora paga menos por barril.',['As duas recebem mais por barril exportado.','A importadora paga mais por barril e a exportadora também ganha mais.','A redução de preços obriga as duas regiões a zerar o comércio.'],'Com volumes constantes, a menor cotação reduz a receita de venda e o custo de compra por unidade.'),
+d(8,15,'Explique como reservas, rotas de transporte e demanda internacional se combinam para dar importância econômica ao petróleo de partes do Oriente Médio. Dê um exemplo de uso final.','Reservas fornecem possibilidade de extração. Rotas, como caminhos marítimos, ligam produtores e compradores. A demanda de países importadores sustenta o comércio, por exemplo para gerar combustível de transporte.',['reservas|jazidas|petróleo no subsolo','rota|rotas|navios|estreito|transporte marítimo','importadores|compradores externos|demanda mundial|demanda internacional','combustível|transporte rodoviário|avião|gasolina|diesel|indústria']),
+q(9,1,'Em uma feira cultural do Oriente Médio, uma banca apresenta livros em árabe e outra, em persa. Que ideia o exemplo ajuda a entender?','Há diversidade de idiomas na região.',['Todas as pessoas usam o mesmo idioma.','Persa é o nome de uma religião.','Árabe e persa são apenas sistemas de numeração.'],'Árabe e persa são idiomas distintos; são apenas dois exemplos entre muitos.'),
+q(9,2,'Qual par apresenta duas tradições religiosas presentes no Oriente Médio?','Judaísmo e cristianismo.',['Persa e turco.','Árabe e curdo.','Egito e Irã.'],'Judaísmo e cristianismo são exemplos de religiões; idiomas e países são categorias diferentes.'),
+q(9,3,'O que significa dizer que a região apresenta diversidade étnica?','Que nela convivem diferentes povos, com identidades e histórias próprias.',['Que as pessoas têm a mesma origem e identidade.','Que todos necessariamente praticam cada religião da região.','Que nenhum povo tem costumes ou história.'],'Identidade étnica envolve relações com história, cultura e pertencimento, sem significar que todo grupo seja homogêneo.'),
+d(9,4,'Use os exemplos “árabe” e “islamismo” para diferenciar idioma e religião, e dê outro exemplo de cada categoria presente na região.','Árabe é um idioma, e islamismo é uma religião. Persa é outro exemplo de idioma, e cristianismo é outro exemplo de religião.',['árabe|língua árabe','islamismo|islã|religião muçulmana','persa|turco|hebraico|curdo|armênio','cristianismo|judaísmo|fé cristã|religião judaica']),
+q(9,5,'Em uma aula, qual frase evita generalizar os moradores de toda a região?','A região tem populações variadas, com diferenças dentro e entre países.',['Todo país tem um único povo e uma única língua.','Todos os habitantes são obrigatoriamente árabes.','Cada pessoa de um país tem a mesma religião.'],'Países e regiões abrigam pessoas com múltiplas origens e identidades.'),
+q(9,6,'Uma reportagem encontra cristãos de língua árabe. Qual ideia esse exemplo contraria?','Que falar árabe significa necessariamente ser muçulmano.',['Que línguas podem ser usadas por comunidades diferentes.','Que existe cristianismo no Oriente Médio.','Que árabe é uma língua.'],'Idioma e religião são características distintas e não se correspondem de maneira automática.'),
+d(9,7,'Uma pessoa afirma que “Oriente Médio é o mesmo que mundo árabe”. Explique por que é uma generalização usando o Irã como exemplo.','Oriente Médio é um recorte geográfico. Mundo árabe refere-se a sociedades ligadas à língua árabe e a tradições culturais relacionadas. O Irã costuma integrar o Oriente Médio, mas seu idioma oficial é o persa.',['recorte geográfico|região geográfica|região','língua árabe|cultura árabe|idioma árabe','irã|iraniano|iraniana','persa|farsi']),
+q(9,8,'Uma legenda afirma: “Azul: falantes de uma língua; verde: praticantes de uma religião”. Por que essas cores não devem formar uma divisão obrigatória da população?','Uma pessoa pode pertencer aos dois grupos ou a nenhum deles.',['Toda pessoa precisa escolher apenas uma das duas categorias.','Quem fala mais de uma língua deixa de poder ter religião.','Línguas e religiões só existem pintadas em mapas.'],'As categorias usam critérios distintos e podem se sobrepor.'),
+q(9,9,'Dois irmãos nasceram no mesmo país, mas um mantém tradições religiosas familiares e o outro não. Que conclusão é coerente?','Ter a mesma nacionalidade não obriga a ter as mesmas práticas religiosas.',['O local de nascimento passa a ser diferente.','O passaporte prova a prática religiosa de cada um.','O exemplo elimina a diversidade no país.'],'Nacionalidade e prática religiosa são dimensões diferentes da identidade.'),
+d(9,10,'Diferencie nacionalidade e pertencimento étnico. Explique por que o passaporte de uma pessoa não informa sozinho a língua que ela usa em casa.','Nacionalidade é o vínculo com um Estado; pertencimento étnico envolve identidade, história e cultura. Um passaporte indica nacionalidade, mas pessoas do mesmo país podem falar línguas diferentes em casa.',['vínculo com um estado|vínculo jurídico|cidadania|nacionalidade','identidade|história|pertencimento|cultura','passaporte|documento','línguas diferentes|idiomas diferentes|outras línguas|língua familiar|mais de uma língua']),
+q(9,11,'Um mapa mostra só a religião numericamente majoritária em cada país. Que informação o leitor precisa buscar em outra fonte?','Quais são as comunidades minoritárias e como elas se distribuem dentro de cada país.',['Qual religião foi destacada como majoritária em cada país.','Quais áreas foram incluídas no mapa, se o contorno e os nomes aparecem.','Qual símbolo identifica a categoria majoritária, se a legenda já o define.'],'Um mapa da maioria não descreve as minorias ou as variações internas.'),
+d(9,12,'Uma revista quer apresentar a diversidade da região sem transformar povos em estereótipos. Sugira duas decisões editoriais e justifique-as.','A revista pode ouvir pessoas de comunidades diferentes, para mostrar experiências variadas. Também pode separar idioma, etnia e religião, pois uma característica não determina automaticamente as demais.',['ouvir pessoas|entrevistas|depoimentos|fontes de comunidades','experiências variadas|diferentes perspectivas|várias perspectivas|múltiplas vozes','separar|distinguir|diferenciar|não confundir','não determina|não corresponde|categorias diferentes|não implica|não é automática']),
+q(9,13,'Um estudo com moradores de uma só capital encontrou um costume comum entre os entrevistados. É válido concluir que toda a região tem esse costume?','Não. Uma amostra de uma capital não representa automaticamente populações de toda a região.',['Sim, desde que a cidade escolhida tenha mais moradores que as demais.','Sim, desde que o costume seja frequente entre os entrevistados e as respostas sejam anônimas.','Não, porque uma entrevista individual nunca ajuda a estudar costumes de um grupo.'],'Generalizar além da população representada pela amostra pode esconder diferenças.'),
+d(9,14,'Uma turma diz que toda comunidade religiosa tem um só idioma. Dê um contraexemplo com dois idiomas e explique o que ele demonstra.','Há comunidades muçulmanas que usam árabe e outras que usam persa. O caso mostra que uma tradição religiosa pode estar presente entre falantes de idiomas diferentes.',['muçulmanas|muçulmanos|islamismo|islã','árabe|língua árabe','persa|turco|curdo','idiomas diferentes|línguas distintas|religião não determina|várias línguas|mais de um idioma']),
+q(9,15,'Qual fonte seria mais útil para comparar a diversidade de dois países sem misturar religião, língua e nacionalidade?','Um levantamento que faz perguntas separadas sobre essas dimensões e explica a amostra.',['Um mapa que mostra só a religião predominante por país, acompanhado de uma lista de idiomas oficiais.','Um relatório com depoimentos de um grupo religioso de cada capital, sem dados sobre outras comunidades.','Uma base de passaportes que usa nacionalidade como se também registrasse religião e idioma.'],'Perguntas separadas e dados sobre a amostra ajudam a comparar categorias corretamente.'),
+q(10,1,'Em geografia política, a discussão sobre onde passa a linha que separa duas áreas é uma discussão sobre quê?','Fronteiras.',['Umidade do ar.','Placas tectônicas.','Variação de temperatura.'],'Fronteiras delimitam áreas políticas; sua definição pode ser objeto de disputa.'),
+q(10,2,'Qual alternativa descreve um aspecto político do conflito entre israelenses e palestinos?','Debates sobre soberania e reconhecimento.',['Diferenças na duração do inverno.','Posição do planeta em relação ao Sol.','Mudanças na composição do solo.'],'Soberania diz respeito à autoridade política sobre um território; reconhecimento também é uma questão política.'),
+q(10,3,'Uma comunidade perde acesso a sua moradia e precisa sair em razão de uma guerra. Que palavra descreve esse processo?','Deslocamento forçado.',['Migração turística.','Autossuficiência.','Dessalinização.'],'Deslocamento forçado ocorre quando pessoas deixam sua moradia por coerção, violência ou outras ameaças graves.'),
+d(10,4,'Defina soberania em linguagem simples. Relacione-a ao território e dê dois exemplos de temas que podem entrar numa negociação sobre o conflito.','Soberania é a autoridade para governar um território. Numa negociação podem aparecer a definição das fronteiras e medidas de segurança, por exemplo.',['autoridade|poder de governar|autonomia política|autogoverno','território|terra|área','fronteira|fronteiras|limite territorial','segurança|refugiados|jerusalém|reconhecimento']),
+q(10,5,'Por que não é correto tratar pessoas judias e muçulmanas do mundo inteiro como dois grupos com posições políticas únicas?','Pertencer a uma religião não determina uma opinião política, e há diversidade dentro de cada grupo.',['Toda religião é representada por uma única pessoa em todo o mundo.','Aqueles grupos não estão presentes em mais de um país.','Todas as pessoas da mesma religião têm a mesma nacionalidade.'],'É preciso distinguir crenças, nacionalidades e posições de governos, organizações e indivíduos.'),
+q(10,6,'Em 1947, a Assembleia Geral da ONU apresentou uma proposta para a Palestina então sob administração britânica. O que ela propunha?','Dois Estados, um árabe e um judeu, e um regime internacional especial para Jerusalém.',['Um Estado sem fronteiras definido e instalado naquele ano.','A anexação integral por todos os países vizinhos ao mesmo tempo.','A entrega do território a uma empresa para administrar a produção de petróleo.'],'A Resolução 181 propôs a partilha e um regime especial para Jerusalém; proposta e resultado histórico não são a mesma coisa.'),
+d(10,7,'Compare a proposta da ONU de 1947 com o que ocorreu em 1948. Cite dois acontecimentos de 1948 sem tratar a proposta como plenamente executada.','Em 1947, a ONU propôs a partilha em dois Estados. Em 1948, houve a proclamação de Israel e uma guerra, com amplo deslocamento de palestinos. O plano não se concretizou nos termos propostos.',['partilha|dois estados|estado árabe e um judeu','1948|proclamação|independência de israel','guerra|deslocamento|refugiados palestinos','não se concretizou|não foi plenamente|não foi executado|não ocorreu como proposto|não se realizou']),
+q(10,8,'Em mapas históricos, Gaza e Cisjordânia aparecem separadas por outros territórios. Qual pergunta geográfica o mapa ajuda a levantar?','Como articular circulação e administração entre áreas sem continuidade territorial?',['Por que as duas áreas têm exatamente o mesmo clima?','Em que ano todas as disputas foram encerradas?','Quantas pessoas perderam acesso à água no mesmo dia?'],'Descontinuidade é uma característica espacial observável no mapa; sua gestão é uma questão política e prática.'),
+q(10,9,'Qual tema distingue o debate sobre pessoas refugiadas de uma discussão apenas sobre o traçado de fronteiras?','O destino e os direitos das pessoas que tiveram de deixar suas casas.',['A espessura da caneta que desenhou as linhas.','A única cor aceitável para representar fronteiras.','A classificação da água como doce ou salgada.'],'Refúgio e deslocamento tratam do que acontece com pessoas, não apenas de linhas num mapa.'),
+d(10,10,'Explique por que datas e legendas são essenciais ao comparar um mapa de proposta política com um mapa de controle territorial.','A data informa a que momento o mapa se refere, e a legenda explica o significado das cores e linhas. Uma proposta mostra o arranjo sugerido; o mapa de controle mostra quem controlava áreas naquele momento.',['data|momento|período','legenda|cores e símbolos|significado das linhas','proposta|arranjo sugerido|plano','controle|autoridade efetiva|quem governava|quem administrava']),
+q(10,11,'Num debate, alguém afirma que a Guerra de 1967 não teve efeito territorial relevante. Qual fato histórico contradiz a afirmação?','Israel passou a ocupar, entre outras áreas, a Cisjordânia, incluindo Jerusalém Oriental, e a Faixa de Gaza.',['A guerra restaurou o traçado proposto pela ONU em 1947, sem alterações.','O controle da Cisjordânia e da Faixa de Gaza permaneceu como antes da guerra.','A mudança territorial se limitou às áreas fora de Gaza, Cisjordânia e Jerusalém Oriental.'],'A guerra de 1967 alterou o controle de territórios; esses são exemplos registrados pela ONU.'),
+d(10,12,'Um acordo hipotético define uma linha no mapa, mas não trata da situação de pessoas deslocadas nem de garantias contra violência. Por que a linha não resolve tudo?','A linha pode delimitar fronteiras, mas não decide os direitos e o destino das pessoas deslocadas. Também não estabelece garantias de segurança. Um acordo durável precisa lidar com essas questões além do território.',['linha|fronteira|limite','deslocados|refugiados|pessoas deslocadas','segurança|proteção|prevenir violência','direitos|retorno|moradia|indenização|destino']),
+q(10,13,'Uma fonte chama uma linha de “limite proposto” e outra de “fronteira reconhecida”. Como comparar as duas?','Identificar data, fonte e categoria de cada linha antes de concluir que elas representam o mesmo arranjo.',['Tratar as linhas como equivalentes se tiverem a mesma cor, mesmo com legendas diferentes.','Considerar uma proposta como fronteira desde que o mapa tenha sido divulgado depois de uma reunião.','Usar apenas o mapa mais recente, sem verificar se ele mostra proposta ou controle.'],'Propostas, fronteiras e linhas de controle podem ter sentidos políticos e jurídicos diferentes.'),
+d(10,14,'Escolha dois fatores não religiosos do conflito, além de dizer por que são relevantes para negociações.','Território e fronteiras entram nas negociações porque definem as áreas em disputa. A segurança também é importante porque acordos precisam considerar medidas que protejam as populações.',['território|fronteira|assentamentos','segurança|proteção|refugiados|deslocados','controle|limites|definem|delimitam|disputa','população|populações|moradores|pessoas|direitos|prevenção']),
+q(10,15,'Qual frase é mais precisa para explicar por que Jerusalém aparece em negociações políticas e em matérias sobre religião?','Seu significado religioso para várias tradições convive com disputas sobre o status político da cidade.',['Seu significado religioso resolve automaticamente a questão da soberania.','A cidade só é mencionada em assuntos religiosos e não tem importância territorial.','Sua divisão em bairros faz com que todas as questões políticas sejam idênticas.'],'A dimensão religiosa não substitui questões políticas sobre soberania, autoridade e reconhecimento.'),
+];
+const lessons = {
+  7: {
+    summary:'Em amplas áreas do Oriente Médio, a chuva é escassa. A oferta de água depende também de rios, aquíferos, infraestrutura e uso.',
+    detail:'Climas áridos e semiáridos não cobrem toda a região. Onde chove pouco, reservatórios e aquíferos costumam se recompor devagar e a evaporação pode reduzir as reservas superficiais. Cidades, agricultura e indústria usam água, e o acesso depende de captação, tratamento e distribuição. Rios compartilhados podem exigir cooperação. Dessalinização, reúso e irrigação eficiente ajudam, mas têm limites e custos.',
+    example:'Uma família com cisterna pode usar na estação seca parte da água captada na estação chuvosa. É preciso tratar a água conforme o uso.',
+    model:'A chuva escassa reduz a reposição de água. Isso favorece a ocupação perto de fontes de abastecimento. Uma alternativa é reduzir vazamentos e captar água em períodos de chuva, sem depender de uma só fonte.',
+    mistakes:['Confundir água doce com água potável.','Achar que não há rios ou chuvas em parte alguma da região.','Pensar que dessalinização é gratuita ou não produz resíduos.'],
+    keywords:['aridez','precipitação','evaporação','aquífero','dessalinização','vazão'],
+    flashcards:[
+      {q:'O que é um aquífero?',a:'Uma formação subterrânea capaz de armazenar e transmitir água.'},
+      {q:'O que faz a dessalinização?',a:'Remove sais da água, como a do mar, para ser usada depois do tratamento adequado.'},
+      {q:'Ter um rio por perto garante água potável?',a:'Não. A qualidade, o tratamento, a distribuição e o acesso também importam.'},
+      {q:'O que é recarga de um aquífero?',a:'A entrada de água que repõe parte das reservas subterrâneas.'}
+    ]
+  },
+  8: {
+    summary:'Reservas, exportações e rotas de transporte ajudam a explicar a importância estratégica do petróleo de partes do Oriente Médio.',
+    detail:'Reserva é o volume recuperável conhecido; produção é o volume extraído em um período. O petróleo fornece combustíveis e insumos à indústria. Exportadores podem depender de sua receita, e importadores podem ser afetados por interrupções e mudanças de preços. Rotas concentradas têm importância estratégica, pois a interrupção pode afetar muitas cargas. Nem todos os países produzem ou exportam no mesmo volume.',
+    example:'Se o diesel encarece e permanece caro, empresas de entrega podem pagar mais pelo frete e repassar parte desse custo.',
+    model:'Grandes reservas e instalações de produção permitem que alguns países da região exportem petróleo. A demanda por combustíveis e insumos industriais faz o preço e a continuidade dessas vendas importarem para outros países.',
+    mistakes:['Confundir o volume no subsolo com a produção em determinado período.','Dizer que todos os países da região vivem da exportação de petróleo.','Tratar gasolina e petróleo bruto como a mesma coisa.'],
+    keywords:['reservas','produção','exportação','refino','frete','diversificação'],
+    flashcards:[
+      {q:'Qual a diferença entre reserva e produção?',a:'Reserva é estoque recuperável conhecido; produção é volume extraído em um período.'},
+      {q:'O que pode acontecer com o preço quando a oferta cai?',a:'Mantidas a demanda e a falta de compensação por estoques, pode subir.'},
+      {q:'Por que diversificar fornecedores?',a:'Para reduzir a dependência do abastecimento de uma única origem.'},
+      {q:'Além de combustível, que uso há para o petróleo?',a:'Derivados do petróleo servem de matéria-prima para produtos industriais, como vários plásticos.'}
+    ]
+  },
+  9: {
+    summary:'O Oriente Médio reúne diferentes povos, línguas e religiões. Essas categorias podem se cruzar, mas não significam a mesma coisa.',
+    detail:'Árabe, persa, turco, hebraico e curdo são exemplos de línguas usadas na região, com comunidades diversas e multilíngues. Islamismo, cristianismo e judaísmo são alguns exemplos de religiões. Uma mesma língua pode ser usada por pessoas de crenças diferentes, e uma mesma religião está presente entre falantes de vários idiomas. A nacionalidade, ligada ao Estado, não determina a identidade cultural ou o idioma de casa.',
+    example:'Há falantes de árabe tanto em comunidades cristãs quanto em comunidades muçulmanas. O idioma não diz por si só qual é a fé de uma pessoa.',
+    model:'A região é diversa porque reúne povos com histórias diferentes, como árabes, persas e curdos, além de diversas tradições religiosas. Língua, religião e nacionalidade precisam ser analisadas separadamente.',
+    mistakes:['Usar “árabe” como sinônimo de “muçulmano”.','Achar que fronteira política é limite obrigatório entre culturas.','Ler um mapa de maiorias como se as minorias não existissem.'],
+    keywords:['etnia','língua','religião','nacionalidade','identidade','minorias'],
+    flashcards:[
+      {q:'Árabe é sinônimo de muçulmano?',a:'Não. Árabe pode indicar idioma ou identidade cultural; muçulmano indica alguém ligado ao islamismo.'},
+      {q:'Qual é o idioma oficial do Irã?',a:'Persa. Outros idiomas também são usados no país.'},
+      {q:'O que diferencia religião e língua?',a:'Religião se refere a crenças e práticas; língua é um sistema de comunicação.'},
+      {q:'O que não aparece num mapa que só mostra maiorias?',a:'A diversidade de comunidades minoritárias e suas distribuições.'}
+    ]
+  },
+  10: {
+    summary:'O conflito entre israelenses e palestinos envolve território, soberania, segurança e direitos. A religião é uma dimensão, mas não a única.',
+    detail:'Em 1947, a Assembleia Geral da ONU propôs a partilha da Palestina então sob administração britânica em um Estado judeu e um Estado árabe, com regime especial para Jerusalém. Em 1948, Israel proclamou sua independência, houve guerra e deslocamento de palestinos. Em 1967, Israel passou a ocupar áreas como a Cisjordânia, incluindo Jerusalém Oriental, e a Faixa de Gaza. Em materiais de estudo, diferencie fronteiras, controle e propostas, sempre com data e legenda.',
+    example:'Dois mapas da mesma região podem mostrar linhas diferentes porque um registra uma proposta e outro mostra quem controlava as áreas em certa data.',
+    model:'O conflito envolve disputas sobre controle de áreas, soberania e fronteiras, além da segurança e dos direitos das populações. Jerusalém tem significado religioso e também status político disputado. Portanto, não basta citar religião para explicar o conflito.',
+    mistakes:['Tratar um plano de partilha como resultado já executado.','Ignorar a data e a legenda de um mapa.','Atribuir uma posição política única a todas as pessoas de determinada nacionalidade ou fé.'],
+    keywords:['território','soberania','fronteiras','Jerusalém','deslocamento','segurança'],
+    flashcards:[
+      {q:'O que a ONU propôs em 1947?',a:'Partilha em dois Estados e um regime internacional especial para Jerusalém.'},
+      {q:'Por que 1948 é um marco?',a:'Israel proclamou sua independência, ocorreu uma guerra e muitos palestinos foram deslocados.'},
+      {q:'Por que um mapa histórico precisa de data?',a:'Porque propostas, controle territorial e mapas podem representar momentos ou conceitos diferentes.'},
+      {q:'Que temas além da religião aparecem no conflito?',a:'Território, soberania, fronteiras, segurança e direitos de pessoas deslocadas.'}
+    ]
+  }
+};
+
+return {questions,lessons};})();
+const bank=[...g,...o], lessons={...gl,...ol}, byId=Object.fromEntries(bank.map(q=>[q.id,q]));
+const app=document.querySelector('#app');
+let banner='',state, destination='',level='intermediario',resultId='', selectedTopic=1, lessonTab='aula', flashAt=0, flipped=false, detail=false;
+const modeTitles={reference:'Simulado de referência',free:'Simulado de treino',final:'Recuperação Final'};
+const labels={todo:'Não estudado',pending:'Precisa revisar',learning:'Em aprendizado',mastered:'Dominado'};
+const pf=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
+const df=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'});
+const n=x=>x==null?'—':pf.format(x);
+const dur=ms=>{const t=Math.floor(ms/1000), h=Math.floor(t/3600),m=Math.floor(t%3600/60);return h?h+' h '+m+' min':m?m+' min '+t%60+' s':t%60+' s';};
+const clock=ms=>{let s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+const status=t=>state.skills[t]?.status??'todo';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iconPaths={
+ home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ test:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 9h6m-6 4h6m-6 4h4"/>',
+ review:'<path d="M12 7c-4-4-9-2-9-2v14s5-2 9 1c4-3 9-1 9-1V5s-5-2-9 2zm0 0v13"/>',
+ chart:'<path d="M3 3v18h18M8 16v-3m5 3V8m5 8V5"/>',
+ cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/>',
+ moon:'<path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2 2 4 5 4 9s-2 7-4 9c-2-2-4-5-4-9s2-7 4-9z"/>',
+ flag:'<path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ history:'<path d="M3 12a9 9 0 1 1 2.5 6.2M3 6v6h6m3-5v5l4 2"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>'
+};
+const ic=(key,cls='nav-icon')=>'<svg class="'+cls+'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[key]+'</svg>';
+function save(){
+ try{localStorage.setItem(STORAGE,JSON.stringify(state));return true}
+ catch{ banner='Não foi possível salvar neste navegador. Exporte um backup antes de sair.';return false; }
+}
+try{const raw=localStorage.getItem(STORAGE);if(raw){const s=JSON.parse(raw);if(!validState(s,byId))throw Error();state=hydrate(s)}else state=fresh();}
+catch{state=fresh();banner='Não foi possível ler o progresso salvo. Você pode importar um backup nas configurações.';}
+const media=matchMedia('(prefers-color-scheme: dark)');
+function theme(){return state.theme==='auto'?(media.matches?'dark':'light'):state.theme;}
+function applyTheme(){document.documentElement.dataset.theme=theme();document.documentElement.style.colorScheme=theme();}
+media.addEventListener('change',()=>{applyTheme();render()});
+function page(){return destination||'inicio';}
+function route(id,focus=true){
+ if(state.exam?.mode==='final'&&id!=='prova') id='prova';
+ destination=id;render({focus});window.scrollTo(0,0);
+}
+function linkNav(id,label,symbol,active,disabled){
+ return '<button type="button" class="nav-item'+(active?' active':'')+'" data-route="'+id+'"'+(active?' aria-current="page"':'')+(disabled?' disabled':'')+'>'+ic(symbol)+'<span>'+label+'</span></button>';
+}
+const button=(label,action,cls='secondary',attrs='')=>'<button type="button" class="btn '+cls+'" data-action="'+action+'" '+attrs+'>'+label+'</button>';
+const title=(k,h,desc,extra='')=>'<header class="section-head"><div><p class="eyebrow">'+k+'</p><h1>'+h+'</h1><p class="muted">'+desc+'</p></div>'+extra+'</header>';
+const heading=(h,extra='')=>'<div class="section-head"><h2>'+h+'</h2>'+extra+'</div>';
+const pill=(text,kind='todo')=>'<span class="pill '+kind+'">'+text+'</span>';
+const pb=(value,max,label)=>'<div class="progress" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+value+'"><div class="progress-fill" style="width:'+Math.round(100*value/max)+'%"></div></div>';
+const stat=(l,v,d,icon)=>'<article class="card stat"><span class="topic-icon">'+ic(icon)+'</span><span class="muted">'+l+'</span><strong class="stat-value">'+v+'</strong><span class="muted">'+d+'</span></article>';
+function nav(){
+ const root=page(), lock=state.exam?.mode==='final';
+ const group=['prova','simulados'].includes(root)?'simulados':['aula','exercicios','revisao'].includes(root)?'revisao':['historico','resultado','desempenho'].includes(root)?'desempenho':root;
+ return [['inicio','Início','home'],['simulados','Simulados','test'],['revisao','Revisão','review'],['desempenho','Desempenho','chart']].map(([id,l,i])=>linkNav(id,l,i,group===id,lock)).join('');
+}
+function render({focus=false}={}){
+ applyTheme();
+ const root=page(), active=state.exam?.mode==='final', themeLabel=theme()==='dark'?'Ativar modo claro':'Ativar modo escuro';
+ const view={inicio:home,simulados:config,prova:examView,resultado:result,revisao:review,aula:lesson,exercicios:practice,desempenho:performance,historico:history,config:settings}[root]??home;
+ app.innerHTML='<a class="skip" href="#conteudo">Pular para o conteúdo</a><div class="layout"><aside class="rail"><div class="brand"><span class="brand-mark">'+ic('globe')+'</span><span>Aprova<strong>9</strong><small>Recuperação de Geografia</small></span></div><nav class="nav" aria-label="Menu principal">'+nav()+'</nav><div class="rail-note"><span class="tag">9º ANO</span><strong>Recuperação final</strong><span>Globalização e Oriente Médio</span></div></aside><div class="shell"><header class="topbar"><div class="breadcrumb"><span class="brand-mark">'+ic('globe')+'</span><strong>Aprova9</strong><span> · </span><span>Geografia / 9º ano</span></div><div class="actions">'+button(ic('cog'),'settings','theme-toggle','aria-label="Configurações" title="Configurações" '+(active?'disabled':''))+button(ic(theme()==='dark'?'sun':'moon'),'theme','theme-toggle','aria-label="'+themeLabel+'" title="'+themeLabel+'"')+'</div></header><main id="conteudo" class="content" tabindex="-1">'+(banner?'<div class="toast" role="status">'+esc(banner)+' '+button('Fechar','dismiss','small ghost')+'</div>':'')+view()+'<footer class="footer">Aprova9 · Material de estudo independente, não é uma prova oficial.</footer></main></div><nav class="mobile-nav" aria-label="Navegação no celular">'+nav()+'</nav></div>';
+ if(focus)document.querySelector('#conteudo').focus({preventScroll:true});
+}
+function home(){
+ const m=metrics(state), remaining=owed(state).length;
+ const action=state.exam?button('Continuar simulado','continue','primary'):remaining?button('Revisar meus erros','review','primary'):button(state.history.length?'Começar novo simulado':'Começar diagnóstico',state.history.length?'config':'reference','primary');
+ return '<section class="hero"><div class="hero-copy"><p class="eyebrow">GEOGRAFIA · 9º ANO</p><h1>Revise o que você<br> ainda erra.</h1><p>Faça um simulado, entenda seus erros e pratique com questões novas de Globalização e Oriente Médio.</p><div class="hero-actions">'+action+button('Ver conteúdos','browse','secondary')+'</div></div><div class="hero-art" aria-hidden="true"></div></section>'+
+ heading('Seu ritmo de estudo',button('Ver desempenho','performance','ghost small'))+'<div class="grid four">'+stat('Última nota',n(m.last),state.history.length?'de 10 pontos':'Nenhum simulado concluído','test')+stat('Melhor nota',n(m.best),'Meta pessoal: '+n(state.target),'flag')+stat('Tópicos dominados',m.mastered+' / 10','Dois acertos em questões diferentes','review')+stat('Tempo de estudo',dur(m.time),m.count+' simulado(s) concluído(s)','clock')+'</div>'+
+ '<div class="grid two home-bottom"><article class="card">'+heading(remaining?'Revisão em dia?':'Seu plano de estudo')+'<p class="muted">'+(remaining?remaining+' conteúdo(s) pendente(s). Complete dois acertos seguidos em questões diferentes para liberar outra prova.':'Use o diagnóstico para descobrir o que já sabe e o que precisa praticar.')+'</p>'+pb(m.mastered,10,'Conteúdos dominados')+button(remaining?'Ver pendências':'Abrir aulas','review','secondary small')+'</article><article class="card">'+heading('Recuperação Final')+'<p class="muted">10 questões, 30 minutos e gabarito só depois da entrega. Tente alcançar três notas de 8 ou mais em provas diferentes.</p>'+button('Ver modo final','final-config','secondary small')+'</article></div>';
+}
+function config(){
+ const pending=owed(state).length, locked=Boolean(state.exam||pending), usedRef=state.history.some(x=>x.mode==='reference');
+ return title('SIMULADOS','Escolha sua prova','Cada prova vale 10 pontos e passa pelos dez conteúdos da recuperação.')+
+ (!usedRef&&!state.exam?'<p class="help">Comece pelo diagnóstico para liberar os outros modos.</p>':'')+
+ (state.exam?'<div class="card panel"><strong>Você tem um simulado em andamento.</strong> '+button('Continuar simulado','continue','primary')+'</div>':'')+
+ (pending?'<div class="card panel"><strong>Novo simulado bloqueado.</strong><p>'+pending+' conteúdo(s) para revisar. Acerte duas questões diferentes seguidas em cada conteúdo pendente.</p>'+button('Ir para revisão','review','primary')+'</div>':'')+
+ '<div class="grid three"><article class="card stack">'+pill('DIAGNÓSTICO')+'<h2>Simulado de referência</h2><p class="muted">A prova original do plano de estudos. Sem limite de tempo.</p>'+button(usedRef?'Ver diagnóstico concluído':'Iniciar diagnóstico',usedRef?'ref-result':'reference','secondary',!usedRef&&locked?'disabled':'')+'</article>'+
+ '<article class="card stack">'+pill('PRÁTICA')+'<h2>Simulado de treino</h2><p class="muted">Novas questões do banco, com dificuldade à sua escolha.</p><label class="field">Dificuldade<select id="level">'+Object.entries(LEVELS).map(([k,v])=>'<option value="'+k+'"'+(level===k?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'+button('Iniciar treino','free','primary',locked||!usedRef?'disabled':'')+'</article>'+
+ '<article class="card stack" id="final-config">'+pill('30 MINUTOS','learning')+'<h2>Recuperação Final</h2><p class="muted">Questões intermediárias e avançadas. Sem dicas ou aulas no site durante a prova. O cronômetro continua se sair ou recarregar.</p><p class="help">Ao acabar o tempo, o site entrega as respostas salvas.</p>'+button('Iniciar recuperação final','final','secondary',locked||!usedRef?'disabled':'')+'</article></div>';
+}
+function diagram(q){
+ const d=q.diagram;if(!d)return '';
+ const top=Math.max(...d.rows.map(x=>x.value))||1;
+ const svg=d.rows.map((r,i)=>{const y=25+i*34,w=Math.max(1,r.value*10/top);return '<path d="M16 '+y+'H222" stroke="currentColor" opacity=".14" stroke-width="1"/><path d="M16 '+y+'H214" stroke="#2563eb" stroke-width="'+w+'" fill="none"/><path d="m211 '+(y-5)+' 9 5-9 5" fill="none" stroke="#2563eb" stroke-width="2"/>';}).join('');
+ return '<figure class="diagram"><figcaption><strong>'+esc(d.title)+'</strong><span class="muted"> · '+esc(d.unit)+'</span></figcaption><div class="chart"><table><caption class="sr-only">Valores representados pelas setas</caption><thead><tr><th scope="col">Origem</th><th scope="col">Destino</th><th scope="col">Quantidade</th></tr></thead><tbody>'+d.rows.map(r=>'<tr><td>'+esc(r.from)+'</td><td>'+esc(r.to)+'</td><td>'+n(r.value)+'</td></tr>').join('')+'</tbody></table><svg aria-hidden="true" viewBox="0 0 234 '+(d.rows.length*34+12)+'" width="234">'+svg+'</svg></div><small>'+esc(d.note||'Dados fictícios para fins educacionais.')+'</small></figure>';
+}
+function prompt(q,input,order,prefix,locked=false){
+ if(q.options)return '<fieldset class="answer-options"><legend class="sr-only">Escolha uma alternativa</legend>'+order.map((j,i)=>'<label class="option'+(input===j?' chosen':'')+'"><input type="radio" name="'+prefix+'" value="'+j+'"'+(input===j?' checked':'')+(locked?' disabled':'')+'><span class="option-letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span>'+esc(q.options[j])+'</span></label>').join('')+'</fieldset>';
+ return '<label class="field">Sua resposta<textarea name="'+prefix+'" maxlength="3000" rows="5" placeholder="Escreva com suas palavras."'+(locked?' disabled':'')+'>'+esc(input??'')+'</textarea></label>';
+}
+const hasAnswer=v=>typeof v==='number'||(typeof v==='string'&&v.trim().length>0);
+function examView(){
+ const e=state.exam;if(!e)return '<p>Nenhum simulado em andamento.</p>'+button('Voltar','config');
+ const row=e.questions[e.at],q=byId[row.id], answered=e.questions.filter(x=>hasAnswer(e.answers[x.id])).length;
+ return '<section class="exam"><header class="section-head exam-head"><div><p class="eyebrow">SIMULADO EM ANDAMENTO</p><h1>'+modeTitles[e.mode]+'</h1><p class="muted"><span id="answered">'+answered+'</span> de 10 respondidas · Respostas salvas neste aparelho</p></div>'+(e.deadline?'<span id="timer" class="timer" role="timer" aria-label="Tempo restante">'+ic('clock')+'<strong>'+clock(e.deadline-Date.now())+'</strong></span>':button('Pausar','pause','ghost'))+'</header><div class="exam-grid"><article class="card question"><p class="eyebrow">QUESTÃO '+(e.at+1)+' DE 10 · '+(q.options?'MÚLTIPLA ESCOLHA':'DISCURSIVA')+'</p><h2 class="question-prompt">'+esc(q.prompt)+'</h2>'+diagram(q)+prompt(q,e.answers[q.id],row.order,'exam-answer')+
+ '<div class="actions">'+button('Anterior','prev','secondary',e.at===0?'disabled':'')+button(e.marks.includes(q.id)?'Desmarcar revisão':'Marcar para revisar','mark','ghost','aria-pressed="'+e.marks.includes(q.id)+'"')+(e.at===9?button('Entregar prova','submit','primary'):button('Próxima','next','primary'))+'</div></article>'+
+ '<aside class="card"><h2>Questões</h2><div class="qnav">'+e.questions.map((x,i)=>'<button class="qdot '+(hasAnswer(e.answers[x.id])?'answered ':'')+(e.marks.includes(x.id)?'marked ':'')+(i===e.at?'active':'')+'" type="button" data-action="qnum" data-i="'+i+'" aria-label="Questão '+(i+1)+(e.marks.includes(x.id)?', marcada':'')+'"'+(i===e.at?' aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div><p class="help">Marque as questões que quer conferir antes de entregar.</p>'+button('Entregar prova','submit','secondary')+'</aside></div></section>';
+}
+function topicRows(ts){
+ return '<div class="topic-list">'+ts.map(t=>'<article class="topic-row"><span class="topic-icon">'+ic(t<=6?'globe':'review')+'</span><div class="topic-main"><strong>'+esc(TOPICS[t-1])+'</strong><small>'+((state.skills[t]?.streak??0)+'/2 acertos consecutivos')+'</small></div>'+pill(labels[status(t)],status(t))+button('Estudar','open-topic','secondary small','data-i="'+t+'" aria-label="Estudar '+esc(TOPICS[t-1])+'"')+'</article>').join('')+'</div>';
+}
+function result(){
+ const h=state.history.find(x=>x.id===resultId)??state.history[0];
+ if(!h)return '<p>Nenhum resultado ainda.</p>'+button('Ir para simulados','config');
+ const good=h.questions.filter(x=>x.points===1).length,partial=h.questions.filter(x=>x.points>0&&x.points<1).length,bad=10-good-partial;
+ const total=(min,max)=>h.questions.filter(q=>q.topic>=min&&q.topic<=max).reduce((sum,q)=>sum+q.points,0);
+ const pending=h.questions.filter(x=>x.points<1).map(x=>x.topic);
+ return title('RESULTADO',modeTitles[h.mode],classification(h.score)+' · '+dur(h.ms),button('Histórico','history','ghost'))+
+ '<div class="grid four">'+stat('Sua nota',n(h.score)+' / 10','Discursivas com nota estimada','flag')+stat('Acertos',good,'Questões com nota cheia','check')+stat('Parciais',partial,'Questões com crédito parcial','test')+stat('Erros',bad,'Inclui questões em branco','review')+'</div><div class="grid two home-bottom"><article class="card"><h2>Globalização</h2><strong>'+n(total(1,6))+' / 6</strong>'+pb(total(1,6),6,'Desempenho em Globalização')+'</article><article class="card"><h2>Oriente Médio</h2><strong>'+n(total(7,10))+' / 4</strong>'+pb(total(7,10),4,'Desempenho em Oriente Médio')+'</article></div>'+
+ '<div class="card panel"><h2>'+ (pending.length?'O que revisar':'Mandou bem: você acertou todas.')+'</h2>'+(pending.length?'<p>'+pending.map(x=>esc(TOPICS[x-1])).join(' · ')+'</p>':'<p>Continue praticando com uma prova diferente.</p>')+'<p class="muted">Conteúdos dominados até aqui: '+(TOPICS.filter((_,i)=>status(i+1)==='mastered').map(esc).join(' · ')||'nenhum ainda')+'.</p><div class="actions">'+button(owed(state).length?'Começar revisão':'Ir para simulados',owed(state).length?'review':'config','primary')+button(detail?'Ocultar correção':'Ver correção detalhada','detail','secondary','aria-expanded="'+detail+'"')+'</div></div>'+
+ (detail?heading('Correção detalhada')+'<p class="muted">A nota das discursivas é uma estimativa por critérios e aceita sinônimos e pequenas variações de escrita. Compare com o modelo e ajuste se necessário.</p><div class="stack">'+h.questions.map((x,i)=>feedback(byId[x.id],x,x.order,{i:i+1,result:h.id})).join('')+'</div>':'');
+}
+function feedback(q,x,order,meta={}){
+ const value=x.input,index=order?.indexOf(q.answer), marked=order?.indexOf(value);
+ const scored=x.points===1?'Acerto':x.points===0?'Erro':'Parcial';
+ const answer=q.options?String.fromCharCode(65+index)+') '+q.options[q.answer]:q.model;
+ const user=hasAnswer(value)?(q.options?(String.fromCharCode(65+marked)+') '+q.options[value]):value):'Sem resposta';
+ return '<article class="card feedback '+(x.points===1?'correct':x.points===0?'incorrect':'partial')+'"><div class="section-head"><h3>'+(meta.i?'Questão '+meta.i+' · ':'')+esc(TOPICS[q.topic-1])+'</h3>'+pill(scored+' · '+n(x.points)+' / 1',x.points===1?'mastered':x.points===0?'pending':'learning')+'</div><p><strong>'+esc(q.prompt)+'</strong></p>'+diagram(q)+'<p><strong>Sua resposta:</strong> '+esc(user)+'</p><p><strong>'+ (q.options?'Resposta correta:':'Resposta-modelo:')+'</strong> '+esc(answer)+'</p><p>'+esc(q.explanation)+'</p>'+
+ (!q.options?'<p class="help">Critérios estimados: '+(Array.isArray(x.hits)?x.hits.map((b,i)=>(b?'✓ ':'○ ')+esc(q.rubric[i][0])).join(' · '):'consulte o modelo')+'.</p>':'')+
+ (meta.result&&!q.options?'<label class="field">Revisão manual da nota<select data-revise="'+esc(q.id)+'" data-report="'+esc(meta.result)+'">'+[0,.25,.5,.75,1].map(v=>'<option value="'+v+'"'+(x.points===v?' selected':'')+'>'+n(v)+'</option>').join('')+'</select></label>'+(x.manual?'<p class="help">Nota revisada por você.</p>':''):'')+'</article>';
+}
+function review(){
+ const due=owed(state);
+ return title('REVISÃO ADAPTATIVA','Estude pelos seus erros',due.length?'Acerte duas questões diferentes seguidas em cada conteúdo pendente para liberar o próximo simulado.':'As aulas e os flashcards ficam disponíveis mesmo sem pendências.')+
+ (due.length?'<section class="card">'+heading('Seu plano personalizado')+topicRows(due)+'<p class="help">Questões com nota parcial também entram na revisão. Confira o gabarito e ajuste as discursivas na correção se a estimativa não refletir sua resposta.</p></section>':'<div class="card panel"><h2>Nenhuma revisão obrigatória</h2><p class="muted">'+(state.history.length?'Você já pode começar outra prova.':'Faça o diagnóstico para receber um plano baseado no que errou.')+'</p>'+button('Ir para simulados','config','primary')+'</div>')+
+ heading('Todos os conteúdos')+'<section class="card">'+topicRows(TOPICS.map((_,i)=>i+1))+'</section>';
+}
+function lesson(){
+ const t=selectedTopic,l=lessons[t],f=l.flashcards[flashAt%l.flashcards.length], fail=state.history.flatMap(x=>x.questions).find(x=>x.topic===t&&x.points<1);
+ return title(t<=6?'GLOBALIZAÇÃO':'ORIENTE MÉDIO',esc(TOPICS[t-1]),'Aula curta, exemplo prático e treino com perguntas do banco.',button('Voltar para revisão','review','ghost'))+
+ '<div class="actions" aria-label="Seções da aula">'+button('Aula resumida','lesson-tab',lessonTab==='aula'?'primary':'secondary','data-i="aula" aria-pressed="'+(lessonTab==='aula')+'"')+button('Flashcards','lesson-tab',lessonTab==='cartas'?'primary':'secondary','data-i="cartas" aria-pressed="'+(lessonTab==='cartas')+'"')+button('Fazer exercício','practice','secondary','data-i="'+t+'"')+'</div>'+
+ (lessonTab==='cartas'?'<article class="card flashcard"><p class="eyebrow">CARTÃO '+(flashAt%l.flashcards.length+1)+' DE '+l.flashcards.length+'</p><h2>'+esc(f.q)+'</h2>'+(flipped?'<p>'+esc(f.a)+'</p>':'<p class="muted">Tente responder antes de virar.</p>')+'<div class="actions">'+button(flipped?'Ocultar resposta':'Virar cartão','flip','primary')+button('Próximo cartão','flash-next','secondary')+'</div></article>':
+ '<div class="grid two home-bottom"><article class="card"><h2>O essencial</h2><p>'+esc(l.summary)+'</p><h3>Em detalhes</h3><p>'+esc(l.detail)+'</p><h3>Exemplo do dia a dia</h3><p>'+esc(l.example)+'</p></article><article class="card"><h2>Como responder</h2><p>'+esc(l.model)+'</p><h3>Erros comuns</h3><ul>'+l.mistakes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Palavras-chave</h3><p>'+l.keywords.map(x=>pill(esc(x))).join(' ')+'</p></article></div>'+
+ (fail?'<section class="card panel"><h2>Uma questão que você errou</h2>'+feedback(byId[fail.id],fail,fail.order)+'</section>':''));
+}
+function practice(){
+ const p=state.practice;if(!p)return '<p>Escolha um conteúdo para praticar.</p>'+button('Ir para revisão','review');
+ const q=byId[p.id],t=q.topic,sk=state.skills[t],g=p.feedback;
+ return title('EXERCÍCIO DE REFORÇO',esc(TOPICS[t-1]),sk?.status==='mastered'?'Conteúdo dominado. Você pode continuar praticando.':(sk?.streak??0)+' de 2 acertos consecutivos em questões diferentes.',button('Voltar à aula','practice-back','ghost','data-i="'+t+'"'))+
+ '<article class="card question"><h2>'+esc(q.prompt)+'</h2>'+diagram(q)+prompt(q,p.input,p.order,'practice-answer',!!g)+
+ (g?'<div class="actions">'+button('Próximo exercício','practice','primary','data-i="'+t+'"')+(!owed(state).length?button('Ir para simulados','config','secondary'):button('Ver pendências','review','secondary'))+'</div>':button('Corrigir resposta','check-practice','primary'))+'</article>'+
+ (g?feedback(q,{...g,input:p.input},p.order):'');
+}
+function historyList(){
+ if(!state.history.length)return '<div class="card empty"><h2>Ainda não há notas</h2><p>Quando você entregar uma prova, o resultado aparece aqui.</p>'+button('Ir para simulados','config','primary')+'</div>';
+ return '<div class="card topic-list">'+state.history.map(h=>'<article class="topic-row"><span class="topic-icon">'+ic('test')+'</span><div class="topic-main"><strong>'+modeTitles[h.mode]+'</strong><small>'+df.format(h.date)+' · '+dur(h.ms)+'</small></div>'+pill(n(h.score)+' / 10',h.score>=8?'mastered':h.score<5?'pending':'learning')+button('Ver resultado','open-result','secondary small','data-i="'+esc(h.id)+'"')+'</article>').join('')+'</div>';
+}
+function history(){return title('DESEMPENHO','Histórico de provas','Abra um resultado para rever o gabarito ou ajustar uma nota discursiva.',button('Ver desempenho','performance','ghost'))+historyList();}
+function performance(){
+ const m=metrics(state), scores=state.history.slice(0,10).reverse(), x=i=>45+i*(520/Math.max(1,scores.length-1)), y=v=>154-v*13;
+ const svg=scores.length?'<figure class="chart"><svg viewBox="0 0 600 182" role="img" aria-label="Últimas notas: '+scores.map(h=>n(h.score)).join(', ')+'">'+[0,5,8,10].map(v=>'<path d="M31 '+y(v)+'H580" stroke="currentColor" opacity=".22"/><text x="5" y="'+(y(v)+4)+'" font-size="12" fill="currentColor">'+v+'</text>').join('')+(scores.length>1?'<polyline points="'+scores.map((h,i)=>x(i)+','+y(h.score)).join(' ')+'" fill="none" stroke="#2563eb" stroke-width="4"/>':'')+scores.map((h,i)=>'<circle cx="'+x(i)+'" cy="'+y(h.score)+'" r="5" fill="#2563eb"/><text x="'+x(i)+'" y="174" font-size="12" fill="currentColor" text-anchor="middle">'+(state.history.length-scores.length+i+1)+'</text>').join('')+'</svg></figure>':'<p class="muted">Seu gráfico começa com a primeira prova concluída.</p>';
+ const trio=state.history.slice(0,3), signatures=new Set(trio.map(h=>h.questions.map(q=>q.id).join(',')));
+ const achieved=trio.length===3&&signatures.size===3&&trio.every(h=>h.score>=8);
+ return title('SEU PROGRESSO','Desempenho','Acompanhe as notas reais e os conteúdos que você ainda precisa reforçar.',button('Histórico','history','ghost'))+
+ '<div class="grid four">'+stat('Média geral',n(m.avg),'de 10 pontos','chart')+stat('Taxa de acertos',n(m.rate*100)+'%','Questões com nota integral','check')+stat('Tempo de estudo',dur(m.time),m.count+' prova(s) entregue(s)','clock')+stat('Melhor nota',n(m.best),'Meta pessoal: '+n(state.target),'flag')+'</div>'+
+ '<div class="grid two home-bottom"><article class="card"><h2>Evolução das notas</h2>'+svg+'</article><article class="card"><h2>Meta de preparação</h2><p>Busque três notas seguidas de 8+ em provas diferentes, de preferência avançadas.</p><p><strong>'+(achieved?'Meta de preparação atingida':'Meta de preparação em andamento')+'</strong></p><p class="muted">Bom desempenho aqui ajuda a medir o estudo, mas não garante a nota oficial.</p>'+pb(m.mastered,10,'Conteúdos dominados')+'<p>'+m.mastered+' / 10 conteúdos dominados</p></article></div>'+
+ heading('Desempenho por conteúdo')+'<section class="card">'+topicRows(TOPICS.map((_,i)=>i+1))+'</section>';
+}
+function settings(){
+ return title('PREFERÊNCIAS','Configurações','Seu progresso fica neste navegador. O Aprova9 não pede cadastro.')+
+ '<div class="grid two"><article class="card stack"><h2>Aparência e meta</h2><label class="field">Tema<select id="theme-select">'+[['auto','Usar tema do aparelho'],['light','Claro'],['dark','Escuro']].map(([id,l])=>'<option value="'+id+'"'+(state.theme===id?' selected':'')+'>'+l+'</option>').join('')+'</select></label><label class="field">Minha meta de nota<select id="target-select">'+[5,6,7,8,9,10].map(v=>'<option value="'+v+'"'+(state.target===v?' selected':'')+'>'+n(v)+'</option>').join('')+'</select></label></article>'+
+ '<article class="card stack"><h2>Backup do progresso</h2><p class="muted">Exporte um JSON antes de limpar o navegador ou trocar de aparelho. Importar substitui o progresso deste aparelho.</p><div class="actions">'+button('Exportar progresso','backup','primary')+button('Importar progresso','import','secondary')+'</div><input type="file" id="backup-file" accept=".json,application/json" hidden></article></div>'+
+ '<section class="card panel"><h2>Sobre as questões</h2><p>Banco autoral com referência pedagógica de 9º ano. Os dados dos diagramas são fictícios. Este aplicativo não é da escola ou da Secretaria de Educação.</p><ul><li><a target="_blank" rel="noopener" href="https://planejamentosdeaula.com/globalizacao-prova-de-geografia-para-o-9o-ano/">Planejamentos de Aula: globalização</a></li><li><a target="_blank" rel="noopener" href="https://planejamentosdeaula.com/prova-de-geografia-oriente-medio-para-o-9o-ano/">Planejamentos de Aula: Oriente Médio</a></li><li><a target="_blank" rel="noopener" href="https://planejamentosdeaula.com/prova-de-geografia-oriente-medio-e-seus-conflitos/">Planejamentos de Aula: conflitos</a></li><li><a target="_blank" rel="noopener" href="https://www.suportegeografico.com/p/provas-de-geografia-9-ano_8.html">Suporte Geográfico: provas do 9º ano</a></li></ul><p><strong>Instalação:</strong> no menu do navegador, escolha “Instalar app” ou “Adicionar à tela inicial”, quando disponível. Na primeira visita, espere o site carregar para poder usá-lo offline.</p></section>';
+}
+function issue(mode){
+ if(mode==='reference'&&state.history.some(x=>x.mode==='reference'))return;
+ if(mode!=="reference"&&!state.history.some(x=>x.mode==="reference"))return;
+ const e=makeExam(bank,state,mode,mode==='reference'?'intermediario':level);
+ if(!e){banner=state.exam?'Continue a prova que já está aberta.':'Conclua a revisão para liberar outra prova.';render();return}
+ state.exam=e;save();route('prova');
+}
+function deliver(timed=false){
+ if(!state.exam)return;
+ if(!timed){
+   const a=state.exam.questions.filter(x=>hasAnswer(state.exam.answers[x.id])).length;
+   const m=state.exam.marks.length;
+   if(!confirm('Entregar '+(a<10?'com '+(10-a)+' questão(ões) em branco':'o simulado agora')+(m?' e '+m+' marcada(s) para revisão':'')+'?'))return;
+ }
+ const h=finish(state,byId);detail=false;resultId=h.id;save();
+ if(timed)banner='O tempo acabou. As respostas salvas foram entregues.';
+ route('resultado');
+}
+function openTopic(t){selectedTopic=t;lessonTab='aula';flashAt=0;flipped=false;route('aula');}
+function tick(){
+ if(state.exam?.deadline){const diff=state.exam.deadline-Date.now();if(diff<=0){deliver(true);return}const e=document.querySelector('#timer strong');if(e)e.textContent=clock(diff);}
+}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.route){route(b.dataset.route);return;}
+ const a=b.dataset.action,i=b.dataset.i,E=state.exam;
+ switch(a){
+ case 'dismiss':banner='';render();break;
+ case 'settings':route('config');break;
+ case 'theme':state.theme=theme()==='dark'?'light':'dark';save();render();document.querySelector('[data-action="theme"]')?.focus();break;
+ case 'review':case 'browse':route('revisao');break;
+ case 'config':route('simulados');break;
+ case 'final-config':route('simulados');document.querySelector('#final-config')?.scrollIntoView({block:'center'});break;
+ case 'reference':case 'free':case 'final':issue(a);break;
+ case 'ref-result':resultId=state.history.find(x=>x.mode==='reference').id;detail=false;route('resultado');break;
+ case 'continue':if(E)route('prova');break;
+ case 'pause':if(E&&!E.deadline)route('simulados');break;
+ case 'qnum':case 'prev':case 'next':if(E){E.at=a==='qnum'?Number(i):Math.min(9,Math.max(0,E.at+(a==='next'?1:-1)));save();route('prova');}break;
+ case 'mark':if(E){const id=E.questions[E.at].id;E.marks=E.marks.includes(id)?E.marks.filter(v=>v!==id):[...E.marks,id];save();render();document.querySelector('[data-action="mark"]')?.focus();}break;
+ case 'submit':deliver();break;
+ case 'detail':detail=!detail;render();document.querySelector('[data-action="detail"]')?.focus();break;
+ case 'history':route('historico');break;
+ case 'performance':route('desempenho');break;
+ case 'open-result':resultId=i;detail=false;route('resultado');break;
+ case 'open-topic':case 'practice-back':openTopic(Number(i));break;
+ case 'lesson-tab':lessonTab=i;render();document.querySelector('[data-action="lesson-tab"][data-i="'+i+'"]')?.focus();break;
+ case 'flip':flipped=!flipped;render();document.querySelector('[data-action="flip"]')?.focus();break;
+ case 'flash-next':flashAt++;flipped=false;render();document.querySelector('[data-action="flash-next"]')?.focus();break;
+ case 'practice':{
+  const old=state.practice;if(old&&byId[old.id].topic===Number(i)&&!old.feedback){route('exercicios');break}
+  const q=practiceFor(bank,state,Number(i));if(!q)break;
+  state.practice={id:q.id,input:null,order:q.options?shuffle([0,1,2,3]):null,started:Date.now(),feedback:null};save();route('exercicios');break;
+ }
+ case 'check-practice':{
+   const p=state.practice;if(!p||p.feedback)break;
+   if(!hasAnswer(p.input)){banner='Responda antes de corrigir o exercício.';render();break;}
+   p.feedback=recordPractice(state,byId[p.id],p.input,Date.now()-p.started);banner='';save();render({focus:true});break;
+ }
+ case 'backup':{
+   const u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+   const d=document.createElement('a');d.href=u;d.download='aprova9-progresso.json';d.click();setTimeout(()=>URL.revokeObjectURL(u),2000);break;
+ }
+ case 'import':document.querySelector('#backup-file')?.click();break;
+ }
+});
+function capture(e){
+ const el=e.target,k=el.name;if(!['exam-answer','practice-answer'].includes(k))return;
+ if(el.type==='radio'&&!el.checked)return;
+ const v=el.type==='radio'?Number(el.value):el.value;
+ if(k==='exam-answer'&&state.exam){
+  const qid=state.exam.questions[state.exam.at].id;state.exam.answers[qid]=v;
+  const mark=document.querySelectorAll('.qdot')[state.exam.at];mark?.classList.toggle('answered',hasAnswer(v));
+  const s=document.querySelector('#answered');if(s)s.textContent=state.exam.questions.filter(x=>hasAnswer(state.exam.answers[x.id])).length;
+ }else if(k==='practice-answer'&&state.practice&&!state.practice.feedback){state.practice.input=v;}
+ if(el.type==='radio')for(const l of el.closest('fieldset').querySelectorAll('.option'))l.classList.toggle('chosen',l.contains(el));
+ save();
+}
+app.addEventListener('input',capture);
+app.addEventListener('change',async e=>{
+ const t=e.target;
+ if(t.id==='level')level=t.value;
+ if(t.id==='theme-select'){state.theme=t.value;save();render();document.querySelector('#theme-select')?.focus();}
+ if(t.id==='target-select'){state.target=Number(t.value);save();}
+ if(t.dataset.revise){revise(state,byId,t.dataset.report,t.dataset.revise,Number(t.value));save();const id=t.dataset.revise;render();[...document.querySelectorAll('[data-revise]')].find(x=>x.dataset.revise===id)?.focus();}
+ if(t.id==='backup-file'&&t.files.length){
+  try{
+   if(t.files[0].size>5000000) throw Error();
+   const i=JSON.parse(await t.files[0].text());if(!validState(i,byId))throw Error();
+   if(!confirm('Substituir o progresso deste navegador pelo backup?')){t.value='';return;}
+   state=hydrate(i);banner='Backup importado.';save();route(state.exam?'prova':'inicio');tick();
+  } catch{banner='Arquivo inválido. Escolha um JSON exportado pelo Aprova9.';render();}
+ }
+});
+route(state.exam?'prova':'inicio',false);tick();setInterval(tick,500);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+
+</script></body>
+</html>

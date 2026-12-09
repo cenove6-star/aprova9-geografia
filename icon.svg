@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Aprova9">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2c6eff"/>
+      <stop offset="1" stop-color="#1745c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="44" fill="#1745c4"/>
+  <rect width="192" height="192" rx="44" fill="url(#tile)"/>
+  <path d="M0 153c35-54 106-57 192-103M0 180c47-36 123-43 192-87" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="96" cy="96" r="54" fill="none" stroke="#d8edff" stroke-width="5"/>
+  <path d="M44 96h104M96 43c12 12 18 27 18 53s-6 41-18 53M96 43c-12 12-18 27-18 53s6 41 18 53M54 68c14 8 28 11 42 11s28-3 42-11m-84 56c14-8 28-11 42-11s28 3 42 11" fill="none" stroke="#d8edff" stroke-opacity=".55" stroke-width="3.5"/>
+  <path d="m113 75-10 28-24 14 10-28z" fill="#5de2f4" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="96" cy="96" r="4" fill="#1644b8"/>
+</svg>
