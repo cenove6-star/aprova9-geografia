@@ -13,7 +13,7 @@
 
 
 nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}.metric{background:#fff;border:1px solid #d8e0ee;border-radius:14px;padding:12px;display:grid;gap:3px}.metric strong{color:#1849be;font-size:1.55rem;line-height:1.18}.metric small,.rank small{color:#52627b}.trends{display:flex;gap:8px;list-style:none;padding:0;margin:14px 0 0}.trends li{flex:1;min-width:0;text-align:center;display:grid;gap:3px;font-size:.76rem;color:#415270}.trends strong{font-size:1rem;color:#16223a}.trendbar{height:95px;background:#ecf1fa;display:flex;align-items:flex-end;border-radius:7px;overflow:hidden}.trendbar span{display:block;width:100%;background:#2457da;border-radius:6px 6px 0 0}.subjectbars>div{display:grid;grid-template-columns:minmax(105px,1fr) minmax(65px,2fr) 48px;gap:10px;align-items:center;margin:10px 0}.subjectbars progress{width:100%;accent-color:#2457da}.subjectbars strong{text-align:right}.rank{list-style:none;margin:8px 0 0;padding:0}.rank li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 0;border-bottom:1px solid #e1e8f3}.rank li>div{flex:1;min-width:120px}.rank li>div>*{display:block}.rank-score{color:#1849be}.rank .btn{font-size:.82rem;padding:5px 9px}.ai-feedback{background:#eef4ff;border-left:3px solid #2457da;padding:7px 10px}.nav-tight{overflow-wrap:normal}
-@media(max-width:450px){nav .tab{font-size:.85rem;min-width:0}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trends{gap:4px}.trends li{font-size:.65rem}.rank li>div{min-width:105px}}
+@media(max-width:450px){nav .tab{font-size:clamp(.66rem,3.35vw,.85rem);min-width:0}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trends{gap:4px}.trends li{font-size:.65rem}.rank li>div{min-width:105px}}
 
 </style>
 <title>Aprova9 | Recuperação de Geografia</title>
@@ -460,6 +460,7 @@ for(const [i,amounts] of [[1,[220,110,55]],[2,[65,270,145]],[3,[80,150,290]],[4,
  const names=['Brasil','Austrália','Índia'],from=names[amounts.indexOf(Math.max(...amounts))],aliases={'Brasil':'brasil','Austrália':'australia','Índia':'india'};
  variants[5].push({id:'v2-fluxo-'+i,topic:6,prompt:'Observe as setas. Qual origem exporta mais minério de ferro para a China? Explique como a espessura das setas ajuda a responder.',explanation:'As setas apontam para a China, que importa o minério. A seta mais grossa mostra o maior volume exportado.',model:from+' exporta a maior quantidade para a China. A seta mais grossa mostra um volume maior de minério exportado.',rubric:[[aliases[from]],['china'],['seta','setas','espessura','grossa','largura'],['maior volume','maior quantidade','volume','quantidade']],diagram:{title:'Exportações para a China',unit:'milhões de toneladas',note:'Dados fictícios.',rows:names.map((n,j)=>({from:n,to:'China',value:amounts[j]}))}});
 }
+for(const q of [{"id":"d3-1a","topic":1,"prompt":"Uma ilha recebe pedidos de remédios pela internet em segundos. Uma tempestade fecha o porto e os medicamentos não chegam. Qual explicação combina com as duas situações?","options":["A internet substitui os navios, mas só com sinal estável.","A comunicação acelera os pedidos, mas a entrega depende de transporte físico.","O fechamento do porto atrasa as mensagens do mesmo modo que os navios.","Pedidos rápidos eliminam a necessidade de planejar a entrega."],"answer":1,"explanation":"Informações circulam pela internet. Medicamentos são mercadorias e precisam de uma rota física."},{"id":"d3-1b","topic":1,"prompt":"Uma cooperativa aceita que seu lote chegue em até três dias. O trem entrega em dois dias; o caminhão entrega em um e custa o dobro. Qual opção tem o menor custo e ainda respeita o prazo?","options":["Enviar de caminhão porque a rapidez sempre compensa.","Dividir a carga entre os dois meios para diminuir o custo total.","Esperar até o prazo acabar para escolher o transporte.","Enviar de trem e usar mensagens para acompanhar o trajeto."],"answer":3,"explanation":"O trem cumpre o prazo com menor custo; o rastreio informa onde está a carga."},{"id":"d3-2a","topic":2,"prompt":"Uma fábrica de fones em Recife precisa parar quando o fornecedor de microchips na Malásia interrompe as remessas. Nomeie o modelo de produção e explique por que a interrupção afetou a fábrica.","model":"Na fábrica global, etapas e fornecedores ficam em países diferentes. Sem o componente importado, a montagem não pode continuar.","criteria":["Identifica fábrica global ou cadeia produtiva internacional.","Explica a dependência do componente importado para a montagem."],"explanation":"A divisão internacional pode aumentar a especialização, mas também a dependência entre etapas."},{"id":"d3-2b","topic":2,"prompt":"Uma peça nacional custa R$ 24. No exterior, custa R$ 17 mais R$ 3 de frete. A montagem continua no Brasil. Qual modelo a compra externa exemplifica e quanto a empresa economizaria por peça?","model":"Fábrica global. O componente vem de fora e a montagem fica no Brasil. O custo importado é R$ 20; a economia é R$ 4 por peça.","criteria":["Identifica fábrica global ou divisão internacional da produção.","Calcula R$ 4 de economia comparando preço nacional e preço com frete."],"explanation":"Some o frete antes de comparar os custos."},{"id":"d3-3a","topic":3,"prompt":"Uma distribuidora adotou leitores automáticos. As vendas voltaram a crescer, mas os postos de conferência manual não retornaram. Que diagnóstico é mais adequado?","options":["Sazonal, porque os empregos do comércio sempre dependem do calendário.","Conjuntural, pois toda perda de vagas se deve à falta de vendas.","Estrutural, pois a mudança tecnológica eliminou a função.","Voluntário, pois o trabalhador escolheu deixar a função."],"answer":2,"explanation":"A automação mudou o processo produtivo. Por isso recuperar vendas não trouxe as mesmas vagas de volta."},{"id":"d3-3b","topic":3,"prompt":"Uma oficina recebe 80 encomendas por mês. Durante uma recessão, cai para 40 e faz demissões. Quando volta a 80, recontrata para os mesmos cargos. Qual explicação faz sentido?","options":["É conjuntural: a perda de vagas acompanhou a queda da demanda.","É estrutural: as máquinas tornaram os cargos dispensáveis.","É sazonal: a queda se repete na mesma época todo ano.","É estrutural: a recontratação prova que o modo de trabalho mudou."],"answer":0,"explanation":"Os empregos voltaram com a demanda, sem desaparecimento das funções."},{"id":"d3-4a","topic":4,"prompt":"Uma cooperativa constrói uma câmara fria para diminuir a perda de frutas. Outra pessoa compra moeda para revender na semana seguinte, se o preço subir. Classifique os dois investimentos pelo objetivo.","model":"A câmara fria é capital produtivo, pois melhora a conservação e a operação. A revenda de moeda é especulativa, pois busca lucro com a variação de preço.","criteria":["Classifica a câmara fria como produtiva e explica a função.","Classifica a compra para revenda como especulativa e explica o lucro com a oscilação."],"explanation":"O que importa é a finalidade, não o valor aplicado."},{"id":"d3-4b","topic":4,"prompt":"Duas pessoas compram ações. No caso A, uma emissão nova financia máquinas na empresa. No caso B, o objetivo é revender após uma alta de preço. Por que as duas aplicações não têm necessariamente a mesma finalidade?","model":"A financia produção; B busca ganho com a oscilação no curto prazo.","criteria":["Explica que em A o dinheiro financia máquinas ou capacidade produtiva.","Explica que em B a finalidade é lucrar com a revenda ou oscilação."],"explanation":"Negociar na bolsa não revela sozinho como o dinheiro será usado."},{"id":"d3-5a","topic":5,"prompt":"O país A vende 60% do seu café para B. Uma crise em B reduz as compras. O que pode acontecer em A?","options":["Os consumidores de B comprarão automaticamente mais café de A.","Como a produção ocorre em A, só B pode ser afetado.","Moedas distintas impedem a transmissão da crise.","As exportações e a renda dos produtores de A podem cair se não houver outros compradores."],"answer":3,"explanation":"Concentrar vendas em um mercado expõe o exportador à queda da demanda desse parceiro."},{"id":"d3-5b","topic":5,"prompt":"Sobem os preços de fertilizantes no exterior. Uma fazenda brasileira depende desse insumo importado. Qual manchete representa melhor a interdependência?","options":["Preço externo não muda custos no Brasil.","Insumo mais caro pressiona custos no Brasil e pode afetar os preços finais.","Toda alta externa chega ao consumidor na mesma proporção.","Só países exportadores sentem mudanças no comércio."],"answer":1,"explanation":"O vínculo comercial transmite parte dos custos, mas preços finais dependem de outros fatores."},{"id":"d3-6a","topic":6,"prompt":"A largura indica volume; a ponta indica destino. Fluxos fictícios: Brasil → Espanha, 300 t; Peru → Espanha, 100 t; Espanha → Peru, 450 t. Qual seta é mais larga? Diga origem, destino e o que sua largura significa.","model":"A seta Espanha → Peru representa 450 t, o maior volume exportado do quadro.","criteria":["Indica Espanha como origem e Peru como destino.","Explica que a maior largura representa o maior volume exportado."],"explanation":"Direção e largura representam informações diferentes."},{"id":"d3-6b","topic":6,"prompt":"Um mapa fictício mostra Chile → Japão: 120 t de trigo; Canadá → Japão: 420 t; Canadá → Chile: 90 t. Um aluno diz: ‘O Japão exportou mais porque duas setas chegam lá’. Corrija o aluno e identifique o maior fluxo.","model":"As setas que chegam ao Japão são importações japonesas. O fluxo maior é Canadá → Japão, 420 toneladas.","criteria":["Explica que chegar ao Japão indica importação, não exportação do Japão.","Identifica Canadá → Japão como maior fluxo."],"explanation":"O mesmo fluxo é exportação para a origem e importação para o destino."},{"id":"d3-7a","topic":7,"prompt":"Duas cidades têm clima seco. A pode captar água do mar e tem energia. B fica no interior e perde água por vazamentos. Qual combinação é mais adequada?","options":["Dessalinizar água em A e reparar as redes em B.","Aumentar vazamentos em A e captar água do mar em B.","Manter a rede de B como está, pois os vazamentos não afetam a oferta.","Recorrer só à dessalinização em ambas, sem considerar a localização."],"answer":0,"explanation":"Dessalinização pode ampliar a oferta junto ao mar; o reparo reduz perdas na rede."},{"id":"d3-7b","topic":7,"prompt":"Um reservatório recebeu menos chuva por dois anos enquanto o consumo da cidade aumentou. Por que o risco de escassez cresceu?","options":["A demanda maior reduz automaticamente a evaporação.","Apenas a chuva influencia o estoque.","O reservatório recebe menos reposição enquanto a retirada aumenta.","O crescimento da cidade faz chover mais na bacia."],"answer":2,"explanation":"Menor reposição e maior retirada pressionam o estoque ao mesmo tempo."},{"id":"d3-8a","topic":8,"prompt":"Uma refinaria importa petróleo do Golfo Pérsico. Um bloqueio temporário atrasa os navios e obriga a refinaria a buscar fornecedor mais caro. Explique por que o fluxo importa para o comprador e dê um exemplo de uso do petróleo.","model":"A interrupção ameaça o abastecimento ou eleva custos. O petróleo é usado, por exemplo, para produzir diesel para o transporte.","criteria":["Explica efeito sobre abastecimento, oferta ou custo do comprador.","Cita um uso válido ou derivado, como diesel, gasolina, asfalto ou plásticos."],"explanation":"Uma rota pode afetar o custo da energia e do transporte longe da origem."},{"id":"d3-8b","topic":8,"prompt":"No país A, o petróleo representa 75% das receitas de exportação; no país B, 30%. Se o preço cair e os volumes não mudarem, qual tende a perder mais proporcionalmente? Por que os compradores acompanham o preço?","model":"A, porque depende mais do petróleo nas exportações. Para compradores o preço afeta o custo da importação, dos combustíveis ou da produção.","criteria":["Escolhe A e justifica pela maior participação do petróleo.","Explica um efeito do preço para os compradores."],"explanation":"Quanto maior a participação de um produto, maior a exposição à mudança de seu preço."},{"id":"d3-9a","topic":9,"prompt":"Samir fala árabe e é cristão. Leila fala árabe e é muçulmana. Dara fala curdo e é muçulmano. Qual comparação mostra que o mesmo idioma não determina a religião?","options":["Leila e Dara, porque praticam religiões diferentes.","Samir e Dara, porque falam a mesma língua.","Leila e Dara, porque compartilham idioma e religião.","Samir e Leila, porque falam árabe e praticam religiões diferentes."],"answer":3,"explanation":"Pessoas que falam a mesma língua podem praticar religiões distintas."},{"id":"d3-9b","topic":9,"prompt":"Uma exposição reúne um poema em persa, um letreiro em árabe, um documento em hebraico e um relato em curdo. Qual legenda interpreta melhor o conjunto?","options":["Quatro línguas significam necessariamente quatro religiões diferentes.","A região tem diversidade linguística; o idioma não basta para deduzir religião ou nacionalidade.","Os textos mostram uma única língua com quatro grafias.","Cada língua só é falada dentro das fronteiras de um país."],"answer":1,"explanation":"Língua, religião e nacionalidade não são categorias equivalentes."},{"id":"d3-10a","topic":10,"prompt":"Em uma negociação hipotética entre israelenses e palestinos, duas delegações concordam em proteger locais sagrados, mas discordam sobre quem administraria certas áreas e como proteger civis. Cite dois pontos ainda em aberto e explique por que o acordo religioso não os resolve.","model":"Continuam em aberto o controle territorial e as garantias de segurança. Proteger os locais sagrados não decide quem governa nem quais medidas protegem civis.","criteria":["Indica a disputa sobre administração ou controle territorial.","Indica a segurança dos civis e mostra que ela exige medidas específicas."],"explanation":"Um acordo sobre locais religiosos não resolve por si só território e segurança."},{"id":"d3-10b","topic":10,"prompt":"Um resumo diz que o conflito entre israelenses e palestinos é só religioso. Um documento discute quem administraria uma área; outro discute quem poderia retornar após deslocamento. Que duas dimensões o resumo deixou de fora?","model":"A disputa tem uma dimensão territorial e política, sobre quem administra a área, e uma dimensão de direitos, ligada às pessoas deslocadas.","criteria":["Identifica a dimensão territorial ou política do controle da área.","Identifica os direitos, situação ou retorno das pessoas deslocadas."],"explanation":"Controle territorial e direitos da população não se reduzem à religião."}])variants[q.topic-1].push(q);
 const all=[...exact,...variants.flat()], map=Object.fromEntries(all.map(q=>[q.id,q]));
 const short=['Transportes e comunicação','Fábrica global','Tipos de desemprego','Tipos de capital','Economias interligadas','Fluxos comerciais','Clima e água','Petróleo','Povos e religiões','Israel e Palestina'];
 const traps=[
@@ -485,14 +486,14 @@ const days=[
 const KEY='aprova9:simples:v2', root=document.querySelector('#app'), fmt=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const dateKey=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bahia',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-let old=[],state={days:{},history:[],run:null}, tab='study', subject=0, openTopic=0, result=null, note='';
+let old=[],state={days:{},history:[],run:null}, tab='progress', subject=0, openTopic=0, result=null, note='';
 try{
  const raw=JSON.parse(localStorage.getItem(KEY)||'null');
  if(raw&&Array.isArray(raw.history)&&raw.days&&(!raw.run||raw.run.rows?.length===10&&raw.run.rows.every(r=>map[r.id])))state=raw;
  const legacy=JSON.parse(localStorage.getItem('aprova9:v1')||'{}');
  old=(legacy.history||[]).map(h=>h.score).filter(n=>Number.isFinite(n)&&n>=0&&n<=10);
 }catch{}
-if(state.run)tab='sim';
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{note='O navegador não conseguiu salvar o progresso. Evite fechar a página.';return false}}
 function step(name,group){tab=name;if(group!==undefined)subject=group;render(true);window.scrollTo(0,0)}
 const answered=x=>typeof x==='number'||typeof x==='string'&&!!x.trim();
@@ -505,7 +506,7 @@ function chart(q){
 }
 const right=q=>q.options?q.options[q.answer]:q.model;
 function layout(html,move=false){
- root.innerHTML='<a href="#main" class="skip">Pular para o conteúdo</a><header class="top"><div class="wrap"><div class="head"><div class="logo"><img src="./icon.svg" alt="">Aprova9</div><small>Geografia · 9º ano</small></div><nav aria-label="Menu">'+[['study','Estudar'],['sim','Simulados'],['plan','Calendário'],['progress','Desempenho']].map(([k,t])=>'<button class="tab" data-tab="'+k+'"'+(tab===k?' aria-current="page"':'')+'>'+t+'</button>').join('')+'</nav></div></header><main class="wrap" id="main" tabindex="-1">'+html+(note?'<p class="error" role="status">'+esc(note)+'</p>':'')+'<footer class="footer">Material de preparação. Não é a prova oficial da escola.</footer></main>';
+ root.innerHTML='<a href="#main" class="skip">Pular para o conteúdo</a><header class="top"><div class="wrap"><div class="head"><div class="logo"><img src="./icon.svg" alt="">Aprova9</div><small>Geografia · 9º ano</small></div><nav aria-label="Menu">'+[['progress','Desempenho'],['sim','Simulados'],['study','Estudar'],['plan','Calendário']].map(([k,t])=>'<button class="tab" data-tab="'+k+'"'+(tab===k?' aria-current="page"':'')+'>'+t+'</button>').join('')+'</nav></div></header><main class="wrap" id="main" tabindex="-1">'+html+(note?'<p class="error" role="status">'+esc(note)+'</p>':'')+'<footer class="footer">Material de preparação. Não é a prova oficial da escola.</footer></main>';
  if(move)document.querySelector('#main').focus({preventScroll:true});
 }
 function study(){
@@ -518,29 +519,38 @@ function plan(){
 }
 function sim(){
  if(state.run&&result===null){exam();return}if(result){showResult();return}
- const best=[...old,...state.history.map(h=>h.score)].reduce((a,b)=>Math.max(a,b),-1);
- layout('<p class="eyebrow">Meta: 10 pontos</p><h1>Simulados</h1><p class="intro">Sempre 10 questões. Os mesmos assuntos, na mesma ordem e com o mesmo tipo de pergunta da prova de referência. Nas provas novas, mudam os enunciados e os exemplos.</p><div class="card"><h2>Qual prova você quer fazer?</h2><p class="muted">Sem escolher dificuldade e sem bloquear o próximo simulado.</p><div class="actions">'+btn('Começar novo simulado','new',true)+btn('Fazer prova de referência','original')+'</div></div>'+(best>=0?'<div class="card"><strong>Melhor nota: '+score(best)+'/10</strong><p class="muted">'+state.history.length+' prova(s) concluída(s) neste formato.</p></div>':'')+(state.history.length?'<div class="card"><h2>Últimas notas</h2>'+state.history.slice(0,4).map((h,i)=>'<div class="actions">'+btn((h.kind==='original'?'Prova de referência':'Simulado novo')+' · '+score(h.score)+'/10','history',false,'data-i="'+i+'"')+'</div>').join('')+'</div>':''));
+ const best=[...old,...state.history.map(h=>h.score).filter(Number.isFinite)].reduce((a,b)=>Math.max(a,b),-1);
+ layout('<p class="eyebrow">Meta: 10 pontos</p><h1>Simulados</h1><p class="intro">Sempre 10 questões. Os mesmos assuntos, na mesma ordem e com o mesmo tipo de pergunta da prova de referência. As provas novas alternam cenários e formas de perguntar, com menos repetições entre as tentativas.</p><div class="card"><h2>Qual prova você quer fazer?</h2><p class="muted">Sem escolher dificuldade e sem bloquear o próximo simulado.</p><div class="actions">'+btn('Começar novo simulado','new',true)+btn('Fazer prova de referência','original')+'</div></div>'+(best>=0?'<div class="card"><strong>Melhor nota: '+score(best)+'/10</strong><p class="muted">'+state.history.length+' prova(s) concluída(s) neste formato.</p></div>':'')+(state.history.length?'<div class="card"><h2>Últimas notas</h2>'+state.history.slice(0,4).map((h,i)=>'<div class="actions">'+btn((h.kind==='original'?'Prova de referência':'Simulado novo')+' · '+(h.gradeMethod==='pending'?'Correção pendente':score(h.score)+'/10'),'history',false,'data-i="'+i+'"')+'</div>').join('')+'</div>':''));
 }
 function start(kind){
  if(state.run){result=null;step('sim');return}
- const prev=state.history.find(h=>h.kind==='new');
- const choose=(list,i)=>shuffle(list.filter(q=>q.id!==prev?.rows[i]?.id).length?list.filter(q=>q.id!==prev?.rows[i]?.id):list)[0];
+ const recent=state.history.filter(h=>h.kind==='new');
+ const choose=(list,i)=>{
+   const ids=recent.map(h=>h.rows?.[i]?.id);
+   const used=q=>ids.reduce((n,id)=>n+Number(id===q.id),0);
+   const last=q=>{const p=ids.indexOf(q.id);return p<0?Infinity:p;};
+   const newest=list.filter(q=>q.id.startsWith('d3-')&&!ids.includes(q.id));
+   if(newest.length)return shuffle(newest)[0];
+   return shuffle(list).sort((a,b)=>used(a)-used(b)||last(b)-last(a))[0];
+ };
  const qs=kind==='original'?exact:variants.map(choose);
  state.run={kind,at:0,rows:qs.map(q=>({id:q.id,order:q.options?(kind==='original'?[0,1,2,3]:shuffle([0,1,2,3])):null})),answers:{}};
  save();result=null;step('sim');
 }
 function exam(){
  const e=state.run,row=e.rows[e.at],q=map[row.id],a=e.answers[q.id],count=Object.values(e.answers).filter(answered).length;
- layout('<div class="exam-head"><div><p class="eyebrow">'+(e.kind==='original'?'Prova de referência':'Simulado')+'</p><h1>Questão '+(e.at+1)+' de 10</h1></div><span class="tag" id="ans-count">'+count+' respondidas</span></div><div class="nums" aria-label="Navegar entre questões">'+e.rows.map((r,i)=>'<button type="button" class="num '+(answered(e.answers[r.id])?'done':'')+'" data-act="jump" data-i="'+i+'" aria-label="Questão '+(i+1)+'" '+(i===e.at?'aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div><article class="card question"><h2>'+esc(q.prompt)+'</h2>'+chart(q)+(q.options?'<fieldset><legend>Marque uma alternativa</legend>'+row.order.map(i=>'<label class="radio"><input type="radio" name="ans" value="'+i+'" '+(a===i?'checked':'')+'><span>'+esc(q.options[i])+'</span></label>').join('')+'</fieldset>':'<label for="answer"><strong>Sua resposta</strong></label><textarea id="answer" name="ans" maxlength="3000" placeholder="Responda com suas palavras.">'+esc(a)+'</textarea>')+'<div class="actions">'+btn('Anterior','previous',false,e.at===0?'disabled':'')+(e.at===9?btn('Corrigir simulado','submit',true):btn('Próxima','next',true))+(e.at!==9?btn('Entregar','submit'):'')+'</div></article><p class="muted">Você pode ir para Estudar e voltar depois; as respostas ficam neste navegador.</p>');
+ layout('<div class="exam-head"><div><p class="eyebrow">'+(e.kind==='original'?'Prova de referência':'Simulado')+'</p><h1>Questão '+(e.at+1)+' de 10</h1></div><span class="tag" id="ans-count">'+count+' respondidas</span></div><div class="nums" aria-label="Navegar entre questões">'+e.rows.map((r,i)=>'<button type="button" class="num '+(answered(e.answers[r.id])?'done':'')+'" data-act="jump" data-i="'+i+'" aria-label="Questão '+(i+1)+'" '+(i===e.at?'aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div><article class="card question"><h2>'+esc(q.prompt)+'</h2>'+chart(q)+(q.options?'<fieldset><legend>Marque uma alternativa</legend>'+row.order.map(i=>'<label class="radio"><input type="radio" name="ans" value="'+i+'" '+(a===i?'checked':'')+'><span>'+esc(q.options[i])+'</span></label>').join('')+'</fieldset>':'<label for="answer"><strong>Sua resposta</strong></label><textarea id="answer" name="ans" maxlength="3000" placeholder="Responda com suas palavras.">'+esc(a)+'</textarea>')+'<div class="actions">'+btn('Anterior','previous',false,e.at===0?'disabled':'')+(e.at===9?btn('Entregar e corrigir com IA','submit',true):btn('Próxima','next',true))+(e.at!==9?btn('Entregar com IA','submit'):'')+'</div></article><p class="muted">O rascunho fica neste navegador. Ao entregar, as respostas são enviadas à Cloudflare para correção com IA. Não escreva nome, e-mail ou outros dados pessoais.</p>');
 }
 
-const AI_URL='https://aprova9-correcao.carjdgameplay.workers.dev/grade';
+const AI_URL='https://aprova9-correcao.carjdgameplay.workers.dev/exam';
 let reviewing=null, aiMessage='';
 const historyEntries=()=>state.history.map((h,i)=>({h,i})).filter(({h})=>h&&Number.isFinite(h.score)&&h.score>=0&&h.score<=10&&Array.isArray(h.rows)&&h.rows.length===10&&h.rows.every(r=>map[r.id]&&Number.isFinite(r.points)&&r.points>=0&&r.points<=1));
 const testName=h=>h.kind==='original'?'Prova de referência':'Simulado';
 const shortDate=h=>Number.isFinite(h.finishedAt)?new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Bahia'}).format(h.finishedAt):'Data não registrada';
-const gradeLabel=h=>h.gradeMethod==='ai'?'Revisada por IA':'Estimada';
+const gradeLabel=h=>h.gradeMethod==='ai'?'Corrigida com IA':'Estimada';
 function progress(){
+ const pending=state.history.map((h,i)=>({h,i})).filter(({h})=>h.gradeMethod==='pending');
+ const shortcut='<div class="actions">'+btn(state.run?'Continuar simulado':'Começar novo simulado',state.run?'sim-tab':'new',true)+btn('Estudar os assuntos','go-study')+'</div>'+(pending.length?'<div class="card"><strong>Prova aguardando correção</strong><p class="muted">Suas respostas foram salvas neste navegador.</p><div class="actions">'+btn('Abrir prova entregue','history',false,'data-i="'+pending[0].i+'"')+'</div></div>':'');
  const entries=historyEntries(), n=entries.length, ranked=[...entries].sort((a,b)=>b.h.score-a.h.score||a.i-b.i);
  const numbers=entries.map(({h})=>h.score), best=n?ranked[0].h.score:null;
  const mean=n?numbers.reduce((s,x)=>s+x,0)/n:null;
@@ -554,7 +564,7 @@ function progress(){
  const weakest=per.filter(x=>x.avg<1).sort((a,b)=>a.avg-b.avg||a.topic-b.topic).slice(0,3);
  const tile=(k,v,d)=>'<div class="metric"><span>'+k+'</span><strong>'+v+'</strong><small>'+d+'</small></div>';
  const row=({h,i},p)=>'<li><div><small>#'+(p+1)+' · '+esc(shortDate(h))+'</small><strong>'+testName(h)+'</strong><small>'+gradeLabel(h)+'</small></div><strong class="rank-score">'+score(h.score)+'/10</strong>'+btn('Ver correção','history',false,'data-i="'+i+'" aria-label="Ver correção da tentativa '+(p+1)+'"')+'</li>';
- layout('<p class="eyebrow">Seu progresso</p><h1>Desempenho</h1><p class="intro">Acompanhe suas notas e compare suas tentativas. O painel fica neste navegador; não é um ranking público.</p>'+
+ layout('<p class="eyebrow">Seu progresso</p><h1>Desempenho</h1><p class="intro">Acompanhe suas notas e compare suas tentativas. O painel fica neste navegador; não é um ranking público.</p>'+shortcut+
    (n?'<section class="metrics" aria-label="Métricas de nota">'+tile('Melhor nota',score(best)+'/10','Seu recorde')+tile('Média',score(mean)+'/10','Todas as tentativas')+tile('Última nota',score(numbers[0])+'/10',gradeLabel(entries[0].h))+tile('Tentativas',String(n),'Provas concluídas')+'</section>'+
        '<section class="card"><h2>Evolução das notas</h2><p class="muted">Da mais antiga à mais recente. Até 8 tentativas.</p><ol class="trends" aria-label="Evolução, nota de 0 a 10">'+graph+'</ol></section>'+
        '<section class="card"><h2>Por assunto</h2><div class="subjectbars">'+[['Globalização',strength(0,6)],['Oriente Médio',strength(6,10)]].map(([l,a])=>'<div><span>'+l+'</span><progress max="100" value="'+Math.round(a*100)+'" aria-label="'+l+'"></progress><strong>'+Math.round(a*100)+'%</strong></div>').join('')+'</div></section>'+
@@ -573,56 +583,49 @@ function estimatedPoints(q,input){
    /\b(depende|dependem|dependencia|abastece|abastecer|preco|precos|demanda|garante|garantir|permite|permitem|mantem|mantendo|reduz|aumenta|interrupcao|escassez)\b/.test(t);
  return (usage ? .5 : 0)+(supply ? .5 : 0);
 }
-function reviewPanel(current){
- const candidates=current.rows.filter(r=>!map[r.id].options&&typeof r.input==='string'&&r.input.trim()).length;
- if(current.gradeMethod==='ai')return '<p class="callout"><strong>Revisão com IA concluída.</strong> Nota estimada anterior: '+score(current.baselineScore)+'/10. A IA pode errar; confira as explicações e o gabarito.</p>';
- return '<section class="callout"><strong>Revisar com IA</strong><p class="muted">'+(AI_URL?'Revise as respostas abertas pelo conteúdo. Só o texto das respostas e os códigos das questões são enviados à Cloudflare para corrigir. Não inclua nome, e-mail ou outros dados pessoais.':'A revisão com IA ainda aguarda ativação. Por enquanto, use a nota estimada e o gabarito.')+'</p>'+
- (AI_URL?'<div class="actions">'+btn(reviewing===current?'Revisando…':'Revisar com IA','review-ai',false,!candidates||reviewing?'disabled':'')+'</div>':'')+
- (AI_URL&&!candidates?'<p class="muted">Não há respostas discursivas preenchidas nesta tentativa.</p>':'')+
- (aiMessage?'<p role="status" class="muted">'+esc(aiMessage)+'</p>':'')+'</section>';
+
+function pendingView(current){
+ const busy=reviewing===current;
+ layout('<p class="eyebrow">Prova entregue</p><h1>'+(busy?'Corrigindo as 10 questões…':'Correção com IA pendente')+'</h1><p class="intro" role="status">'+esc(busy?'A IA está conferindo a prova. Suas respostas já estão salvas neste navegador.':aiMessage||'A nota só aparece quando a IA terminar. Suas respostas foram preservadas.')+'</p><div class="actions">'+(!busy?btn('Tentar corrigir de novo','retry-ai',true,reviewing?'disabled':''):'')+btn('Meu desempenho','show-progress')+'</div>');
 }
-async function reviewWithAI(){
- const current=result;
- if(!AI_URL||!current||reviewing||current.gradeMethod==='ai')return;
- const items=current.rows.filter(r=>!map[r.id].options&&typeof r.input==='string'&&r.input.trim()).map(r=>({id:r.id,answer:r.input.trim().slice(0,3000)}));
- if(!items.length)return;
+async function gradeExam(current){
+ if(reviewing||!current||current.gradeMethod!=='pending')return;
+ const items=current.rows.map(r=>({id:r.id,answer:map[r.id].options?(Number.isInteger(r.input)?r.input:null):(typeof r.input==='string'&&r.input.trim()?r.input.trim():null)}));
  const ids=new Set(items.map(x=>x.id));
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),25000);
- reviewing=current;aiMessage='';render();
+ const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),45000);
+ reviewing=current;aiMessage='';if(tab==='sim'&&result===current)render();
  try{
-  const res=await fetch(AI_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({items}),signal:controller.signal});
+  const res=await fetch(AI_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({items}),signal:ctrl.signal});
   if(!res.ok)throw Error(String(res.status));
-  const payload=await res.json();
+  const payload=await res.json(), got=new Map();
   if(!Array.isArray(payload?.items)||payload.items.length!==ids.size)throw Error('response');
-  const data=new Map();
-  for(const item of payload.items){
-   if(!item||!ids.has(item.id)||data.has(item.id)||![0,.5,1].includes(item.score)||typeof item.feedback!=='string'||!item.feedback.trim())throw Error('response');
-   data.set(item.id,item);
-  }
-  current.baselineScore=current.score;
-  current.rows=current.rows.map(r=>{const got=data.get(r.id);return got?{...r,estimatedPoints:r.points,points:got.score,aiFeedback:got.feedback.trim().slice(0,600),aiCriteria:Array.isArray(got.criteria)?got.criteria.slice(0,2).filter(c=>c&&typeof c.label==='string'&&typeof c.met==='boolean').map(c=>({label:c.label.slice(0,280),met:c.met})):[]}:r});
-  current.score=current.rows.reduce((s,r)=>s+r.points,0);current.gradeMethod='ai';save();
+  for(const x of payload.items){if(!x||!ids.has(x.id)||got.has(x.id)||![0,.5,1].includes(x.score)||typeof x.feedback!=='string'||!x.feedback.trim())throw Error('response');got.set(x.id,x);}
+  current.rows=current.rows.map(r=>{const x=got.get(r.id);return {...r,points:x.score,aiFeedback:x.feedback.trim().slice(0,600),aiCriteria:Array.isArray(x.criteria)?x.criteria.slice(0,2).filter(c=>c&&typeof c.label==='string'&&typeof c.met==='boolean').map(c=>({label:c.label.slice(0,280),met:c.met})):[]};});
+  current.score=current.rows.reduce((a,r)=>a+r.points,0);current.gradeMethod='ai';save();
  }catch{
-  aiMessage='A IA não respondeu ou atingiu o limite. Sua nota estimada foi mantida; tente novamente mais tarde.';
+  aiMessage='A IA está indisponível no momento. Sua prova ficou salva e sem nota. Tente corrigir de novo mais tarde.';
  }finally{
-  clearTimeout(timeout);reviewing=null;if(tab==='sim'&&result===current)render();
+  clearTimeout(timer);reviewing=null;if(tab==='sim'&&result||tab==='progress')render();
  }
 }
 
 
 function showResult(){
+ if(result.gradeMethod==='pending'){pendingView(result);return}
  const misses=result.rows.filter(r=>r.points<1);
- layout('<p class="eyebrow">Resultado do simulado</p><h1><span class="score">'+score(result.score)+'</span> / 10</h1><p class="intro">'+(misses.length?'Veja por que perdeu pontos. Revise esses tópicos e tente outra prova.':'Você chegou ao 10 neste simulado! Tente repetir com outras questões.')+'</p><div class="actions">'+btn('Ir aos erros','jump-miss',true,misses.length?'':'disabled')+btn('Mais simulados','restart')+btn('Meu desempenho','show-progress')+'</div>'+reviewPanel(result)+result.rows.map((r,i)=>{const q=map[r.id], own=answered(r.input)?q.options?q.options[r.input]:r.input:'Sem resposta';return '<details class="lesson" '+(r.points<1&&r.id===misses[0]?.id?'id="primeiro-erro"':'')+'><summary><span class="'+(r.points===1?'good':'bad')+'">'+(i+1)+'. '+short[i]+' · '+score(r.points)+'/1</span></summary><div class="body"><p><strong>'+esc(q.prompt)+'</strong></p>'+chart(q)+'<p><strong>Sua resposta:</strong> '+esc(own)+'</p>'+(r.aiFeedback?'<p class="ai-feedback"><strong>Comentário da IA:</strong> '+esc(r.aiFeedback)+'</p>'+(Array.isArray(r.aiCriteria)&&r.aiCriteria.length?'<ul class="muted">'+r.aiCriteria.map(c=>'<li><strong>'+(c.met?'0,5/0,5':'0/0,5')+'</strong> · '+esc(c.label)+'</li>').join('')+'</ul>':''):'')+'<p><strong>Gabarito:</strong> '+esc(right(q))+'</p><p>'+esc(q.explanation)+'</p><div class="actions">'+btn('Rever o assunto','lesson',false,'data-i="'+q.topic+'"')+'</div></div></details>';}).join(''));
+ layout('<p class="eyebrow">Resultado do simulado</p><h1><span class="score">'+score(result.score)+'</span> / 10</h1><p class="intro">'+(misses.length?'Veja por que perdeu pontos. Revise esses tópicos e tente outra prova.':'Você chegou ao 10 neste simulado! Tente repetir com outras questões.')+'</p><div class="actions">'+btn('Ir aos erros','jump-miss',true,misses.length?'':'disabled')+btn('Mais simulados','restart')+btn('Meu desempenho','show-progress')+'</div>'+(result.gradeMethod==='ai'?'<p class="callout"><strong>Correção com IA.</strong> As 10 questões foram analisadas. Nas alternativas, a pontuação segue a resposta oficial. Confira os comentários; esta é uma nota de treino.</p>':'<p class="muted">Nota anterior, do formato antigo.</p>')+result.rows.map((r,i)=>{const q=map[r.id], own=answered(r.input)?q.options?q.options[r.input]:r.input:'Sem resposta';return '<details class="lesson" '+(r.points<1&&r.id===misses[0]?.id?'id="primeiro-erro"':'')+'><summary><span class="'+(r.points===1?'good':'bad')+'">'+(i+1)+'. '+short[i]+' · '+score(r.points)+'/1</span></summary><div class="body"><p><strong>'+esc(q.prompt)+'</strong></p>'+chart(q)+'<p><strong>Sua resposta:</strong> '+esc(own)+'</p>'+(r.aiFeedback?'<p class="ai-feedback"><strong>Comentário da IA:</strong> '+esc(r.aiFeedback)+'</p>'+(Array.isArray(r.aiCriteria)&&r.aiCriteria.length?'<ul class="muted">'+r.aiCriteria.map(c=>'<li><strong>'+(c.met?'0,5/0,5':'0/0,5')+'</strong> · '+esc(c.label)+'</li>').join('')+'</ul>':''):'')+'<p><strong>Gabarito:</strong> '+esc(right(q))+'</p><p>'+esc(q.explanation)+'</p><div class="actions">'+btn('Rever o assunto','lesson',false,'data-i="'+q.topic+'"')+'</div></div></details>';}).join(''));
 }
+
 function finishRun(){
  const e=state.run;if(!e)return;
  const incomplete=e.rows.filter(r=>!answered(e.answers[r.id])).length;
- if(incomplete&&!confirm('Entregar com '+incomplete+' questão(ões) em branco?'))return;
- const rows=e.rows.map((r,i)=>({...r,input:e.answers[r.id]??null,points:estimatedPoints(map[r.id],e.answers[r.id])}));
- result={kind:e.kind,finishedAt:Date.now(),gradeMethod:'estimated',rows,score:rows.reduce((sum,r)=>sum+r.points,0)};
- state.run=null; state.history.unshift(result); save();step('sim');
+ if(incomplete&&!confirm('Entregar com '+incomplete+' questão(ões) em branco? A IA vai corrigir a prova após a entrega.'))return;
+ const rows=e.rows.map(r=>({...r,input:e.answers[r.id]??null,points:null}));
+ result={kind:e.kind,finishedAt:Date.now(),gradeMethod:'pending',rows,score:null};
+ state.run=null;state.history.unshift(result);save();step('sim');gradeExam(result);
 }
+
+
 function render(focus=false){({study,plan,sim,progress}[tab]??study)();if(focus)document.querySelector('#main').focus({preventScroll:true});}
 function showTopic(t){openTopic=t;step('study',t>=7?1:0);requestAnimationFrame(()=>document.querySelector('#tema-'+t)?.scrollIntoView({block:'nearest'}))}
 root.addEventListener('click',e=>{
@@ -639,8 +642,9 @@ root.addEventListener('click',e=>{
   case 'submit':finishRun();break;
   case 'show-progress':step('progress');break;
   case 'restart':result=null;step('sim');break;
-  case 'history':result=state.history[Number(i)];step('sim');break;
-  case 'review-ai':reviewWithAI();break;
+  case 'history':result=state.history[Number(i)];step('sim');if(result?.gradeMethod==='pending'&&!reviewing)gradeExam(result);break;
+  case 'retry-ai':if(result?.gradeMethod==='pending')gradeExam(result);break;
+  case 'go-study':step('study');break;
   case 'lesson':showTopic(Number(i));break;
   case 'jump-miss':{const d=document.querySelector('#primeiro-erro');if(d){d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})}break}
  }
