@@ -644,27 +644,27 @@ function tutorVisual(data){
 }
 function tutor(){
  layout('<section class="hero tutor-hero"><p class="eyebrow">Globalização · Oriente Médio</p><h1>Ajudante de Geografia</h1><p class="intro">Faça uma pergunta do seu jeito. O ajudante explica com exemplos, passo a passo e gráficos quando ajudam a entender.</p></section>'+
- '<section class="card tutor-form"><h2>Qual é a sua dúvida?</h2><div class="tutor-actions">'+tutorExamples.map(([label],i)=>btn(esc(label),'tutor-example',false,'data-i="'+i+'"'+(mic||tutorBusy?' disabled':''))).join('')+'</div>'+
+ '<section class="card tutor-form"><h2>Qual é a sua dúvida?</h2><p class="muted">Você pode continuar com “por quê?” ou pedir outro exemplo.</p><div class="tutor-actions">'+tutorExamples.map(([label],i)=>btn(esc(label),'tutor-example',false,'data-i="'+i+'"'+(mic||tutorBusy?' disabled':''))).join('')+'</div>'+
  '<label for="tutor-question">Sua pergunta</label><textarea class="tutor-input" id="tutor-question" maxlength="1200" placeholder="Por exemplo: por que uma crise em outro país afeta o Brasil?">'+esc(tutorDraft)+'</textarea>'+
- '<div class="tutor-actions">'+btn(mic?'Parar ditado':'Ditar pergunta','tutor-voice',false,'aria-pressed="'+Boolean(mic)+'"')+btn(tutorBusy?'Pensando…':'Perguntar','tutor-send',true,'id="tutor-send"')+'</div>'+
+ '<div class="tutor-actions">'+btn(mic?'Parar ditado':'Ditar pergunta','tutor-voice',false,'aria-pressed="'+Boolean(mic)+'"')+btn('Limpar conversa','tutor-clear',false,tutorBusy||mic?'disabled':'')+btn(tutorBusy?'Pensando…':'Perguntar','tutor-send',true,'id="tutor-send"')+'</div>'+
  '<p class="muted" id="tutor-voice-status" role="status">'+esc(transcriptNote||(!recognitionImpl()?'O ditado ao vivo não está disponível aqui. Você pode usar o microfone do teclado.':''))+'</p>'+
- '<p class="muted">O navegador faz o ditado. Só ao tocar em Perguntar o texto vai para a Cloudflare. Não inclua dados pessoais.</p></section>'+
+ '<p class="muted">O navegador faz o ditado. Ao tocar em Perguntar, sua dúvida e até três trocas recentes vão para a Cloudflare para manter o contexto. Não inclua dados pessoais.</p></section>'+
  (tutorNote?'<p class="error" role="status">'+esc(tutorNote)+'</p>':'')+
- '<section id="tutor-answers" aria-label="Respostas do ajudante" aria-live="polite" aria-busy="'+tutorBusy+'">'+tutorHistory.map(pair=>'<article class="card tutor-answer"><p class="tutor-message tutor-user"><strong>Você:</strong> '+esc(pair.q)+'</p><h2>Explicação</h2><p>'+esc(pair.data.answer)+'</p>'+tutorVisual(pair.data)+'</article>').join('')+'</section>');
+ '<section id="tutor-answers" aria-label="Respostas do ajudante" aria-live="polite" aria-busy="'+tutorBusy+'">'+[...tutorHistory].reverse().map(pair=>'<article class="card tutor-answer"><p class="tutor-message tutor-user"><strong>Você:</strong> '+esc(pair.q)+'</p><h2>Explicação</h2><p>'+esc(pair.data.answer)+'</p>'+tutorVisual(pair.data)+'</article>').join('')+'</section>');
  if(tutorBusy||mic)voiceControls();
 }
 async function askTutor(){
  const question=tutorDraft.trim();if(tutorBusy||mic)return;
  if(!question){tutorNote='Escreva ou dite uma pergunta primeiro.';tutor();document.querySelector('#tutor-question')?.focus();return;}
  tutorBusy=true;tutorNote='';transcriptNote='';tutor();
- const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),28000);
+ const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),45000);
  try{
-   const res=await fetch(TUTOR_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({question}),signal:ctrl.signal});
+   const res=await fetch(TUTOR_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,context:tutorHistory.slice(0,3).reverse().map(x=>({q:x.q.slice(0,450),a:x.data.answer.slice(0,550)}))}),signal:ctrl.signal});
    if(!res.ok)throw Error(String(res.status));
    const data=await res.json();if(typeof data?.answer!=='string'||!data.answer.trim())throw Error('shape');
    tutorHistory=[{q:question,data},...tutorHistory].slice(0,4);tutorDraft='';
  }catch(e){tutorNote=e.message==='429'?'O ajudante atingiu o limite de perguntas por enquanto. Sua dúvida ficou no campo.':'O ajudante não respondeu agora. Sua pergunta ficou no campo para você tentar de novo.';}
- finally{clearTimeout(timer);tutorBusy=false;if(tab==='tutor')tutor();}
+ finally{clearTimeout(timer);tutorBusy=false;if(tab==='tutor'){tutor();const out=document.querySelector('#tutor-answers article:last-child');if(!tutorNote)out?.scrollIntoView?.({block:'nearest'});}}
 }
 
 
@@ -773,6 +773,7 @@ root.addEventListener('click',e=>{
   case 'tutor-example':if(!mic&&!tutorBusy&&tutorExamples[Number(i)]){tutorDraft=tutorExamples[Number(i)][1];tutorNote='';tutor();document.querySelector('#tutor-question')?.focus();}break;
   case 'tutor-voice':toggleVoice();break;
   case 'tutor-send':askTutor();break;
+  case 'tutor-clear':if(!tutorBusy&&!mic){tutorHistory=[];tutorDraft='';tutorNote='';transcriptNote='';tutor();}break;
   case 'go-study':step('study');break;
   case 'lesson':showTopic(Number(i));break;
   case 'jump-miss':{const d=document.querySelector('#primeiro-erro');if(d){d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})}break}
