@@ -534,7 +534,7 @@ function exam(){
  layout('<div class="exam-head"><div><p class="eyebrow">'+(e.kind==='original'?'Prova de referência':'Simulado')+'</p><h1>Questão '+(e.at+1)+' de 10</h1></div><span class="tag" id="ans-count">'+count+' respondidas</span></div><div class="nums" aria-label="Navegar entre questões">'+e.rows.map((r,i)=>'<button type="button" class="num '+(answered(e.answers[r.id])?'done':'')+'" data-act="jump" data-i="'+i+'" aria-label="Questão '+(i+1)+'" '+(i===e.at?'aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div><article class="card question"><h2>'+esc(q.prompt)+'</h2>'+chart(q)+(q.options?'<fieldset><legend>Marque uma alternativa</legend>'+row.order.map(i=>'<label class="radio"><input type="radio" name="ans" value="'+i+'" '+(a===i?'checked':'')+'><span>'+esc(q.options[i])+'</span></label>').join('')+'</fieldset>':'<label for="answer"><strong>Sua resposta</strong></label><textarea id="answer" name="ans" maxlength="3000" placeholder="Responda com suas palavras.">'+esc(a)+'</textarea>')+'<div class="actions">'+btn('Anterior','previous',false,e.at===0?'disabled':'')+(e.at===9?btn('Corrigir simulado','submit',true):btn('Próxima','next',true))+(e.at!==9?btn('Entregar','submit'):'')+'</div></article><p class="muted">Você pode ir para Estudar e voltar depois; as respostas ficam neste navegador.</p>');
 }
 
-const AI_URL='';
+const AI_URL='https://aprova9-correcao.carjdgameplay.workers.dev/grade';
 let reviewing=null, aiMessage='';
 const historyEntries=()=>state.history.map((h,i)=>({h,i})).filter(({h})=>h&&Number.isFinite(h.score)&&h.score>=0&&h.score<=10&&Array.isArray(h.rows)&&h.rows.length===10&&h.rows.every(r=>map[r.id]&&Number.isFinite(r.points)&&r.points>=0&&r.points<=1));
 const testName=h=>h.kind==='original'?'Prova de referência':'Simulado';
@@ -576,7 +576,7 @@ function estimatedPoints(q,input){
 function reviewPanel(current){
  const candidates=current.rows.filter(r=>!map[r.id].options&&typeof r.input==='string'&&r.input.trim()).length;
  if(current.gradeMethod==='ai')return '<p class="callout"><strong>Revisão com IA concluída.</strong> Nota estimada anterior: '+score(current.baselineScore)+'/10. A IA pode errar; confira as explicações e o gabarito.</p>';
- return '<section class="callout"><strong>Revisar com IA</strong><p class="muted">'+(AI_URL?'Revise as respostas abertas pelo conteúdo. Só o texto das respostas e os códigos das questões vão ao serviço de correção. Não inclua nome, e-mail ou outros dados pessoais.':'A revisão com IA ainda aguarda ativação. Por enquanto, use a nota estimada e o gabarito.')+'</p>'+
+ return '<section class="callout"><strong>Revisar com IA</strong><p class="muted">'+(AI_URL?'Revise as respostas abertas pelo conteúdo. Só o texto das respostas e os códigos das questões são enviados à Cloudflare para corrigir. Não inclua nome, e-mail ou outros dados pessoais.':'A revisão com IA ainda aguarda ativação. Por enquanto, use a nota estimada e o gabarito.')+'</p>'+
  (AI_URL?'<div class="actions">'+btn(reviewing===current?'Revisando…':'Revisar com IA','review-ai',false,!candidates||reviewing?'disabled':'')+'</div>':'')+
  (AI_URL&&!candidates?'<p class="muted">Não há respostas discursivas preenchidas nesta tentativa.</p>':'')+
  (aiMessage?'<p role="status" class="muted">'+esc(aiMessage)+'</p>':'')+'</section>';
@@ -601,7 +601,7 @@ async function reviewWithAI(){
    data.set(item.id,item);
   }
   current.baselineScore=current.score;
-  current.rows=current.rows.map(r=>{const got=data.get(r.id);return got?{...r,estimatedPoints:r.points,points:got.score,aiFeedback:got.feedback.trim().slice(0,600)}:r});
+  current.rows=current.rows.map(r=>{const got=data.get(r.id);return got?{...r,estimatedPoints:r.points,points:got.score,aiFeedback:got.feedback.trim().slice(0,600),aiCriteria:Array.isArray(got.criteria)?got.criteria.slice(0,2).filter(c=>c&&typeof c.label==='string'&&typeof c.met==='boolean').map(c=>({label:c.label.slice(0,280),met:c.met})):[]}:r});
   current.score=current.rows.reduce((s,r)=>s+r.points,0);current.gradeMethod='ai';save();
  }catch{
   aiMessage='A IA não respondeu ou atingiu o limite. Sua nota estimada foi mantida; tente novamente mais tarde.';
@@ -613,7 +613,7 @@ async function reviewWithAI(){
 
 function showResult(){
  const misses=result.rows.filter(r=>r.points<1);
- layout('<p class="eyebrow">Resultado do simulado</p><h1><span class="score">'+score(result.score)+'</span> / 10</h1><p class="intro">'+(misses.length?'Veja por que perdeu pontos. Revise esses tópicos e tente outra prova.':'Você chegou ao 10 neste simulado! Tente repetir com outras questões.')+'</p><div class="actions">'+btn('Ir aos erros','jump-miss',true,misses.length?'':'disabled')+btn('Mais simulados','restart')+btn('Meu desempenho','show-progress')+'</div>'+reviewPanel(result)+result.rows.map((r,i)=>{const q=map[r.id], own=answered(r.input)?q.options?q.options[r.input]:r.input:'Sem resposta';return '<details class="lesson" '+(r.points<1&&r.id===misses[0]?.id?'id="primeiro-erro"':'')+'><summary><span class="'+(r.points===1?'good':'bad')+'">'+(i+1)+'. '+short[i]+' · '+score(r.points)+'/1</span></summary><div class="body"><p><strong>'+esc(q.prompt)+'</strong></p>'+chart(q)+'<p><strong>Sua resposta:</strong> '+esc(own)+'</p>'+(r.aiFeedback?'<p class="ai-feedback"><strong>Comentário da IA:</strong> '+esc(r.aiFeedback)+'</p>':'')+'<p><strong>Gabarito:</strong> '+esc(right(q))+'</p><p>'+esc(q.explanation)+'</p><div class="actions">'+btn('Rever o assunto','lesson',false,'data-i="'+q.topic+'"')+'</div></div></details>';}).join(''));
+ layout('<p class="eyebrow">Resultado do simulado</p><h1><span class="score">'+score(result.score)+'</span> / 10</h1><p class="intro">'+(misses.length?'Veja por que perdeu pontos. Revise esses tópicos e tente outra prova.':'Você chegou ao 10 neste simulado! Tente repetir com outras questões.')+'</p><div class="actions">'+btn('Ir aos erros','jump-miss',true,misses.length?'':'disabled')+btn('Mais simulados','restart')+btn('Meu desempenho','show-progress')+'</div>'+reviewPanel(result)+result.rows.map((r,i)=>{const q=map[r.id], own=answered(r.input)?q.options?q.options[r.input]:r.input:'Sem resposta';return '<details class="lesson" '+(r.points<1&&r.id===misses[0]?.id?'id="primeiro-erro"':'')+'><summary><span class="'+(r.points===1?'good':'bad')+'">'+(i+1)+'. '+short[i]+' · '+score(r.points)+'/1</span></summary><div class="body"><p><strong>'+esc(q.prompt)+'</strong></p>'+chart(q)+'<p><strong>Sua resposta:</strong> '+esc(own)+'</p>'+(r.aiFeedback?'<p class="ai-feedback"><strong>Comentário da IA:</strong> '+esc(r.aiFeedback)+'</p>'+(Array.isArray(r.aiCriteria)&&r.aiCriteria.length?'<ul class="muted">'+r.aiCriteria.map(c=>'<li><strong>'+(c.met?'0,5/0,5':'0/0,5')+'</strong> · '+esc(c.label)+'</li>').join('')+'</ul>':''):'')+'<p><strong>Gabarito:</strong> '+esc(right(q))+'</p><p>'+esc(q.explanation)+'</p><div class="actions">'+btn('Rever o assunto','lesson',false,'data-i="'+q.topic+'"')+'</div></div></details>';}).join(''));
 }
 function finishRun(){
  const e=state.run;if(!e)return;
