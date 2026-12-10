@@ -534,7 +534,7 @@ function chart(q){
 }
 const right=q=>q.options?q.options[q.answer]:q.model;
 function layout(html,move=false){
- root.innerHTML='<a href="#main" class="skip">Pular para o conteúdo</a><header class="top"><div class="wrap"><div class="head"><div class="logo"><img src="./icon.svg" alt="">Aprova9</div><div class="head-right"><small>Geografia · 9º ano</small>'+themeButton()+'</div></div><nav aria-label="Menu">'+[['progress','Desempenho'],['sim','Simulados'],['study','Estudar'],['tutor','Ajudante'],['plan','Calendário'],['account','Conta']].map(([k,t])=>'<button class="tab" data-tab="'+k+'"'+(tab===k?' aria-current="page"':'')+'>'+t+'</button>').join('')+'</nav></div></header><main class="wrap" id="main" tabindex="-1">'+html+(note?'<p class="error" role="status">'+esc(note)+'</p>':'')+'<footer class="footer">Material de preparação. Não é a prova oficial da escola.</footer></main>';
+ root.innerHTML='<a href="#main" class="skip">Pular para o conteúdo</a><header class="top"><div class="wrap"><div class="head"><div class="logo"><img src="./icon.svg" alt="">Aprova9</div><div class="head-right"><small>Geografia · 9º ano</small>'+themeButton()+'</div></div><nav aria-label="Menu">'+(accountVerified?[['progress','Desempenho'],['sim','Simulados'],['study','Estudar'],['tutor','Ajudante'],['plan','Calendário'],['account','Conta']]:[]).map(([k,t])=>'<button class="tab" data-tab="'+k+'"'+(tab===k?' aria-current="page"':'')+'>'+t+'</button>').join('')+'</nav></div></header><main class="wrap" id="main" tabindex="-1">'+html+(note?'<p class="error" role="status">'+esc(note)+'</p>':'')+'<footer class="footer">Material de preparação. Não é a prova oficial da escola.</footer></main>';
  if(move)document.querySelector('#main').focus({preventScroll:true});
 }
 function study(){
@@ -586,13 +586,13 @@ const ACCOUNT_URL=AI_URL.replace(/\/exam$/,'/account'), LEADERBOARD_URL=AI_URL.r
 const sessionKey='aprova9:conta:v1', guestKey='aprova9:ranking:guest:v1';
 const hexToken=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const alias=x=>typeof x==='string'&&/^[a-zA-Z0-9_]{3,20}$/.test(x);
-let accountSession=null, localGuest=null;
+let accountSession=null, localGuest=null, accountVerified=false, accountChecking=false;
 try {const x=JSON.parse(localStorage.getItem(sessionKey)||'null');if(hexToken(x?.session)&&alias(x?.username))accountSession=x;} catch {}
 try {const x=localStorage.getItem(guestKey);if(hexToken(x))localGuest=x;} catch {}
 let accountMode='login', accountBusy=false, accountNote='', accountError=false, authDraft='';
 let boardMode='personal', boardStatus='idle', boardRows=[], boardClock=0;
 function saveAccount(x) {
- accountSession=x;
+ accountSession=x;accountVerified=Boolean(x);
  try{if(x)localStorage.setItem(sessionKey,JSON.stringify(x));else localStorage.removeItem(sessionKey);}catch{}
 }
 function guestToken() {
@@ -620,24 +620,27 @@ function messageFor(err,register) {
 }
 async function verifyAccount(){
  const original=accountSession;
- if(!original)return;
- try {
-   const x=await sendJSON(ACCOUNT_URL,{action:'me',session:original.session});
-   if(accountSession===original&&alias(x.username)&&x.username!==original.username){saveAccount({session:original.session,username:x.username});if(tab==='account')account();}
- } catch(err) {
-   if(accountSession===original && err.status===401){saveAccount(null);accountNote='Sua sessão terminou. Entre novamente.';accountError=false;if(tab==='account')account();}
- }
+ if(!original||accountChecking)return;
+ accountChecking=true;render();
+ try{
+  const x=await sendJSON(ACCOUNT_URL,{action:'me',session:original.session});
+  if(accountSession===original&&alias(x.username)){saveAccount({session:original.session,username:x.username});tab='progress';}
+ }catch(err){
+  if(accountSession===original&&err.status===401){saveAccount(null);accountNote='Sua sessão terminou. Entre novamente.';}
+ }finally{accountChecking=false;render();}
 }
 function accountMessage(){
  return accountNote?'<p class="'+(accountError?'error':'callout')+'" role="status">'+esc(accountNote)+'</p>':'';
 }
 function account(){
- const signed=accountSession, register=accountMode==='register';
+ const signed=accountVerified?accountSession:null, register=accountMode==='register';
+ if(accountChecking){layout('<h1>Aprova9</h1><p role="status">Confirmando sua sessão…</p>');return;}
+ if(accountSession&&!accountVerified){layout('<h1>Confirmar sessão</h1><p class="intro">Não consegui conectar. Sua conta continua salva neste navegador.</p><div class="actions">'+btn('Tentar novamente','verify-account',true)+'</div>');return;}
  if(signed){
   layout('<p class="eyebrow">Aprova9</p><h1>Conta</h1><p class="intro">Você está conectado neste navegador.</p><section class="card"><h2>'+esc(signed.username)+'</h2><p class="muted">Seu apelido e sua melhor nota ficam visíveis no ranking apenas quando você escolhe participar.</p>'+accountMessage()+'<div class="actions">'+btn('Ver ranking coletivo','public-rank',true)+btn('Remover minha nota pública','rank-hide',false,accountBusy?'disabled':'')+btn('Sair da conta','account-logout',false,accountBusy?'disabled':'')+'</div></section>');
   return;
  }
- layout('<p class="eyebrow">Aprova9</p><h1>Conta</h1><p class="intro">Entre ou crie uma conta com usuário e senha. Sem e-mail.</p><section class="card"><div class="actions account-switch">'+btn('Entrar','account-mode',!register,'data-i="login" aria-pressed="'+!register+'" '+(accountBusy?'disabled':''))+btn('Criar conta','account-mode',register,'data-i="register" aria-pressed="'+register+'" '+(accountBusy?'disabled':''))+'</div><form id="account-form" class="account-form"><fieldset '+(accountBusy?'disabled':'')+'><legend>'+ (register?'Crie sua conta':'Entre na sua conta') +'</legend><label for="account-user">'+(register?'Usuário (apelido público)':'Usuário')+'</label><input id="account-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]{3,20}" value="'+esc(authDraft)+'" aria-describedby="account-guide"><label for="account-password">Senha</label><input id="account-password" name="password" type="password" autocomplete="'+(register?'new-password':'current-password')+'" required '+(register?'minlength="12" ':'')+'maxlength="128"><p class="muted" id="account-guide">'+(register?'Use um apelido, não seu nome completo: letras sem acento, números ou underline. Use ao menos 12 caracteres na senha. Sem e-mail, não há recuperação de senha. Se você já publicou nota como Anônimo neste navegador, ela passa a aparecer com seu apelido.':'Sua sessão fica ativa neste navegador por até 8 semanas. Se você já publicou nota como Anônimo aqui, ela passa a aparecer com seu apelido ao entrar.')+'</p><div class="actions"><button type="submit" class="btn primary">'+(accountBusy?'Aguarde…':register?'Criar conta':'Entrar')+'</button></div></fieldset>'+accountMessage()+'</form><p class="muted">Você também pode estudar e fazer simulados sem criar conta.</p></section>');
+ layout('<p class="eyebrow">Aprova9</p><h1>Entre no Aprova9</h1><p class="intro">Entre ou crie uma conta para acessar os estudos, simulados e ranking. Só usuário e senha.</p><section class="card"><div class="actions account-switch">'+btn('Entrar','account-mode',!register,'data-i="login" aria-pressed="'+!register+'" '+(accountBusy?'disabled':''))+btn('Criar conta','account-mode',register,'data-i="register" aria-pressed="'+register+'" '+(accountBusy?'disabled':''))+'</div><form id="account-form" class="account-form"><fieldset '+(accountBusy?'disabled':'')+'><legend>'+ (register?'Crie sua conta':'Entre na sua conta') +'</legend><label for="account-user">'+(register?'Usuário (apelido público)':'Usuário')+'</label><input id="account-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]{3,20}" value="'+esc(authDraft)+'" aria-describedby="account-guide"><label for="account-password">Senha</label><input id="account-password" name="password" type="password" autocomplete="'+(register?'new-password':'current-password')+'" required '+(register?'minlength="12" ':'')+'maxlength="128"><p class="muted" id="account-guide">'+(register?'Use um apelido, não seu nome completo: letras sem acento, números ou underline. Use ao menos 12 caracteres na senha. Sem e-mail, não há recuperação de senha. Se você já publicou nota como Anônimo neste navegador, ela passa a aparecer com seu apelido.':'Sua sessão fica ativa neste navegador por até 8 semanas. Se você já publicou nota como Anônimo aqui, ela passa a aparecer com seu apelido ao entrar.')+'</p><div class="actions"><button type="submit" class="btn primary">'+(accountBusy?'Aguarde…':register?'Criar conta':'Entrar')+'</button></div></fieldset>'+accountMessage()+'</form><p class="muted">Depois de entrar, sua sessão fica salva neste navegador.</p></section>');
 }
 async function submitAccount(form){
  if(accountBusy)return;
@@ -648,9 +651,9 @@ async function submitAccount(form){
   const x=await sendJSON(ACCOUNT_URL,{action:register?'register':'login',username,password,guest:localGuest||undefined});
   if(!hexToken(x.session)||!alias(x.username))throw Error('shape');
   saveAccount({session:x.session,username:x.username});forgetGuest();authDraft='';boardClock=0;
-  accountNote=register?'Conta criada. Você já está conectado.':'Você já está conectado.';
+  accountNote='';tab='progress';
  }catch(err){accountError=true;accountNote=messageFor(err,register);}
- finally{accountBusy=false;if(tab==='account')account();}
+ finally{accountBusy=false;render();}
 }
 async function leaveAccount(){
  if(accountBusy||!accountSession)return;
@@ -680,13 +683,13 @@ function boardNav(){
 }
 function publicBoard(){
  const status=boardStatus==='loading'?'<p class="muted" role="status">Carregando ranking…</p>':boardStatus==='error'?'<p class="error" role="status">O ranking não carregou. Tente atualizar.</p>':boardRows.length?'<ol class="rank shared-rank">'+boardRows.map((r,i)=>'<li><span class="shared-place">'+(i+1)+'</span><strong>'+esc(r.name)+'</strong><strong class="rank-score">'+score(r.score)+'/10</strong></li>').join('')+'</ol>':'<p class="muted" role="status">Ainda não há notas publicadas. Você pode participar ao entregar um simulado.</p>';
- layout('<p class="eyebrow">Seu progresso</p><h1>Desempenho</h1>'+boardNav()+'<section class="card"><h2>Ranking coletivo</h2><p class="muted">Até 50 melhores notas publicadas. Só aparecem o apelido e a melhor nota; sem conta, você aparece como Anônimo.</p>'+status+accountMessage()+'<div class="actions">'+btn('Atualizar','rank-reload',false,boardStatus==='loading'?'disabled':'')+(!accountSession?btn('Entrar ou criar conta','open-account'): '')+((accountSession||localGuest)?btn('Remover minha nota pública','rank-hide',false,accountBusy?'disabled':''):'')+'</div><p class="muted">Só entram no ranking as notas que você escolher compartilhar ao entregar um simulado.</p></section>');
+ layout('<p class="eyebrow">Seu progresso</p><h1>Desempenho</h1>'+boardNav()+'<section class="card"><h2>Ranking coletivo</h2><p class="muted">Até 50 melhores notas publicadas. Só aparecem o apelido e a melhor nota.</p>'+status+accountMessage()+'<div class="actions">'+btn('Atualizar','rank-reload',false,boardStatus==='loading'?'disabled':'')+(!accountSession?btn('Entrar ou criar conta','open-account'): '')+((accountSession||localGuest)?btn('Remover minha nota pública','rank-hide',false,accountBusy?'disabled':''):'')+'</div><p class="muted">Só entram no ranking as notas que você escolher compartilhar ao entregar um simulado.</p></section>');
 }
 async function loadBoard(force=false){
  if(boardStatus==='loading'||(!force&&boardStatus==='ready'&&Date.now()-boardClock<20000))return;
  boardStatus='loading';if(tab==='progress'&&boardMode==='public')publicBoard();
  try{
-  const x=await sendJSON(LEADERBOARD_URL,{});
+  const x=await sendJSON(LEADERBOARD_URL,{session:accountSession?.session});
   if(!Array.isArray(x.rows))throw Error('shape');
   boardRows=x.rows.slice(0,50).filter(r=>r&&typeof r.name==='string'&&(alias(r.name)||r.name==='Anônimo'||r.name==='Anonymous')&&Number.isFinite(r.score)&&r.score>=0&&r.score<=10);
   boardClock=Date.now();boardStatus='ready';
@@ -783,7 +786,7 @@ async function askTutor(){
  tutorBusy=true;tutorNote='';transcriptNote='';tutor();
  const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),45000);
  try{
-   const res=await fetch(TUTOR_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,context:tutorHistory.slice(0,3).reverse().map(x=>({q:x.q.slice(0,450),a:x.data.answer.slice(0,550)}))}),signal:ctrl.signal});
+   const res=await fetch(TUTOR_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,session:accountSession?.session,context:tutorHistory.slice(0,3).reverse().map(x=>({q:x.q.slice(0,450),a:x.data.answer.slice(0,550)}))}),signal:ctrl.signal});
    if(!res.ok)throw Error(String(res.status));
    const data=await res.json();if(typeof data?.answer!=='string'||!data.answer.trim())throw Error('shape');
    tutorHistory=[{q:question,data},...tutorHistory].slice(0,4);tutorDraft='';
@@ -845,8 +848,8 @@ async function gradeExam(current){
  const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),45000);
  reviewing=current;aiMessage='';if(tab==='sim'&&result===current)render();
  try{
-  const ranking=current.rankOptIn===true&&(current.rankUser==null||current.rankUser===accountSession?.username)?{guest:accountSession?undefined:guestToken(),session:accountSession?.session}:undefined;
-  const res=await fetch(AI_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,ranking}),signal:ctrl.signal});
+  const ranking=current.rankOptIn===true&&(current.rankUser==null||current.rankUser===accountSession?.username)?{session:accountSession?.session}:undefined;
+  const res=await fetch(AI_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,ranking,session:accountSession?.session}),signal:ctrl.signal});
   if(!res.ok)throw Error(String(res.status));
   const payload=await res.json(), got=new Map();
   if(!Array.isArray(payload?.items)||payload.items.length!==ids.size)throw Error('response');
@@ -877,7 +880,7 @@ function finishRun(){
 }
 
 
-function render(focus=false){({study,plan,sim,progress,tutor,account}[tab]??study)();if(focus)document.querySelector('#main').focus({preventScroll:true});}
+function render(focus=false){if(!accountVerified)tab='account';({study,plan,sim,progress,tutor,account}[tab]??study)();if(focus)document.querySelector('#main').focus({preventScroll:true});}
 function showTopic(t){openTopic=t;step('study',t>=7?1:0);requestAnimationFrame(()=>document.querySelector('#tema-'+t)?.scrollIntoView({block:'nearest'}))}
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -898,6 +901,7 @@ root.addEventListener('click',e=>{
   case 'original':case 'new':start(a);break;
   case 'legacy-draft':if(!state.run&&state.legacyDraft){state.run=state.legacyDraft;delete state.legacyDraft;result=null;save();step('sim');}break;
   case 'jump':case 'previous':case 'next':if(state.run){const p=state.run.at;state.run.at=a==='jump'?Number(i):Math.min(9,Math.max(0,p+(a==='next'?1:-1)));save();step('sim')}break;
+  case 'verify-account':verifyAccount();break;
   case 'submit':finishRun();break;
   case 'show-progress':boardMode='personal';step('progress');break;
   case 'restart':result=null;step('sim');break;
@@ -925,8 +929,7 @@ root.addEventListener('input',e=>{
  document.querySelector('#ans-count').textContent=Object.values(z.answers).filter(answered).length+' respondidas';
  document.querySelectorAll('.num')[z.at]?.classList.toggle('done',answered(z.answers[z.rows[z.at].id]));
 });
-render();
-verifyAccount();
+if(accountSession)verifyAccount();else render();
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 
