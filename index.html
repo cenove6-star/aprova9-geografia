@@ -37,6 +37,8 @@ main>.hero,main>.card,.tutor-answer{animation:ap-enter .24s ease-out both}@keyfr
 @media(max-width:430px){.wrap{width:calc(100% - 24px)}.head-right small{display:none}.calendar-grid{gap:3px}.cal-day{border-radius:8px}}
 
 
+.top nav{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:540px){.top nav{grid-template-columns:repeat(3,minmax(0,1fr))}.top nav .tab{font-size:.82rem}}
+.account-form fieldset{border:0;padding:0;margin:0;min-width:0}.account-form legend{font-weight:800;margin-bottom:10px}.account-form label{display:block;font-weight:700;margin:9px 0 4px}.account-form input{font:inherit;width:100%;max-width:365px;display:block;border:1px solid;border-color:inherit;padding:9px 11px;border-radius:10px;background:transparent;color:inherit}.account-switch,.board-nav{margin-bottom:14px}.shared-rank li{display:grid;grid-template-columns:2.25rem minmax(0,1fr) auto;gap:8px;align-items:center}.shared-rank li strong{overflow-wrap:anywhere}.shared-place{font-variant-numeric:tabular-nums;opacity:.7}.rank-opt{padding:12px 0;margin-top:4px}.rank-opt label{display:flex;align-items:baseline;gap:9px;font-weight:700}.rank-opt label input{flex:none}.rank-opt small{display:block;margin:3px 0 0 25px}
 </style>
 <title>Aprova9 | Recuperação de Geografia</title>
 </head>
@@ -532,7 +534,7 @@ function chart(q){
 }
 const right=q=>q.options?q.options[q.answer]:q.model;
 function layout(html,move=false){
- root.innerHTML='<a href="#main" class="skip">Pular para o conteúdo</a><header class="top"><div class="wrap"><div class="head"><div class="logo"><img src="./icon.svg" alt="">Aprova9</div><div class="head-right"><small>Geografia · 9º ano</small>'+themeButton()+'</div></div><nav aria-label="Menu">'+[['progress','Desempenho'],['sim','Simulados'],['study','Estudar'],['tutor','Ajudante'],['plan','Calendário']].map(([k,t])=>'<button class="tab" data-tab="'+k+'"'+(tab===k?' aria-current="page"':'')+'>'+t+'</button>').join('')+'</nav></div></header><main class="wrap" id="main" tabindex="-1">'+html+(note?'<p class="error" role="status">'+esc(note)+'</p>':'')+'<footer class="footer">Material de preparação. Não é a prova oficial da escola.</footer></main>';
+ root.innerHTML='<a href="#main" class="skip">Pular para o conteúdo</a><header class="top"><div class="wrap"><div class="head"><div class="logo"><img src="./icon.svg" alt="">Aprova9</div><div class="head-right"><small>Geografia · 9º ano</small>'+themeButton()+'</div></div><nav aria-label="Menu">'+[['progress','Desempenho'],['sim','Simulados'],['study','Estudar'],['tutor','Ajudante'],['plan','Calendário'],['account','Conta']].map(([k,t])=>'<button class="tab" data-tab="'+k+'"'+(tab===k?' aria-current="page"':'')+'>'+t+'</button>').join('')+'</nav></div></header><main class="wrap" id="main" tabindex="-1">'+html+(note?'<p class="error" role="status">'+esc(note)+'</p>':'')+'<footer class="footer">Material de preparação. Não é a prova oficial da escola.</footer></main>';
  if(move)document.querySelector('#main').focus({preventScroll:true});
 }
 function study(){
@@ -574,10 +576,129 @@ function start(kind){
 }
 function exam(){
  const e=state.run,row=e.rows[e.at],q=map[row.id],a=e.answers[q.id],count=Object.values(e.answers).filter(answered).length;
- layout('<div class="exam-head"><div><p class="eyebrow">'+(e.kind==='original'?'Prova de referência':'Simulado')+'</p><h1>Questão '+(e.at+1)+' de 10</h1></div><span class="tag" id="ans-count">'+count+' respondidas</span></div><div class="nums" aria-label="Navegar entre questões">'+e.rows.map((r,i)=>'<button type="button" class="num '+(answered(e.answers[r.id])?'done':'')+'" data-act="jump" data-i="'+i+'" aria-label="Questão '+(i+1)+'" '+(i===e.at?'aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div><article class="card question"><h2>'+esc(q.prompt)+'</h2>'+chart(q)+(q.options?'<fieldset><legend>Marque uma alternativa</legend>'+row.order.map(i=>'<label class="radio"><input type="radio" name="ans" value="'+i+'" '+(a===i?'checked':'')+'><span>'+esc(q.options[i])+'</span></label>').join('')+'</fieldset>':'<label for="answer"><strong>Sua resposta</strong></label><textarea id="answer" name="ans" maxlength="3000" placeholder="Responda com suas palavras.">'+esc(a)+'</textarea>')+'<div class="actions">'+btn('Anterior','previous',false,e.at===0?'disabled':'')+(e.at===9?btn('Entregar e corrigir com IA','submit',true):btn('Próxima','next',true))+(e.at!==9?btn('Entregar com IA','submit'):'')+'</div></article><p class="muted">O rascunho fica neste navegador. Ao entregar, as respostas são enviadas à Cloudflare para correção com IA. Não escreva nome, e-mail ou outros dados pessoais.</p>');
+ layout('<div class="exam-head"><div><p class="eyebrow">'+(e.kind==='original'?'Prova de referência':'Simulado')+'</p><h1>Questão '+(e.at+1)+' de 10</h1></div><span class="tag" id="ans-count">'+count+' respondidas</span></div><div class="nums" aria-label="Navegar entre questões">'+e.rows.map((r,i)=>'<button type="button" class="num '+(answered(e.answers[r.id])?'done':'')+'" data-act="jump" data-i="'+i+'" aria-label="Questão '+(i+1)+'" '+(i===e.at?'aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div><article class="card question"><h2>'+esc(q.prompt)+'</h2>'+chart(q)+(q.options?'<fieldset><legend>Marque uma alternativa</legend>'+row.order.map(i=>'<label class="radio"><input type="radio" name="ans" value="'+i+'" '+(a===i?'checked':'')+'><span>'+esc(q.options[i])+'</span></label>').join('')+'</fieldset>':'<label for="answer"><strong>Sua resposta</strong></label><textarea id="answer" name="ans" maxlength="3000" placeholder="Responda com suas palavras.">'+esc(a)+'</textarea>')+'<div class="actions">'+btn('Anterior','previous',false,e.at===0?'disabled':'')+(e.at===9?btn('Entregar e corrigir com IA','submit',true):btn('Próxima','next',true))+(e.at!==9?btn('Entregar com IA','submit'):'')+'</div>'+rankOptIn(e)+'</article><p class="muted">O rascunho fica neste navegador. Ao entregar, as respostas são enviadas à Cloudflare para correção com IA. Não escreva nome, e-mail ou outros dados pessoais.</p>');
 }
 
 const AI_URL='https://aprova9-correcao.carjdgameplay.workers.dev/exam';
+
+
+const ACCOUNT_URL=AI_URL.replace(/\/exam$/,'/account'), LEADERBOARD_URL=AI_URL.replace(/\/exam$/,'/leaderboard');
+const sessionKey='aprova9:conta:v1', guestKey='aprova9:ranking:guest:v1';
+const hexToken=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+const alias=x=>typeof x==='string'&&/^[a-zA-Z0-9_]{3,20}$/.test(x);
+let accountSession=null, localGuest=null;
+try {const x=JSON.parse(localStorage.getItem(sessionKey)||'null');if(hexToken(x?.session)&&alias(x?.username))accountSession=x;} catch {}
+try {const x=localStorage.getItem(guestKey);if(hexToken(x))localGuest=x;} catch {}
+let accountMode='login', accountBusy=false, accountNote='', accountError=false, authDraft='';
+let boardMode='personal', boardStatus='idle', boardRows=[], boardClock=0;
+function saveAccount(x) {
+ accountSession=x;
+ try{if(x)localStorage.setItem(sessionKey,JSON.stringify(x));else localStorage.removeItem(sessionKey);}catch{}
+}
+function guestToken() {
+ if(localGuest)return localGuest;
+ localGuest=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+ try{localStorage.setItem(guestKey,localGuest);}catch{}
+ return localGuest;
+}
+function forgetGuest(){localGuest=null;try{localStorage.removeItem(guestKey);}catch{}}
+async function sendJSON(url,data) {
+ const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),12000);
+ try{
+  const res=await fetch(url,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctrl.signal});
+  const body=await res.json().catch(()=>null);
+  if(!res.ok||!body)throw Object.assign(Error('request'),{status:res.status,code:body?.error});
+  return body;
+ }finally{clearTimeout(timer);}
+}
+function messageFor(err,register) {
+ if(err.status===429)return 'Muitas tentativas. Espere um pouco e tente de novo.';
+ if(err.status===409)return 'Esse apelido já está em uso. Escolha outro.';
+ if(err.status===400)return 'Use um apelido de 3 a 20 caracteres e uma senha válida.';
+ if(err.status===401||err.status===403)return register?'Não foi possível criar sua conta com esses dados.':'Usuário ou senha incorretos.';
+ return 'Não consegui conectar agora. Tente novamente.';
+}
+async function verifyAccount(){
+ const original=accountSession;
+ if(!original)return;
+ try {
+   const x=await sendJSON(ACCOUNT_URL,{action:'me',session:original.session});
+   if(accountSession===original&&alias(x.username)&&x.username!==original.username){saveAccount({session:original.session,username:x.username});if(tab==='account')account();}
+ } catch(err) {
+   if(accountSession===original && err.status===401){saveAccount(null);accountNote='Sua sessão terminou. Entre novamente.';accountError=false;if(tab==='account')account();}
+ }
+}
+function accountMessage(){
+ return accountNote?'<p class="'+(accountError?'error':'callout')+'" role="status">'+esc(accountNote)+'</p>':'';
+}
+function account(){
+ const signed=accountSession, register=accountMode==='register';
+ if(signed){
+  layout('<p class="eyebrow">Aprova9</p><h1>Conta</h1><p class="intro">Você está conectado neste navegador.</p><section class="card"><h2>'+esc(signed.username)+'</h2><p class="muted">Seu apelido e sua melhor nota ficam visíveis no ranking apenas quando você escolhe participar.</p>'+accountMessage()+'<div class="actions">'+btn('Ver ranking coletivo','public-rank',true)+btn('Remover minha nota pública','rank-hide',false,accountBusy?'disabled':'')+btn('Sair da conta','account-logout',false,accountBusy?'disabled':'')+'</div></section>');
+  return;
+ }
+ layout('<p class="eyebrow">Aprova9</p><h1>Conta</h1><p class="intro">Entre ou crie uma conta com usuário e senha. Sem e-mail.</p><section class="card"><div class="actions account-switch">'+btn('Entrar','account-mode',!register,'data-i="login" aria-pressed="'+!register+'" '+(accountBusy?'disabled':''))+btn('Criar conta','account-mode',register,'data-i="register" aria-pressed="'+register+'" '+(accountBusy?'disabled':''))+'</div><form id="account-form" class="account-form"><fieldset '+(accountBusy?'disabled':'')+'><legend>'+ (register?'Crie sua conta':'Entre na sua conta') +'</legend><label for="account-user">'+(register?'Usuário (apelido público)':'Usuário')+'</label><input id="account-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]{3,20}" value="'+esc(authDraft)+'" aria-describedby="account-guide"><label for="account-password">Senha</label><input id="account-password" name="password" type="password" autocomplete="'+(register?'new-password':'current-password')+'" required '+(register?'minlength="12" ':'')+'maxlength="128"><p class="muted" id="account-guide">'+(register?'Use um apelido, não seu nome completo: letras sem acento, números ou underline. Use ao menos 12 caracteres na senha. Sem e-mail, não há recuperação de senha. Se você já publicou nota como Anônimo neste navegador, ela passa a aparecer com seu apelido.':'Sua sessão fica ativa neste navegador por até 8 semanas. Se você já publicou nota como Anônimo aqui, ela passa a aparecer com seu apelido ao entrar.')+'</p><div class="actions"><button type="submit" class="btn primary">'+(accountBusy?'Aguarde…':register?'Criar conta':'Entrar')+'</button></div></fieldset>'+accountMessage()+'</form><p class="muted">Você também pode estudar e fazer simulados sem criar conta.</p></section>');
+}
+async function submitAccount(form){
+ if(accountBusy)return;
+ const username=form.elements.username.value.trim(), password=form.elements.password.value, register=accountMode==='register';
+ if(!alias(username)||[...new TextEncoder().encode(password)].length>128||(register&&password.length<12)){authDraft=username;accountError=true;accountNote='Confira o apelido e a senha. Use de 12 a 128 caracteres na senha e evite uma senha longa demais com emojis.';account();return;}
+ authDraft=username;accountBusy=true;accountError=false;accountNote='';account();
+ try {
+  const x=await sendJSON(ACCOUNT_URL,{action:register?'register':'login',username,password,guest:localGuest||undefined});
+  if(!hexToken(x.session)||!alias(x.username))throw Error('shape');
+  saveAccount({session:x.session,username:x.username});forgetGuest();authDraft='';boardClock=0;
+  accountNote=register?'Conta criada. Você já está conectado.':'Você já está conectado.';
+ }catch(err){accountError=true;accountNote=messageFor(err,register);}
+ finally{accountBusy=false;if(tab==='account')account();}
+}
+async function leaveAccount(){
+ if(accountBusy||!accountSession)return;
+ accountBusy=true;accountNote='';accountError=false;account();
+ try {
+  await sendJSON(ACCOUNT_URL,{action:'logout',session:accountSession.session});
+  saveAccount(null);accountNote='Você saiu da conta.';
+ }catch(err){
+  if(err.status===401){saveAccount(null);accountNote='Você saiu da conta.';}
+  else{accountError=true;accountNote='Não consegui sair agora. Tente novamente.';}
+ }
+ finally {accountBusy=false;if(tab==='account')account();}
+}
+async function hideRank(){
+ if(accountBusy||(!accountSession&&!localGuest))return;
+ accountBusy=true;accountNote='';accountError=false;
+ if(tab==='account')account();else if(tab==='progress')progress();
+ try {
+  await sendJSON(ACCOUNT_URL,{action:'hide',session:accountSession?.session,guest:accountSession?undefined:localGuest});
+  accountNote='Nota removida do ranking.';boardClock=0;
+  if(tab==='progress'&&boardMode==='public')loadBoard(true);
+ }catch(err){accountError=true;accountNote=err.status===401?'Entre novamente para remover sua nota.':'Não consegui remover a nota agora. Tente novamente.';}
+ finally {accountBusy=false;if(tab==='account')account();else if(tab==='progress')progress();}
+}
+function boardNav(){
+ return '<div class="actions board-nav" role="group" aria-label="Painéis de desempenho">'+btn('Minhas notas','personal-rank',boardMode==='personal','aria-pressed="'+(boardMode==='personal')+'"')+btn('Ranking coletivo','public-rank',boardMode==='public','aria-pressed="'+(boardMode==='public')+'"')+'</div>';
+}
+function publicBoard(){
+ const status=boardStatus==='loading'?'<p class="muted" role="status">Carregando ranking…</p>':boardStatus==='error'?'<p class="error" role="status">O ranking não carregou. Tente atualizar.</p>':boardRows.length?'<ol class="rank shared-rank">'+boardRows.map((r,i)=>'<li><span class="shared-place">'+(i+1)+'</span><strong>'+esc(r.name)+'</strong><strong class="rank-score">'+score(r.score)+'/10</strong></li>').join('')+'</ol>':'<p class="muted" role="status">Ainda não há notas publicadas. Você pode participar ao entregar um simulado.</p>';
+ layout('<p class="eyebrow">Seu progresso</p><h1>Desempenho</h1>'+boardNav()+'<section class="card"><h2>Ranking coletivo</h2><p class="muted">Até 50 melhores notas publicadas. Só aparecem o apelido e a melhor nota; sem conta, você aparece como Anônimo.</p>'+status+accountMessage()+'<div class="actions">'+btn('Atualizar','rank-reload',false,boardStatus==='loading'?'disabled':'')+(!accountSession?btn('Entrar ou criar conta','open-account'): '')+((accountSession||localGuest)?btn('Remover minha nota pública','rank-hide',false,accountBusy?'disabled':''):'')+'</div><p class="muted">Só entram no ranking as notas que você escolher compartilhar ao entregar um simulado.</p></section>');
+}
+async function loadBoard(force=false){
+ if(boardStatus==='loading'||(!force&&boardStatus==='ready'&&Date.now()-boardClock<20000))return;
+ boardStatus='loading';if(tab==='progress'&&boardMode==='public')publicBoard();
+ try{
+  const x=await sendJSON(LEADERBOARD_URL,{});
+  if(!Array.isArray(x.rows))throw Error('shape');
+  boardRows=x.rows.slice(0,50).filter(r=>r&&typeof r.name==='string'&&(alias(r.name)||r.name==='Anônimo'||r.name==='Anonymous')&&Number.isFinite(r.score)&&r.score>=0&&r.score<=10);
+  boardClock=Date.now();boardStatus='ready';
+ }catch{boardStatus='error';}
+ if(tab==='progress'&&boardMode==='public')publicBoard();
+}
+function showBoard(){
+ boardMode='public';accountNote='';step('progress');loadBoard();
+}
+function rankOptIn(run){
+ return '<div class="rank-opt"><label><input type="checkbox" id="rank-opt-in"'+(run.rankOptIn?' checked':'')+'><span>Publicar minha melhor nota no ranking coletivo</span></label><small class="muted">Visível para quem abre o site como '+(accountSession?esc(accountSession.username):'Anônimo')+'. Suas respostas não são publicadas.</small></div>';
+}
 
 const TUTOR_URL=AI_URL.replace(/\/exam$/,'/tutor');
 const themeKey='aprova9:theme';
@@ -677,6 +798,7 @@ const testName=h=>h.kind==='original'?'Prova de referência':'Simulado';
 const shortDate=h=>Number.isFinite(h.finishedAt)?new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Bahia'}).format(h.finishedAt):'Data não registrada';
 const gradeLabel=h=>h.gradeMethod==='ai'?'Corrigida com IA':'Estimada';
 function progress(){
+ if(boardMode==='public'){publicBoard();return}
  const pending=state.history.map((h,i)=>({h,i})).filter(({h})=>h.gradeMethod==='pending');
  const shortcut='<div class="actions">'+btn(state.run?'Continuar simulado':'Começar novo simulado',state.run?'sim-tab':'new',true)+btn('Estudar os assuntos','go-study')+'</div>'+(pending.length?'<div class="card"><strong>Prova aguardando correção</strong><p class="muted">Suas respostas foram salvas neste navegador.</p><div class="actions">'+btn('Abrir prova entregue','history',false,'data-i="'+pending[0].i+'"')+'</div></div>':'');
  const entries=historyEntries(), n=entries.length, ranked=[...entries].sort((a,b)=>b.h.score-a.h.score||a.i-b.i);
@@ -692,14 +814,14 @@ function progress(){
  const weakest=per.filter(x=>x.avg<1).sort((a,b)=>a.avg-b.avg||a.topic-b.topic).slice(0,3);
  const tile=(k,v,d)=>'<div class="metric"><span>'+k+'</span><strong>'+v+'</strong><small>'+d+'</small></div>';
  const row=({h,i},p)=>'<li><div><small>#'+(p+1)+' · '+esc(shortDate(h))+'</small><strong>'+testName(h)+'</strong><small>'+gradeLabel(h)+'</small></div><strong class="rank-score">'+score(h.score)+'/10</strong>'+btn('Ver correção','history',false,'data-i="'+i+'" aria-label="Ver correção da tentativa '+(p+1)+'"')+'</li>';
- layout('<p class="eyebrow">Seu progresso</p><h1>Desempenho</h1><p class="intro">Acompanhe suas notas e compare suas tentativas. O painel fica neste navegador; não é um ranking público.</p>'+shortcut+
+ layout('<p class="eyebrow">Seu progresso</p><h1>Desempenho</h1><p class="intro">Acompanhe suas notas e compare suas tentativas. As suas estatísticas ficam neste navegador.</p>'+boardNav()+shortcut+
    (n?'<section class="metrics" aria-label="Métricas de nota">'+tile('Melhor nota',score(best)+'/10','Seu recorde')+tile('Média',score(mean)+'/10','Todas as tentativas')+tile('Última nota',score(numbers[0])+'/10',gradeLabel(entries[0].h))+tile('Tentativas',String(n),'Provas concluídas')+'</section>'+
        '<section class="card"><h2>Evolução das notas</h2><p class="muted">Da mais antiga à mais recente. Até 8 tentativas.</p><ol class="trends" aria-label="Evolução, nota de 0 a 10">'+graph+'</ol></section>'+
        '<section class="card"><h2>Por assunto</h2><div class="subjectbars">'+[['Globalização',strength(0,6)],['Oriente Médio',strength(6,10)]].map(([l,a])=>'<div><span>'+l+'</span><progress max="100" value="'+Math.round(a*100)+'" aria-label="'+l+'"></progress><strong>'+Math.round(a*100)+'%</strong></div>').join('')+'</div></section>'+
        (weakest.length?'<section class="card"><h2>O que revisar primeiro</h2><p class="muted">Tópicos com menor aproveitamento no seu histórico.</p><div class="actions">'+weakest.map(x=>btn(esc(x.label)+' · '+Math.round(x.avg*100)+'%','lesson',false,'data-i="'+x.topic+'"')).join('')+'</div></section>':'')+
        '<section class="card"><h2>Ranking pessoal</h2><p class="muted">Até 10 melhores tentativas. Em empate, aparece primeiro a mais recente.</p><ol class="rank">'+ranked.slice(0,10).map(row).join('')+'</ol></section>'+
        '<p class="muted">Notas de treino. O ranking indica quando uma nota foi revisada com IA.</p>'
-   :'<section class="card"><h2>Seu painel começa na primeira prova</h2><p class="muted">Depois de entregar, sua nota e sua posição no ranking aparecem aqui.</p><div class="actions">'+btn('Abrir simulados','sim-tab',true)+'</div></section>'));
+   :'<section class="card"><h2>Seu painel começa na primeira prova</h2><p class="muted">Depois de entregar, sua nota e seu histórico aparecem aqui.</p><div class="actions">'+btn('Abrir simulados','sim-tab',true)+'</div></section>'));
 }
 function estimatedPoints(q,input){
  if(q.id!=='v2-petroleo')return grade(q,input).points;
@@ -723,13 +845,14 @@ async function gradeExam(current){
  const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),45000);
  reviewing=current;aiMessage='';if(tab==='sim'&&result===current)render();
  try{
-  const res=await fetch(AI_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({items}),signal:ctrl.signal});
+  const ranking=current.rankOptIn===true&&(current.rankUser==null||current.rankUser===accountSession?.username)?{guest:accountSession?undefined:guestToken(),session:accountSession?.session}:undefined;
+  const res=await fetch(AI_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,ranking}),signal:ctrl.signal});
   if(!res.ok)throw Error(String(res.status));
   const payload=await res.json(), got=new Map();
   if(!Array.isArray(payload?.items)||payload.items.length!==ids.size)throw Error('response');
   for(const x of payload.items){if(!x||!ids.has(x.id)||got.has(x.id)||![0,.5,1].includes(x.score)||typeof x.feedback!=='string'||!x.feedback.trim())throw Error('response');got.set(x.id,x);}
   current.rows=current.rows.map(r=>{const x=got.get(r.id);return {...r,points:x.score,aiFeedback:x.feedback.trim().slice(0,600),aiCriteria:Array.isArray(x.criteria)?x.criteria.slice(0,2).filter(c=>c&&typeof c.label==='string'&&typeof c.met==='boolean').map(c=>({label:c.label.slice(0,280),met:c.met})):[]};});
-  current.score=current.rows.reduce((a,r)=>a+r.points,0);current.gradeMethod='ai';save();
+  current.score=current.rows.reduce((a,r)=>a+r.points,0);current.gradeMethod='ai';current.ranked=payload.ranked===true;if(current.ranked)boardClock=0;save();
  }catch{
   aiMessage='A IA está indisponível no momento. Sua prova ficou salva e sem nota. Tente corrigir de novo mais tarde.';
  }finally{
@@ -741,7 +864,7 @@ async function gradeExam(current){
 function showResult(){
  if(result.gradeMethod==='pending'){pendingView(result);return}
  const misses=result.rows.filter(r=>r.points<1);
- layout('<p class="eyebrow">Resultado do simulado</p><h1><span class="score">'+score(result.score)+'</span> / 10</h1><p class="intro">'+(misses.length?'Veja por que perdeu pontos. Revise esses tópicos e tente outra prova.':'Você chegou ao 10 neste simulado! Tente repetir com outras questões.')+'</p><div class="actions">'+btn('Ir aos erros','jump-miss',true,misses.length?'':'disabled')+btn('Mais simulados','restart')+btn('Meu desempenho','show-progress')+'</div>'+(result.gradeMethod==='ai'?'<p class="callout"><strong>Correção com IA.</strong> As 10 questões foram analisadas. Nas alternativas, a pontuação segue a resposta oficial. Confira os comentários; esta é uma nota de treino.</p>':'<p class="muted">Nota anterior, do formato antigo.</p>')+result.rows.map((r,i)=>{const q=map[r.id], own=answered(r.input)?q.options?q.options[r.input]:r.input:'Sem resposta';return '<details class="lesson" '+(r.points<1&&r.id===misses[0]?.id?'id="primeiro-erro"':'')+'><summary><span class="'+(r.points===1?'good':'bad')+'">'+(i+1)+'. '+short[i]+' · '+score(r.points)+'/1</span></summary><div class="body"><p><strong>'+esc(q.prompt)+'</strong></p>'+chart(q)+'<p><strong>Sua resposta:</strong> '+esc(own)+'</p>'+(r.aiFeedback?'<p class="ai-feedback"><strong>Comentário da IA:</strong> '+esc(r.aiFeedback)+'</p>'+(Array.isArray(r.aiCriteria)&&r.aiCriteria.length?'<ul class="muted">'+r.aiCriteria.map(c=>'<li><strong>'+(c.met?'0,5/0,5':'0/0,5')+'</strong> · '+esc(c.label)+'</li>').join('')+'</ul>':''):'')+'<p><strong>Gabarito:</strong> '+esc(right(q))+'</p><p>'+esc(q.explanation)+'</p><div class="actions">'+btn('Rever o assunto','lesson',false,'data-i="'+q.topic+'"')+'</div></div></details>';}).join(''));
+ layout('<p class="eyebrow">Resultado do simulado</p><h1><span class="score">'+score(result.score)+'</span> / 10</h1><p class="intro">'+(misses.length?'Veja por que perdeu pontos. Revise esses tópicos e tente outra prova.':'Você chegou ao 10 neste simulado! Tente repetir com outras questões.')+'</p><div class="actions">'+btn('Ir aos erros','jump-miss',true,misses.length?'':'disabled')+btn('Mais simulados','restart')+btn('Meu desempenho','show-progress')+'</div>'+(result.gradeMethod==='ai'?'<p class="callout"><strong>Correção com IA.</strong> As 10 questões foram analisadas. Nas alternativas, a pontuação segue a resposta oficial. Confira os comentários; esta é uma nota de treino.</p>':'<p class="muted">Nota anterior, do formato antigo.</p>')+(result.rankOptIn?'<p class="muted">'+(result.ranked?'Nota registrada no ranking coletivo.':'A nota foi corrigida, mas não entrou no ranking. Você pode participar em outro simulado.')+'</p>':'')+result.rows.map((r,i)=>{const q=map[r.id], own=answered(r.input)?q.options?q.options[r.input]:r.input:'Sem resposta';return '<details class="lesson" '+(r.points<1&&r.id===misses[0]?.id?'id="primeiro-erro"':'')+'><summary><span class="'+(r.points===1?'good':'bad')+'">'+(i+1)+'. '+short[i]+' · '+score(r.points)+'/1</span></summary><div class="body"><p><strong>'+esc(q.prompt)+'</strong></p>'+chart(q)+'<p><strong>Sua resposta:</strong> '+esc(own)+'</p>'+(r.aiFeedback?'<p class="ai-feedback"><strong>Comentário da IA:</strong> '+esc(r.aiFeedback)+'</p>'+(Array.isArray(r.aiCriteria)&&r.aiCriteria.length?'<ul class="muted">'+r.aiCriteria.map(c=>'<li><strong>'+(c.met?'0,5/0,5':'0/0,5')+'</strong> · '+esc(c.label)+'</li>').join('')+'</ul>':''):'')+'<p><strong>Gabarito:</strong> '+esc(right(q))+'</p><p>'+esc(q.explanation)+'</p><div class="actions">'+btn('Rever o assunto','lesson',false,'data-i="'+q.topic+'"')+'</div></div></details>';}).join(''));
 }
 
 function finishRun(){
@@ -749,18 +872,25 @@ function finishRun(){
  const incomplete=e.rows.filter(r=>!answered(e.answers[r.id])).length;
  if(incomplete&&!confirm('Entregar com '+incomplete+' questão(ões) em branco? A IA vai corrigir a prova após a entrega.'))return;
  const rows=e.rows.map(r=>({...r,input:e.answers[r.id]??null,points:null}));
- result={kind:e.kind,finishedAt:Date.now(),gradeMethod:'pending',rows,score:null};
+ result={kind:e.kind,finishedAt:Date.now(),gradeMethod:'pending',rows,score:null,rankOptIn:e.rankOptIn===true,rankUser:accountSession?.username??null};
  state.run=null;state.history.unshift(result);save();step('sim');gradeExam(result);
 }
 
 
-function render(focus=false){({study,plan,sim,progress,tutor}[tab]??study)();if(focus)document.querySelector('#main').focus({preventScroll:true});}
+function render(focus=false){({study,plan,sim,progress,tutor,account}[tab]??study)();if(focus)document.querySelector('#main').focus({preventScroll:true});}
 function showTopic(t){openTopic=t;step('study',t>=7?1:0);requestAnimationFrame(()=>document.querySelector('#tema-'+t)?.scrollIntoView({block:'nearest'}))}
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
- if(b.dataset.tab){if(b.dataset.tab==='sim')result=null;step(b.dataset.tab);return}
+ if(b.dataset.tab){if(b.dataset.tab==='sim')result=null;if(b.dataset.tab==='progress')boardMode='personal';if(b.dataset.tab==='account')accountNote='';step(b.dataset.tab);return}
  const a=b.dataset.act,i=b.dataset.i;
  switch(a){
+  case 'public-rank':showBoard();break;
+  case 'personal-rank':boardMode='personal';step('progress');break;
+  case 'rank-reload':loadBoard(true);break;
+  case 'rank-hide':hideRank();break;
+  case 'open-account':accountNote='';step('account');break;
+  case 'account-logout':leaveAccount();break;
+  case 'account-mode':if(!accountBusy){accountMode=i;accountNote='';account();document.querySelector('#account-user')?.focus();}break;
   case 'sim-tab':result=null;step('sim');break;
   case 'plan-tab':step('plan');break;
   case 'subject':openTopic=0;step('study',Number(i));break;
@@ -769,7 +899,7 @@ root.addEventListener('click',e=>{
   case 'legacy-draft':if(!state.run&&state.legacyDraft){state.run=state.legacyDraft;delete state.legacyDraft;result=null;save();step('sim');}break;
   case 'jump':case 'previous':case 'next':if(state.run){const p=state.run.at;state.run.at=a==='jump'?Number(i):Math.min(9,Math.max(0,p+(a==='next'?1:-1)));save();step('sim')}break;
   case 'submit':finishRun();break;
-  case 'show-progress':step('progress');break;
+  case 'show-progress':boardMode='personal';step('progress');break;
   case 'restart':result=null;step('sim');break;
   case 'history':result=state.history[Number(i)];step('sim');if(result?.gradeMethod==='pending'&&!reviewing)gradeExam(result);break;
   case 'retry-ai':if(result?.gradeMethod==='pending')gradeExam(result);break;
@@ -783,8 +913,11 @@ root.addEventListener('click',e=>{
   case 'jump-miss':{const d=document.querySelector('#primeiro-erro');if(d){d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})}break}
  }
 });
+root.addEventListener('submit',e=>{if(e.target.id==='account-form'){e.preventDefault();submitAccount(e.target);}});
 root.addEventListener('input',e=>{
  const t=e.target;
+ if(t.id==='rank-opt-in'&&state.run){state.run.rankOptIn=t.checked;save();return;}
+ if(t.id==='account-user'){authDraft=t.value;return;}
  if(t.id==='tutor-question'){tutorDraft=t.value.slice(0,1200);return;}
  if(t.dataset.day){state.days[t.dataset.day]=t.checked;save();const focusId=t.dataset.day;render();document.querySelector('[data-day="'+focusId+'"]')?.focus();return;}
  if(t.name!=='ans'||!state.run||t.type==='radio'&&!t.checked)return;
@@ -793,6 +926,7 @@ root.addEventListener('input',e=>{
  document.querySelectorAll('.num')[z.at]?.classList.toggle('done',answered(z.answers[z.rows[z.at].id]));
 });
 render();
+verifyAccount();
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 
